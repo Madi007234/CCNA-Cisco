@@ -1,58 +1,20 @@
-# CCNA Cisco
+# IPv4 forwarding lab in JavaScript
 
-A hands-on networking course. Start with one switch, route between networks, and build toward a small campus. Each lab asks you to make a prediction, configure the devices, and collect evidence that the network behaves as expected.
+[Curriculum](course/README.md) | [Student guide](docs/student-workflow.md)
 
-[Start as a student](docs/student-workflow.md) | [Curriculum](course/README.md) | [Study map](course/TOPICS.md) | [Practice quiz](https://madi007234.github.io/CCNA-Cisco/)
+A router can have several installed prefixes that cover the same destination. This offline exercise asks which one wins. Use Node.js 22 or newer.
 
-## The lab network
-
-```mermaid
-flowchart LR
-    PCA["PC-A<br/>IPv4 + IPv6"] --- SWA["SW-A<br/>Access switch"]
-    SWA --- R1["R1<br/>IPv4 + IPv6 routing"]
-    R1 --- SWB["SW-B<br/>Access switch"]
-    SWB --- PCB["PC-B<br/>IPv4 + IPv6"]
-    classDef host fill:#10293a,stroke:#77d4ed,color:#eff9ff
-    classDef edge fill:#182a32,stroke:#92e6a7,color:#effff5
-    classDef route fill:#362b14,stroke:#f6d46a,color:#fff7db
-    class PCA,PCB host
-    class SWA,SWB edge
-    class R1 route
+```sh
+node examples/forwarding/forwarding.mjs examples/forwarding/routes.json 192.0.2.127 192.0.2.128 192.0.2.200 203.0.113.1
+node --test examples/forwarding/forwarding.test.mjs
 ```
 
-In the [first routing lab](labs/router-dual-stack/README.md), put the two PCs on separate LANs, configure their gateways, and verify both IPv4 and IPv6 connectivity. The Python checker reads exported IOS configurations. Packet Tracer shows what the packets actually do.
+Predict the result before running the command. The four destinations use the /24, /25, /32, and /0 routes respectively. The boundary between .127 and .128 matters: .127 does not belong to 192.0.2.128/25.
 
-## Choose a track
+## Read the code
 
-| Track | What you will do |
-| --- | --- |
-| [Network fundamentals](course/README.md#introduction-to-networks) | Read frames and packets, plan IP addresses, and configure the first router and switch. |
-| [Switching and routing practice](docs/srwe-bridge.md) | Build VLANs and trunks, verify STP and EtherChannel, and compare static and dynamic routes. |
-| [Enterprise networking](course/README.md#enterprise-networking-security-and-automation) | Configure OSPF and ACLs, then study NAT, WAN design, operations, and automation. |
-| [INF 313 lectures](presentations/README.md) | Read the original PDFs alongside the matching notes and labs. |
+1. **Parse the address.** Each of the four octets contributes a base-256 digit. The resulting integer is between 0 and 4,294,967,295.
+2. **Compile the routes.** A prefix of length `n` covers `2 ** (32 - n)` addresses. The program rejects non-network prefixes with host bits set.
+3. **Choose a match.** The program checks installed routes from the longest prefix to the shortest. It returns the first containing the destination, or `null` without a match.
 
-## Work on a lab
-
-1. [Fork the repository](docs/student-workflow.md#1-make-a-copy). Keep your practice branches and commits in your fork.
-2. Choose a [configuration lab](docs/branches.md#graded-configuration-labs) or download a [Packet Tracer starter activity](labs/packet-tracer/README.md). Use the [official simulator installer](https://www.netacad.com/resources/lab-downloads).
-3. Save your own configuration, [run the checker](docs/student-workflow.md#2-complete-your-first-lab), and verify traffic inside the simulator. The GitHub Actions workflow can run the same configuration check in your fork.
-
-| From the repository root | Command |
-| --- | --- |
-| Windows PowerShell | `py -3 -m ccna list` |
-| Linux or macOS | `python3 -m ccna list` |
-| JavaScript forwarding lab | `node examples/forwarding/forwarding.mjs examples/forwarding/routes.json 192.0.2.200` |
-
-## Reference desk
-
-| Resource | Use it when you need to |
-| --- | --- |
-| [Protocol guide](course/protocols/README.md) and [glossary](course/GLOSSARY.md) | Follow a packet or look up a protocol, layer, or abbreviation. |
-| [IOS commands](docs/ios-command-reference.md) and [real equipment](docs/real-equipment.md) | Find a verification command or prepare work on an authorized device. |
-| [Python packet examples](examples/protocols/) and [JavaScript route lookup](examples/forwarding/) | Run small experiments alongside the notes. |
-| [All task branches](docs/branches.md) and [worked solutions](docs/worked-solutions.md) | Find a separate task or review a solution after trying it. |
-| [Classroom setup](docs/classroom.md) and [course checks](https://github.com/Madi007234/CCNA-Cisco/actions) | Run the grader in a classroom or see the Windows, Linux, and macOS test results. |
-
-Use only Packet Tracer or lab equipment you are authorized to configure. This project is independent of Cisco Networking Academy.
-
-built with ❤️ by mjk
+Remove the default route and run the last address again. Explain the difference between selecting a next hop and proving that the next hop is reachable. This model assumes routes are already installed. It does not model administrative distance, protocol metrics, equal-cost paths, or packet forwarding.

@@ -1,1 +1,1 @@
-router-dual-stack
+ospf-static-default

@@ -20,6 +20,10 @@ To download only the view you want, open a branch and choose **Code → Download
 - [Switch access and management VLAN](https://github.com/Madi007234/ccna-cisco/tree/task/switch-access-management) - `task/switch-access-management`
 - [VLAN trunks and LACP EtherChannel](https://github.com/Madi007234/ccna-cisco/tree/task/vlan-etherchannel) - `task/vlan-etherchannel`
 
+## Programming labs
+
+- [JavaScript IPv4 forwarding](https://github.com/Madi007234/CCNA-Cisco/tree/task/javascript-forwarding) - `task/javascript-forwarding`
+
 ## Packet Tracer starter activities
 
 - [IPv6 and ICMP](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab5) - `task/packet-tracer-lab5`

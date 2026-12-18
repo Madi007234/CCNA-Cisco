@@ -40,3 +40,17 @@ class StudyMapTests(unittest.TestCase):
                 bank = ROOT / 'course/assessments' / f'{name}-midterm.json'
                 data = json.loads(bank.read_text(encoding='utf-8'))
                 self.assertEqual(len(data['questions']), 10)
+
+    def test_every_protocol_is_linked_from_a_relevant_lesson(self):
+        course = ROOT / 'course'
+        expected = {p.stem for p in (course / 'protocols/catalog').glob('*.md')}
+        relevant = ('itn', 'ensa', 'extended')
+        notes = (p for section in relevant for p in (course / section).glob('[0-9]*.md'))
+        found = {slug for note in notes for slug in re.findall(
+            r'\]\(\.\./protocols/catalog/([^\s)]+)\.md\)', note.read_text(encoding='utf-8')
+        )}
+        self.assertEqual(found, expected)
+        switching = (course / 'extended/01-switching.md').read_text(encoding='utf-8')
+        vlan = switching.split('## VLANs, trunks, and neighbor discovery', 1)[1].split('\n## ', 1)[0]
+        for slug in ('dot1q', 'dtp', 'vtp', 'cdp', 'lldp'):
+            self.assertIn(f'catalog/{slug}.md', vlan)

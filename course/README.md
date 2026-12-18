@@ -40,8 +40,8 @@ The checkpoints and midterms are practice assessments for this repository, not C
 
 | No. | Section | Topic | Readings | Due |
 | ---: | --- | --- | --- | --- |
-| 1 | Switching | Access VLANs, trunk negotiation, native VLANs, and inter-VLAN routing | [Switching notes](extended/01-switching.md) | [VLAN and EtherChannel lab](../labs/vlan-etherchannel/README.md) |
-| 2 | Loop prevention | STP and RSTP, link aggregation, and basic switch protection | [STP](protocols/catalog/stp.md), [LACP](protocols/catalog/lacp.md) | Verify root bridge and bundled links |
+| 1 | Switching | Access VLANs, trunk negotiation, native VLANs, and inter-VLAN routing | [VLAN and trunk protocols](extended/01-switching.md#vlans-trunks-and-neighbor-discovery) | [VLAN and EtherChannel lab](../labs/vlan-etherchannel/README.md) |
+| 2 | Loop prevention | STP and RSTP, link aggregation, and basic switch protection | [STP, RSTP, and LACP](extended/01-switching.md#loop-prevention-and-link-aggregation) | Verify root bridge and bundled links |
 | 3 | Wireless | Access points, WLAN security, guest VLANs, and client verification | [SRWE wireless guide](../docs/srwe-bridge.md) | Build staff and guest WLANs |
 | 4 | Address services | DHCPv4, DHCPv6, SLAAC, and first-hop redundancy | [IPv6 practice](extended/04-ipv6.md), [HSRP](protocols/catalog/hsrp.md) | Verify a lease, default route, and failover |
 | 5 | Routing | Static routes, default routes, and floating backups | [Routing practice](extended/02-routing.md) | [JavaScript route lookup](../examples/forwarding/README.md) |
@@ -94,6 +94,8 @@ This table follows the order of the [INF 313 practice lectures](../docs/inf313-l
 [Packet Tracer starter activities](../labs/packet-tracer/README.md) | [Campus workshop](../labs/guided/four-segment-campus.md) | [Worked solutions](../docs/worked-solutions.md)
 
 ## Protocols and deep dives
+
+Open a lesson for protocol references in context. The directory below groups the same references by network role.
 
 [Advanced study notes](deep-dive/README.md) cover packet size, IPv6 discovery, wireless roaming, and automated change validation.
 

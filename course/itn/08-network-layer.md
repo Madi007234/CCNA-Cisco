@@ -59,3 +59,8 @@ In `show ip route`, expect routes marked `C` for both connected networks. IOS ca
 1. Does PC-A set the destination IP to the gateway's IP? No. It sends the frame to the gateway's MAC while preserving PC-B's IP as the packet destination.
 2. Which route is selected for 192.168.49.10, a matching /16 or /24? The /24.
 3. Do these two directly connected networks need static routes? No. IOS adds connected routes when the corresponding interfaces are operational.
+
+## Internetwork delivery
+
+- [**IPv4** (Internet Protocol version 4)](../protocols/catalog/ipv4.md) - Follow packet headers and forwarding at each hop.
+- [**IPv6** (Internet Protocol version 6)](../protocols/catalog/ipv6.md) - Compare the IPv6 base header and Hop Limit.

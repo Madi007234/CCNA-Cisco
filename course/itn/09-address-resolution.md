@@ -52,3 +52,8 @@ If an ARP Request does not appear on a diagram you already used, the host may ha
 1. Whose MAC does PC-A resolve for a remote IPv4 network? That of the next hop on the local link, usually the default gateway.
 2. Do IPv6 Neighbor Solicitation and Advertisement replace routing? No. They help with communication between nodes on the same link.
 3. Can a switch learn a source MAC from a frame addressed to broadcast? Yes. Learning depends on the source address.
+
+## Find the next hop on the local link
+
+- [**ARP** (Address Resolution Protocol)](../protocols/catalog/arp.md) - Resolve an IPv4 next hop to a link-layer address.
+- [**NDP** (Neighbor Discovery Protocol)](../protocols/catalog/ndp.md) - See how IPv6 finds neighbors and routers without ARP.

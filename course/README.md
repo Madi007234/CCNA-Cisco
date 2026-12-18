@@ -199,7 +199,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <th scope="row">Practice assessment</th>
       <td>ITN practice final</td>
       <td><a href="assessments/itn-practice-final.json">Question bank</a></td>
-      <td><a href="../docs/packet-tracer-finals.md">Packet Tracer assessments</a></td>
+      <td><a href="../docs/library-link-practice.md">Packet Tracer practice</a></td>
     </tr>
   </tbody>
 </table>
@@ -516,3 +516,12 @@ The checkpoints and midterms are practice assessments for this repository, not C
     </tr>
   </tbody>
 </table>
+
+## Final practical tasks
+
+Open an assignment to see its requirements and scoring.
+
+| Assignment | Environment | Open |
+| --- | --- | --- |
+| Campus Access | Cisco Packet Tracer | [Final task](../docs/campus-access-final.md) |
+| Campus Capstone | Cisco IOS configuration checker | [Final task](../labs/campus-capstone/README.md) |

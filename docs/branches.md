@@ -24,6 +24,11 @@ To download only the view you want, open a branch and choose **Code → Download
 
 - [JavaScript IPv4 forwarding](https://github.com/Madi007234/CCNA-Cisco/tree/task/javascript-forwarding) - `task/javascript-forwarding`
 
+- [Go IPv6 prefix planner](https://github.com/Madi007234/CCNA-Cisco/tree/task/go-prefix) - `task/go-prefix`
+- [C Internet checksum](https://github.com/Madi007234/CCNA-Cisco/tree/task/c-checksum) - `task/c-checksum`
+- [Java Ethernet switch](https://github.com/Madi007234/CCNA-Cisco/tree/task/java-switch) - `task/java-switch`
+- [Perl interface status](https://github.com/Madi007234/CCNA-Cisco/tree/task/perl-interfaces) - `task/perl-interfaces`
+
 ## Practice midterms
 
 - [ITN midterm](https://github.com/Madi007234/CCNA-Cisco/tree/task/itn-midterm) - `task/itn-midterm`

@@ -137,3 +137,7 @@ test('markup-looking content is displayed as text', () => {
   submit(view, 0);
   assert.equal(view.feedback.children[1].textContent, text);
 });
+
+test('practice page does not show the removed footer note', () => {
+  assert.doesNotMatch(html, /Original practice questions|Your progress stays on this page/);
+});

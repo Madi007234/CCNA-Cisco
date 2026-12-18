@@ -103,3 +103,18 @@ test('every generated key is valid and its exact values pass grading', () => {
     }
   }
 });
+
+test('every exercise has worked steps that are returned only by grading', () => {
+  for (const q of bank) {
+    assert.equal(Object.hasOwn(q, 'solution'), false, q.id);
+    const steps = gradeCase(q, {}).solution;
+    assert.ok(steps.length >= 3, q.id);
+    assert.ok(steps.every(step => typeof step === 'string' && step.length > 10), q.id);
+    steps[0] = 'Changed';
+    assert.notEqual(gradeCase(q, {}).solution[0], 'Changed', q.id);
+  }
+  const sample = gradeCase(byId('ipv4-subnet-details-06'), {}).solution.join(' ');
+  assert.match(sample, /10\.6\.20\.20/);
+  assert.match(sample, /10\.6\.20\.23/);
+  assert.match(sample, /10\.6\.20\.21 through 10\.6\.20\.22/);
+});

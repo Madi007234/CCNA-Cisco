@@ -1,25 +1,16 @@
-# CCNA practice quizzes
+# CCNA practice quiz
 
-[Play online on GitHub Pages](https://madi007234.github.io/CCNA-Cisco/).
+[Play online on GitHub Pages](https://madi007234.github.io/CCNA-Cisco/). Each round draws 10 different questions at random. There is no topic picker. The quiz shows one question at a time, explains the answer, and reports a score at the end.
 
-Download or clone the repository and open [index.html](index.html) in your browser. GitHub's file viewer shows the HTML as source. If you use **Download raw file**, save the result as `index.html` and open the downloaded file.
+The browser quiz draws only from 478 verified questions in the instructor's own INF 313 question bank. It uses questions with one independently verified answer. The original Drive files and unverified questions are not part of the site. No account is required and no quiz result is uploaded. The separate command-line self-checks still use the repository's own practice exercises.
 
-Start with Mixed Practice or select a topic. Answer one question at a time, review the explanation, and continue to the final score. Questions and choices are shuffled on each attempt. You can retry without an account. Scores stay on the current page and are never uploaded. The quiz runs entirely offline after download.
+For offline use, download the repository and open `quiz/index.html` in a browser. GitHub's file viewer displays the HTML source rather than running it.
 
-| Topic groups | What to use |
-| --- | --- |
-| ITN | Six checkpoints, plus a mixed practice final |
-| ENSA | Five checkpoints and a mixed review |
-| Supplemental | Switching, routing, IPv6, WAN, and automation |
-| INF 313 | Original practice variants covering the same concepts as examples in the course question bank |
-
-The questions are for practice. They are not official Cisco exam questions or a copy of a private course question bank. The answer keys are part of the public self-study tool, so do not use this page to administer a secure exam.
-
-To update the quiz after editing a JSON question bank:
+Rebuild and run the developer tests after editing `quiz/drive-bank.json`:
 
 ```sh
 python3 quiz/build.py
 node --test quiz/test.mjs
 ```
 
-Use `py -3` on Windows. Node.js is only needed for the developer tests, not to take a quiz.
+Use `py -3` on Windows. Node.js is only needed for developer tests, not to take the quiz.

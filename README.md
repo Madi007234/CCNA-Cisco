@@ -72,7 +72,7 @@ The checker reads configuration text and scores it by mode. It does not run Cisc
 
 ## INF 313 practice and solutions
 
-Use the [real equipment guide](docs/real-equipment.md) before touching a switch or router. The [INF 313 lecture guide](docs/inf313-lecture-guide.md) follows the eleven practice lectures. Use the [four-segment campus workshop](labs/guided/four-segment-campus.md) for a fresh integrated task and the [worked solutions](docs/worked-solutions.md) after attempting the labs. The [browser quizzes](https://madi007234.github.io/CCNA-Cisco/) include an INF 313 review with new question variants based on topic patterns from the course's question bank.
+Use the [real equipment guide](docs/real-equipment.md) before touching a switch or router. The [INF 313 lecture guide](docs/inf313-lecture-guide.md) follows the eleven practice lectures. Use the [four-segment campus workshop](labs/guided/four-segment-campus.md) for a fresh integrated task and the [worked solutions](docs/worked-solutions.md) after attempting the labs. The [browser quiz](https://madi007234.github.io/CCNA-Cisco/) draws a mixed round from verified questions in the instructor's INF 313 question bank.
 
 ## Course material and CI
 

@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>CCNA Practice</title>
 <style>
-:root{font:16px/1.55 system-ui,sans-serif;color:#18233c;background:#f6f8fb;--ink:#18233c;--line:#ccd5e2;--green:#086548}*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:730px;margin:auto;padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}h1{font-size:1.15rem;margin:0}label,legend{font-weight:650}select,button{font:inherit;padding:.55rem .8rem;border-radius:7px;border:1px solid var(--line);color:var(--ink);background:white}select{max-width:min(77vw,285px)}main{padding-top:2.2rem}.meta{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;color:#4b5872}progress{width:100%;height:.55rem;accent-color:var(--green);display:block;margin:.6rem 0 1.1rem}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,5vw,2rem)}fieldset{padding:0;margin:0;border:0;min-width:0}legend{font-size:clamp(1.13rem,3vw,1.45rem);padding:0;margin-bottom:1rem;overflow-wrap:anywhere}.choice{display:flex;gap:.75rem;align-items:baseline;border:1px solid var(--line);border-radius:8px;margin:.55rem 0;padding:.65rem .8rem;cursor:pointer;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--green);background:#edf9f3}.choice input{accent-color:var(--green);flex:none}button{cursor:pointer;font-weight:650}.primary{background:var(--green);border-color:var(--green);color:#fff}.actions{margin-top:1rem;display:flex;gap:.65rem;flex-wrap:wrap}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #3364ca;outline-offset:3px}#feedback{border-left:3px solid var(--green);padding:.6rem .8rem;background:#eff8f3;margin:.8rem 0 0}#feedback.wrong{border-color:#9a5210;background:#fff3e3}#feedback p{margin:.2rem 0}.note{font-size:.86rem;color:#4b5872;margin:.9rem 0}[hidden]{display:none!important}@media(max-width:390px){.actions button{width:100%}}
+:root{font:16px/1.55 system-ui,sans-serif;color:#18233c;background:#f6f8fb;--ink:#18233c;--line:#ccd5e2;--green:#086548}*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:730px;margin:auto;padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}h1{font-size:1.15rem;margin:0}label,legend{font-weight:650}button{font:inherit;padding:.55rem .8rem;border-radius:7px;border:1px solid var(--line);color:var(--ink);background:white}main{padding-top:2.2rem}.meta{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;color:#4b5872}progress{width:100%;height:.55rem;accent-color:var(--green);display:block;margin:.6rem 0 1.1rem}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,5vw,2rem)}fieldset{padding:0;margin:0;border:0;min-width:0}legend{font-size:clamp(1.13rem,3vw,1.45rem);padding:0;margin-bottom:1rem;overflow-wrap:anywhere}.choice{display:flex;gap:.75rem;align-items:baseline;border:1px solid var(--line);border-radius:8px;margin:.55rem 0;padding:.65rem .8rem;cursor:pointer;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--green);background:#edf9f3}.choice input{accent-color:var(--green);flex:none}button{cursor:pointer;font-weight:650}.primary{background:var(--green);border-color:var(--green);color:#fff}.actions{margin-top:1rem;display:flex;gap:.65rem;flex-wrap:wrap}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #3364ca;outline-offset:3px}#feedback{border-left:3px solid var(--green);padding:.6rem .8rem;background:#eff8f3;margin:.8rem 0 0}#feedback.wrong{border-color:#9a5210;background:#fff3e3}#feedback p{margin:.2rem 0}.note{font-size:.86rem;color:#4b5872;margin:.9rem 0}[hidden]{display:none!important}@media(max-width:390px){.actions button{width:100%}}
 </style>
-<header><div class="bar"><h1>CCNA Practice</h1><div><label for="bank">Topic</label> <select id="bank"></select></div></div></header>
+<header><div class="bar"><h1>CCNA Practice</h1></div></header>
 <main>
-<div class="meta"><span id="round-name"></span><span id="progress-text" aria-live="polite"></span></div>
+<div class="meta"><span id="progress-text" aria-live="polite"></span></div>
 <progress id="progress" aria-labelledby="progress-text"></progress>
 <section id="play" class="card" aria-label="Practice question">
 <form id="exam">
@@ -28,9 +28,8 @@
 <script type="application/json" id="assessment-data">__ASSESSMENT_DATA__</script>
 <script>
 'use strict';
-const banks = JSON.parse(document.getElementById('assessment-data').textContent);
+const bank = JSON.parse(document.getElementById('assessment-data').textContent);
 const ui = id => document.getElementById(id);
-const selector = ui('bank');
 let round, index, score, selection, checked;
 function el(tag, text) {
   const node = document.createElement(tag);
@@ -45,33 +44,13 @@ function shuffle(items) {
   }
   return copy;
 }
-function unique(questions) {
-  const seen = new Set();
-  return questions.filter(question => {
-    if (seen.has(question.id)) return false;
-    seen.add(question.id);
-    return true;
-  });
-}
-function option(value, title) {
-  const node = el('option', title);
-  node.value = value;
-  selector.append(node);
-}
-option('mixed', 'Mixed practice');
-for (const bank of banks) option(bank.id, bank.title);
-const requested = new URLSearchParams(location.search).get('quiz');
-if (banks.some(bank => bank.id === requested)) selector.value = requested;
 function start(focus = false) {
-  const bank = banks.find(item => item.id === selector.value);
-  const pool = unique(bank ? bank.questions : banks.flatMap(item => item.questions));
-  round = shuffle(pool).slice(0, bank ? pool.length : 10).map(question => ({
+  round = shuffle(bank.questions).slice(0, 10).map(question => ({
     ...question,
     options: shuffle(question.choices.map((text, key) => ({ text, key })))
   }));
   index = 0;
   score = 0;
-  ui('round-name').textContent = bank ? bank.title : 'Mixed practice';
   ui('results').hidden = true;
   ui('play').hidden = false;
   render(focus);
@@ -109,7 +88,6 @@ function render(focus) {
   ui('question').replaceChildren(group);
   if (focus) legend.focus();
 }
-selector.addEventListener('change', () => start(true));
 ui('exam').addEventListener('submit', event => {
   event.preventDefault();
   if (checked || selection === null) return;
@@ -139,7 +117,7 @@ ui('next').addEventListener('click', () => {
   ui('play').hidden = true;
   ui('results').hidden = false;
   ui('score').textContent = score + ' / ' + round.length + ' correct';
-  ui('result-note').textContent = Math.round(score * 100 / round.length) + '%. Start a new round for a fresh order, or select a topic.';
+  ui('result-note').textContent = Math.round(score * 100 / round.length) + '%. Start a new round for a fresh mix.';
   ui('score').focus();
 });
 ui('retry').addEventListener('click', () => start(true));

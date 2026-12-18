@@ -2,8 +2,6 @@
 
 Learn networking by building it. Follow a frame through a switch, route between VLANs, and use your own command output to explain why the network works.
 
-![Topology: two LANs connected by a router, with one access switch on each side](docs/assets/course-topology.svg)
-
 ## Start here
 
 | I want to… | Go to |

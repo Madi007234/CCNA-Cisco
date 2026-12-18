@@ -1,6 +1,6 @@
 # Curriculum
 
-Read each lesson, open its yellow PDF badge where one is available, then complete the task in **Due**. Milestones are relative to your progress, not calendar deadlines. For separate study paths and lookup material, see the [reference desk](../docs/reference.md).
+Read each lesson, open its yellow PDF title where one is available, then complete the task in **Due**. Milestones are relative to your progress, not calendar deadlines. For separate study paths and lookup material, see the [reference desk](../docs/reference.md).
 
 The checkpoints and midterms are practice assessments for this repository, not Cisco Networking Academy exams.
 

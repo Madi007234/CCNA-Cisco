@@ -29,12 +29,24 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(len(paths), len(set(paths)))
         self.assertLessEqual(len(paths), 5)
 
-    def test_topology_is_local_svg(self):
-        tree = ElementTree.parse(ROOT / "docs/assets/course-topology.svg")
+    def test_pdf_titles_are_transparent_and_link_to_originals(self):
+        course = (ROOT / "course/README.md").read_text(encoding="utf-8")
+        slide_links = re.findall(
+            r"\[!\[[^\]]+\]\(\.\./presentations/originals/badges/(lecture-\d+)\.svg\)\]"
+            r"\(\.\./presentations/originals/(lecture-\d+)\.pdf\)",
+            course,
+        )
+        self.assertEqual({title for title, _ in slide_links}, {f"lecture-{n:02}" for n in range(1, 12)})
         ns = "{http://www.w3.org/2000/svg}"
-        self.assertEqual(tree.getroot().tag, ns + "svg")
-        self.assertIsNotNone(tree.find(ns + "title"))
-        self.assertFalse(any(node.tag == ns + "script" for node in tree.iter()))
+        for title, pdf in set(slide_links):
+            with self.subTest(title=title):
+                self.assertEqual(title, pdf)
+                self.assertTrue((ROOT / f"presentations/originals/{pdf}.pdf").is_file())
+                tree = ElementTree.parse(ROOT / f"presentations/originals/badges/{title}.svg")
+                self.assertIsNotNone(tree.find(ns + "text"))
+                self.assertTrue({node.tag for node in tree.iter()} <= {
+                    ns + name for name in ("svg", "title", "style", "text")
+                })
 
 
 if __name__ == "__main__":

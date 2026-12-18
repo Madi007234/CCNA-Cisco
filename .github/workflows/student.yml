@@ -1,0 +1,54 @@
+name: Student configuration
+on:
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: "Select the lab ID"
+        required: true
+        type: choice
+        options:
+          - switch-access-management
+          - router-dual-stack
+          - vlan-etherchannel
+          - ospf-static-default
+          - ipv4-acl
+          - campus-capstone
+permissions:
+  contents: read
+jobs:
+  grade:
+    timeout-minutes: 8
+    runs-on: ubuntu-latest
+    env:
+      LAB: ${{ inputs.lab }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Grade the submitted configurations
+        shell: bash
+        run: |
+          set +e
+          python -m ccna grade "$LAB" submissions/student --json score.json > grade.txt 2>&1
+          result=$?
+          cat grade.txt
+          {
+            echo '### Configuration score'
+            echo ''
+            sed 's/^/    /' grade.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ccna-score
+          path: |
+            score.json
+            grade.txt
+          if-no-files-found: ignore
+          retention-days: 7

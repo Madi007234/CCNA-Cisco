@@ -1,0 +1,93 @@
+{
+  "title": "Switch access and management VLAN",
+  "devices": {
+    "SW1": {
+      "checks": [
+        {
+          "id": "sw1-01",
+          "mode": "global",
+          "command": "hostname SW1",
+          "points": 2,
+          "hint": "Set the hostname to SW1."
+        },
+        {
+          "id": "sw1-02",
+          "mode": "global",
+          "command": "ip domain-name branch.example",
+          "points": 2,
+          "hint": "Set the example domain name."
+        },
+        {
+          "id": "sw1-03",
+          "mode": "global",
+          "command": "ip ssh version 2",
+          "points": 2,
+          "hint": "Use SSH version 2 after generating RSA keys."
+        },
+        {
+          "id": "sw1-04",
+          "mode": "global",
+          "command": "ip default-gateway 192.168.99.1",
+          "points": 2,
+          "hint": "Set the management default gateway."
+        },
+        {
+          "id": "sw1-05",
+          "mode": "vlan 99",
+          "command": "name MGMT",
+          "points": 2,
+          "hint": "Name VLAN 99 MGMT."
+        },
+        {
+          "id": "sw1-06",
+          "mode": "interface Vlan99",
+          "command": "ip address 192.168.99.2 255.255.255.0",
+          "points": 2,
+          "hint": "Set 192.168.99.2 with mask 255.255.255.0."
+        },
+        {
+          "id": "sw1-07",
+          "mode": "interface FastEthernet0/1",
+          "command": "switchport mode access",
+          "points": 2,
+          "hint": "Set this edge port to access mode."
+        },
+        {
+          "id": "sw1-08",
+          "mode": "interface FastEthernet0/1",
+          "command": "switchport access vlan 99",
+          "points": 2,
+          "hint": "Assign the edge port to VLAN 99."
+        },
+        {
+          "id": "sw1-09",
+          "mode": "line vty 0 4",
+          "command": "login local",
+          "points": 2,
+          "hint": "Use the local user database."
+        },
+        {
+          "id": "sw1-10",
+          "mode": "line vty 0 4",
+          "command": "transport input ssh",
+          "points": 2,
+          "hint": "Allow only SSH on this VTY range."
+        },
+        {
+          "id": "sw1-11",
+          "mode": "line vty 5 15",
+          "command": "login local",
+          "points": 2,
+          "hint": "Use the local user database on the remaining lines."
+        },
+        {
+          "id": "sw1-12",
+          "mode": "line vty 5 15",
+          "command": "transport input ssh",
+          "points": 2,
+          "hint": "Allow only SSH on this VTY range."
+        }
+      ]
+    }
+  }
+}

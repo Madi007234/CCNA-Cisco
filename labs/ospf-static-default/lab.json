@@ -1,0 +1,143 @@
+{
+  "title": "OSPF area 0 with a static default",
+  "devices": {
+    "EDGE": {
+      "checks": [
+        {
+          "id": "edge-01",
+          "mode": "global",
+          "command": "hostname EDGE",
+          "points": 2,
+          "hint": "Set the hostname to EDGE."
+        },
+        {
+          "id": "edge-02",
+          "mode": "global",
+          "command": "ip route 0.0.0.0 0.0.0.0 203.0.113.2",
+          "points": 2,
+          "hint": "Point the static default at ISP."
+        },
+        {
+          "id": "edge-03",
+          "mode": "interface GigabitEthernet0/0",
+          "command": "ip address 10.12.0.1 255.255.255.252",
+          "points": 2,
+          "hint": "Set 10.12.0.1 with mask 255.255.255.252."
+        },
+        {
+          "id": "edge-04",
+          "mode": "interface GigabitEthernet0/1",
+          "command": "ip address 203.0.113.1 255.255.255.252",
+          "points": 2,
+          "hint": "Set 203.0.113.1 with mask 255.255.255.252."
+        },
+        {
+          "id": "edge-05",
+          "mode": "router ospf 1",
+          "command": "router-id 1.1.1.1",
+          "points": 2,
+          "hint": "Set EDGE router ID."
+        },
+        {
+          "id": "edge-06",
+          "mode": "router ospf 1",
+          "command": "network 10.12.0.0 0.0.0.3 area 0",
+          "points": 2,
+          "hint": "Advertise the link to BRANCH in area 0."
+        },
+        {
+          "id": "edge-07",
+          "mode": "router ospf 1",
+          "command": "default-information originate",
+          "points": 2,
+          "hint": "Advertise the existing default route."
+        }
+      ]
+    },
+    "BRANCH": {
+      "checks": [
+        {
+          "id": "branch-01",
+          "mode": "global",
+          "command": "hostname BRANCH",
+          "points": 2,
+          "hint": "Set the hostname to BRANCH."
+        },
+        {
+          "id": "branch-02",
+          "mode": "interface GigabitEthernet0/0",
+          "command": "ip address 10.12.0.2 255.255.255.252",
+          "points": 2,
+          "hint": "Set 10.12.0.2 with mask 255.255.255.252."
+        },
+        {
+          "id": "branch-03",
+          "mode": "interface GigabitEthernet0/1",
+          "command": "ip address 10.20.0.1 255.255.255.0",
+          "points": 2,
+          "hint": "Set 10.20.0.1 with mask 255.255.255.0."
+        },
+        {
+          "id": "branch-04",
+          "mode": "router ospf 1",
+          "command": "router-id 2.2.2.2",
+          "points": 2,
+          "hint": "Set BRANCH router ID."
+        },
+        {
+          "id": "branch-05",
+          "mode": "router ospf 1",
+          "command": "network 10.12.0.0 0.0.0.3 area 0",
+          "points": 2,
+          "hint": "Enable area 0 on the transit subnet."
+        },
+        {
+          "id": "branch-06",
+          "mode": "router ospf 1",
+          "command": "network 10.20.0.0 0.0.0.255 area 0",
+          "points": 2,
+          "hint": "Advertise the host subnet in area 0."
+        },
+        {
+          "id": "branch-07",
+          "mode": "router ospf 1",
+          "command": "passive-interface GigabitEthernet0/1",
+          "points": 2,
+          "hint": "Advertise the host subnet without sending OSPF hellos there."
+        }
+      ]
+    },
+    "ISP": {
+      "checks": [
+        {
+          "id": "isp-01",
+          "mode": "global",
+          "command": "hostname ISP",
+          "points": 2,
+          "hint": "Set the hostname to ISP."
+        },
+        {
+          "id": "isp-02",
+          "mode": "global",
+          "command": "ip route 10.20.0.0 255.255.255.0 203.0.113.1",
+          "points": 2,
+          "hint": "Add the return route to the branch LAN."
+        },
+        {
+          "id": "isp-03",
+          "mode": "interface GigabitEthernet0/0",
+          "command": "ip address 203.0.113.2 255.255.255.252",
+          "points": 2,
+          "hint": "Set 203.0.113.2 with mask 255.255.255.252."
+        },
+        {
+          "id": "isp-04",
+          "mode": "interface Loopback0",
+          "command": "ip address 198.51.100.1 255.255.255.255",
+          "points": 2,
+          "hint": "Set 198.51.100.1 with mask 255.255.255.255."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Dual-stack router interfaces",
+  "devices": {
+    "R1": {
+      "checks": [
+        {
+          "id": "r1-01",
+          "mode": "global",
+          "command": "hostname R1",
+          "points": 2,
+          "hint": "Set the hostname to R1."
+        },
+        {
+          "id": "r1-02",
+          "mode": "global",
+          "command": "ipv6 unicast-routing",
+          "points": 2,
+          "hint": "Enable IPv6 forwarding between interfaces."
+        },
+        {
+          "id": "r1-03",
+          "mode": "interface GigabitEthernet0/0",
+          "command": "ip address 192.168.10.1 255.255.255.0",
+          "points": 2,
+          "hint": "Set 192.168.10.1 with mask 255.255.255.0."
+        },
+        {
+          "id": "r1-04",
+          "mode": "interface GigabitEthernet0/0",
+          "command": "ipv6 address 2001:db8:10::1/64",
+          "points": 2,
+          "hint": "Set 2001:db8:10::1/64 on this interface."
+        },
+        {
+          "id": "r1-05",
+          "mode": "interface GigabitEthernet0/1",
+          "command": "ip address 192.168.20.1 255.255.255.0",
+          "points": 2,
+          "hint": "Set 192.168.20.1 with mask 255.255.255.0."
+        },
+        {
+          "id": "r1-06",
+          "mode": "interface GigabitEthernet0/1",
+          "command": "ipv6 address 2001:db8:20::1/64",
+          "points": 2,
+          "hint": "Set 2001:db8:20::1/64 on this interface."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "title": "Campus capstone with VLANs, DHCP and routing",
+  "devices": {
+    "CAMPUS-SW": {
+      "checks": [
+        {
+          "id": "campus-sw-01",
+          "mode": "global",
+          "command": "hostname CAMPUS-SW",
+          "points": 2,
+          "hint": "Set the hostname to CAMPUS-SW."
+        },
+        {
+          "id": "campus-sw-02",
+          "mode": "vlan 10",
+          "command": "name STAFF",
+          "points": 2,
+          "hint": "Name VLAN 10 STAFF."
+        },
+        {
+          "id": "campus-sw-03",
+          "mode": "vlan 20",
+          "command": "name LABS",
+          "points": 2,
+          "hint": "Name VLAN 20 LABS."
+        },
+        {
+          "id": "campus-sw-04",
+          "mode": "interface FastEthernet0/1",
+          "command": "switchport mode access",
+          "points": 2,
+          "hint": "Set this edge port to access mode."
+        },
+        {
+          "id": "campus-sw-05",
+          "mode": "interface FastEthernet0/1",
+          "command": "switchport access vlan 10",
+          "points": 2,
+          "hint": "Assign the edge port to VLAN 10."
+        },
+        {
+          "id": "campus-sw-06",
+          "mode": "interface FastEthernet0/2",
+          "command": "switchport mode access",
+          "points": 2,
+          "hint": "Set this edge port to access mode."
+        },
+        {
+          "id": "campus-sw-07",
+          "mode": "interface FastEthernet0/2",
+          "command": "switchport access vlan 20",
+          "points": 2,
+          "hint": "Assign the edge port to VLAN 20."
+        },
+        {
+          "id": "campus-sw-08",
+          "mode": "interface GigabitEthernet0/1",
+          "command": "switchport mode trunk",
+          "points": 2,
+          "hint": "Set this link to trunk mode."
+        },
+        {
+          "id": "campus-sw-09",
+          "mode": "interface GigabitEthernet0/1",
+          "command": "switchport trunk allowed vlan 10,20",
+          "points": 2,
+          "hint": "Allow VLANs 10,20 on this trunk."
+        }
+      ]
+    },
+    "CAMPUS-RTR": {
+      "checks": [
+        {
+          "id": "campus-rtr-01",
+          "mode": "global",
+          "command": "hostname CAMPUS-RTR",
+          "points": 2,
+          "hint": "Set the hostname to CAMPUS-RTR."
+        },
+        {
+          "id": "campus-rtr-02",
+          "mode": "global",
+          "command": "ipv6 unicast-routing",
+          "points": 2,
+          "hint": "Enable IPv6 routing."
+        },
+        {
+          "id": "campus-rtr-03",
+          "mode": "global",
+          "command": "ip dhcp excluded-address 10.31.10.1 10.31.10.20",
+          "points": 2,
+          "hint": "Reserve the first 20 staff addresses."
+        },
+        {
+          "id": "campus-rtr-04",
+          "mode": "global",
+          "command": "ip dhcp excluded-address 10.31.20.1 10.31.20.20",
+          "points": 2,
+          "hint": "Reserve the first 20 lab addresses."
+        },
+        {
+          "id": "campus-rtr-05",
+          "mode": "interface GigabitEthernet0/0.10",
+          "command": "encapsulation dot1Q 10",
+          "points": 2,
+          "hint": "Bind subinterface to VLAN 10."
+        },
+        {
+          "id": "campus-rtr-06",
+          "mode": "interface GigabitEthernet0/0.10",
+          "command": "ip address 10.31.10.1 255.255.255.0",
+          "points": 2,
+          "hint": "Set 10.31.10.1 with mask 255.255.255.0."
+        },
+        {
+          "id": "campus-rtr-07",
+          "mode": "interface GigabitEthernet0/0.10",
+          "command": "ipv6 address 2001:db8:31:10::1/64",
+          "points": 2,
+          "hint": "Set 2001:db8:31:10::1/64 on this interface."
+        },
+        {
+          "id": "campus-rtr-08",
+          "mode": "interface GigabitEthernet0/0.20",
+          "command": "encapsulation dot1Q 20",
+          "points": 2,
+          "hint": "Bind subinterface to VLAN 20."
+        },
+        {
+          "id": "campus-rtr-09",
+          "mode": "interface GigabitEthernet0/0.20",
+          "command": "ip address 10.31.20.1 255.255.255.0",
+          "points": 2,
+          "hint": "Set 10.31.20.1 with mask 255.255.255.0."
+        },
+        {
+          "id": "campus-rtr-10",
+          "mode": "interface GigabitEthernet0/0.20",
+          "command": "ipv6 address 2001:db8:31:20::1/64",
+          "points": 2,
+          "hint": "Set 2001:db8:31:20::1/64 on this interface."
+        },
+        {
+          "id": "campus-rtr-11",
+          "mode": "ip dhcp pool STAFF",
+          "command": "network 10.31.10.0 255.255.255.0",
+          "points": 2,
+          "hint": "Use the staff IPv4 subnet."
+        },
+        {
+          "id": "campus-rtr-12",
+          "mode": "ip dhcp pool STAFF",
+          "command": "default-router 10.31.10.1",
+          "points": 2,
+          "hint": "Hand out the staff gateway."
+        },
+        {
+          "id": "campus-rtr-13",
+          "mode": "ip dhcp pool LABS",
+          "command": "network 10.31.20.0 255.255.255.0",
+          "points": 2,
+          "hint": "Use the labs IPv4 subnet."
+        },
+        {
+          "id": "campus-rtr-14",
+          "mode": "ip dhcp pool LABS",
+          "command": "default-router 10.31.20.1",
+          "points": 2,
+          "hint": "Hand out the lab gateway."
+        }
+      ]
+    }
+  }
+}

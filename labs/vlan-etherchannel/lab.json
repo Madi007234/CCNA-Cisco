@@ -1,0 +1,223 @@
+{
+  "title": "VLAN trunks and LACP EtherChannel",
+  "devices": {
+    "SW1": {
+      "checks": [
+        {
+          "id": "sw1-01",
+          "mode": "global",
+          "command": "hostname SW1",
+          "points": 2,
+          "hint": "Set the hostname to SW1."
+        },
+        {
+          "id": "sw1-02",
+          "mode": "vlan 10",
+          "command": "name USERS",
+          "points": 2,
+          "hint": "Name VLAN 10 USERS."
+        },
+        {
+          "id": "sw1-03",
+          "mode": "vlan 20",
+          "command": "name LABS",
+          "points": 2,
+          "hint": "Name VLAN 20 LABS."
+        },
+        {
+          "id": "sw1-04",
+          "mode": "interface FastEthernet0/1",
+          "command": "switchport mode access",
+          "points": 2,
+          "hint": "Set this edge port to access mode."
+        },
+        {
+          "id": "sw1-05",
+          "mode": "interface FastEthernet0/1",
+          "command": "switchport access vlan 10",
+          "points": 2,
+          "hint": "Assign the edge port to VLAN 10."
+        },
+        {
+          "id": "sw1-06",
+          "mode": "interface FastEthernet0/2",
+          "command": "switchport mode access",
+          "points": 2,
+          "hint": "Set this edge port to access mode."
+        },
+        {
+          "id": "sw1-07",
+          "mode": "interface FastEthernet0/2",
+          "command": "switchport access vlan 20",
+          "points": 2,
+          "hint": "Assign the edge port to VLAN 20."
+        },
+        {
+          "id": "sw1-08",
+          "mode": "interface FastEthernet0/23",
+          "command": "switchport mode trunk",
+          "points": 2,
+          "hint": "Set this link to trunk mode."
+        },
+        {
+          "id": "sw1-09",
+          "mode": "interface FastEthernet0/23",
+          "command": "switchport trunk allowed vlan 10,20",
+          "points": 2,
+          "hint": "Allow VLANs 10,20 on this trunk."
+        },
+        {
+          "id": "sw1-10",
+          "mode": "interface FastEthernet0/23",
+          "command": "channel-group 1 mode active",
+          "points": 2,
+          "hint": "Add the link to LACP group 1 in active mode."
+        },
+        {
+          "id": "sw1-11",
+          "mode": "interface FastEthernet0/24",
+          "command": "switchport mode trunk",
+          "points": 2,
+          "hint": "Set this link to trunk mode."
+        },
+        {
+          "id": "sw1-12",
+          "mode": "interface FastEthernet0/24",
+          "command": "switchport trunk allowed vlan 10,20",
+          "points": 2,
+          "hint": "Allow VLANs 10,20 on this trunk."
+        },
+        {
+          "id": "sw1-13",
+          "mode": "interface FastEthernet0/24",
+          "command": "channel-group 1 mode active",
+          "points": 2,
+          "hint": "Add the link to LACP group 1 in active mode."
+        },
+        {
+          "id": "sw1-14",
+          "mode": "interface Port-channel1",
+          "command": "switchport mode trunk",
+          "points": 2,
+          "hint": "Set this link to trunk mode."
+        },
+        {
+          "id": "sw1-15",
+          "mode": "interface Port-channel1",
+          "command": "switchport trunk allowed vlan 10,20",
+          "points": 2,
+          "hint": "Allow VLANs 10,20 on this trunk."
+        }
+      ]
+    },
+    "SW2": {
+      "checks": [
+        {
+          "id": "sw2-01",
+          "mode": "global",
+          "command": "hostname SW2",
+          "points": 2,
+          "hint": "Set the hostname to SW2."
+        },
+        {
+          "id": "sw2-02",
+          "mode": "vlan 10",
+          "command": "name USERS",
+          "points": 2,
+          "hint": "Name VLAN 10 USERS."
+        },
+        {
+          "id": "sw2-03",
+          "mode": "vlan 20",
+          "command": "name LABS",
+          "points": 2,
+          "hint": "Name VLAN 20 LABS."
+        },
+        {
+          "id": "sw2-04",
+          "mode": "interface FastEthernet0/1",
+          "command": "switchport mode access",
+          "points": 2,
+          "hint": "Set this edge port to access mode."
+        },
+        {
+          "id": "sw2-05",
+          "mode": "interface FastEthernet0/1",
+          "command": "switchport access vlan 10",
+          "points": 2,
+          "hint": "Assign the edge port to VLAN 10."
+        },
+        {
+          "id": "sw2-06",
+          "mode": "interface FastEthernet0/2",
+          "command": "switchport mode access",
+          "points": 2,
+          "hint": "Set this edge port to access mode."
+        },
+        {
+          "id": "sw2-07",
+          "mode": "interface FastEthernet0/2",
+          "command": "switchport access vlan 20",
+          "points": 2,
+          "hint": "Assign the edge port to VLAN 20."
+        },
+        {
+          "id": "sw2-08",
+          "mode": "interface FastEthernet0/23",
+          "command": "switchport mode trunk",
+          "points": 2,
+          "hint": "Set this link to trunk mode."
+        },
+        {
+          "id": "sw2-09",
+          "mode": "interface FastEthernet0/23",
+          "command": "switchport trunk allowed vlan 10,20",
+          "points": 2,
+          "hint": "Allow VLANs 10,20 on this trunk."
+        },
+        {
+          "id": "sw2-10",
+          "mode": "interface FastEthernet0/23",
+          "command": "channel-group 1 mode active",
+          "points": 2,
+          "hint": "Add the link to LACP group 1 in active mode."
+        },
+        {
+          "id": "sw2-11",
+          "mode": "interface FastEthernet0/24",
+          "command": "switchport mode trunk",
+          "points": 2,
+          "hint": "Set this link to trunk mode."
+        },
+        {
+          "id": "sw2-12",
+          "mode": "interface FastEthernet0/24",
+          "command": "switchport trunk allowed vlan 10,20",
+          "points": 2,
+          "hint": "Allow VLANs 10,20 on this trunk."
+        },
+        {
+          "id": "sw2-13",
+          "mode": "interface FastEthernet0/24",
+          "command": "channel-group 1 mode active",
+          "points": 2,
+          "hint": "Add the link to LACP group 1 in active mode."
+        },
+        {
+          "id": "sw2-14",
+          "mode": "interface Port-channel1",
+          "command": "switchport mode trunk",
+          "points": 2,
+          "hint": "Set this link to trunk mode."
+        },
+        {
+          "id": "sw2-15",
+          "mode": "interface Port-channel1",
+          "command": "switchport trunk allowed vlan 10,20",
+          "points": 2,
+          "hint": "Allow VLANs 10,20 on this trunk."
+        }
+      ]
+    }
+  }
+}

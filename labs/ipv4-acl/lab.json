@@ -1,0 +1,52 @@
+{
+  "title": "Scoped IPv4 access control",
+  "devices": {
+    "R1": {
+      "checks": [
+        {
+          "id": "r1-01",
+          "mode": "global",
+          "command": "hostname R1",
+          "points": 2,
+          "hint": "Set the hostname to R1."
+        },
+        {
+          "id": "r1-02",
+          "mode": "ip access-list extended GUEST-TO-SERVER",
+          "command": "deny tcp 192.168.30.0 0.0.0.255 host 192.168.40.10 eq 80",
+          "points": 6,
+          "hint": "Deny guest HTTP to the lab server before other permits.",
+          "before": "permit ip 192.168.30.0 0.0.0.255 192.168.40.0 0.0.0.255"
+        },
+        {
+          "id": "r1-03",
+          "mode": "ip access-list extended GUEST-TO-SERVER",
+          "command": "permit ip 192.168.30.0 0.0.0.255 192.168.40.0 0.0.0.255",
+          "points": 6,
+          "hint": "Allow other IPv4 traffic from the guests to the server subnet."
+        },
+        {
+          "id": "r1-04",
+          "mode": "interface GigabitEthernet0/0",
+          "command": "ip address 192.168.30.1 255.255.255.0",
+          "points": 2,
+          "hint": "Set 192.168.30.1 with mask 255.255.255.0."
+        },
+        {
+          "id": "r1-05",
+          "mode": "interface GigabitEthernet0/0",
+          "command": "ip access-group GUEST-TO-SERVER in",
+          "points": 6,
+          "hint": "Apply the filter inbound on the guest interface."
+        },
+        {
+          "id": "r1-06",
+          "mode": "interface GigabitEthernet0/1",
+          "command": "ip address 192.168.40.1 255.255.255.0",
+          "points": 2,
+          "hint": "Set 192.168.40.1 with mask 255.255.255.0."
+        }
+      ]
+    }
+  }
+}

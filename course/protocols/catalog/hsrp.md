@@ -1,5 +1,7 @@
 # Hot Standby Router Protocol (HSRP)
 
+**HSRP** (Hot Standby Router Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** First-hop redundancy on a shared LAN. HSRP for IPv4 uses UDP port 1985.
 
 ## How it works

@@ -1,5 +1,7 @@
 # IMAP
 
+**IMAP** (Internet Message Access Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer over TCP. Port 143 is the conventional IMAP service, optionally upgraded with STARTTLS when supported. Port 993 uses implicit TLS. IMAP works with messages and folders on the server.
 
 ## How it works

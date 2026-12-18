@@ -1,5 +1,7 @@
 # Point-to-Point Protocol (PPP)
 
+**PPP** (Point-to-Point Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Supplemental WAN topic.** PPP carries multiple network-layer protocols over a point-to-point data link. It operates at OSI Layer 2 and has no TCP or UDP port. PPP is an open standard. Its use on serial interfaces is most relevant to legacy WAN exercises.
 
 ## Normal operation

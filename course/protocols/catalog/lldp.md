@@ -1,5 +1,7 @@
 # Link Layer Discovery Protocol (LLDP)
 
+**LLDP** (Link Layer Discovery Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 2 discovery, EtherType 0x88cc. No TCP or UDP port.
 
 ## How it works

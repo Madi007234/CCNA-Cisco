@@ -1,5 +1,7 @@
 # Enhanced Interior Gateway Routing Protocol (EIGRP)
 
+**EIGRP** (Enhanced Interior Gateway Routing Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 3 interior routing. IP protocol 88.
 
 ## How it works

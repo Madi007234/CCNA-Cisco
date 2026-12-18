@@ -1,5 +1,7 @@
 # IEEE 802.1Q
 
+**IEEE** (Institute of Electrical and Electronics Engineers). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Layer 2 VLAN tagging and bridging. No TCP or UDP ports.

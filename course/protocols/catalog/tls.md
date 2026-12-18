@@ -1,5 +1,7 @@
 # Transport Layer Security (TLS)
 
+**TLS** (Transport Layer Security). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Between an application and its transport in a typical stack. TLS has no fixed port of its own. HTTPS commonly uses TLS over TCP 443.

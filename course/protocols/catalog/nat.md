@@ -1,5 +1,7 @@
 # Network Address Translation (NAT)
 
+**NAT** (Network Address Translation). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 3 address translation. NAT is not a protocol with its own port.
 
 ## How it works

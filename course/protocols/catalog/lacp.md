@@ -1,5 +1,7 @@
 # Link Aggregation Control Protocol (LACP)
 
+**LACP** (Link Aggregation Control Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 2 control, no TCP or UDP ports. A bundle can carry Layer 2 or Layer 3 traffic.
 
 ## How it works

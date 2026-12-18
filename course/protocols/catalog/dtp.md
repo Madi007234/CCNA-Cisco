@@ -1,5 +1,7 @@
 # Dynamic Trunking Protocol (DTP)
 
+**DTP** (Dynamic Trunking Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Supplemental Cisco topic.** DTP is a Layer 2 protocol used by some Cisco switch interfaces to negotiate whether an Ethernet link becomes a trunk. It uses no TCP or UDP ports. DTP negotiates the link's mode, while IEEE 802.1Q identifies the VLAN of a data frame on a trunk.
 
 ## Normal operation

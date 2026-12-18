@@ -1,5 +1,7 @@
 # Remote Authentication Dial-In User Service (RADIUS)
 
+**RADIUS** (Remote Authentication Dial-In User Service). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Supplemental AAA topic.** RADIUS is an application-layer protocol, commonly used to centralize authentication and authorization for network access. Classic RADIUS uses UDP port 1812 for authentication and authorization. Its separate accounting protocol uses UDP port 1813. These are modern assigned ports, not the older deployment conventions.
 
 ## Normal operation

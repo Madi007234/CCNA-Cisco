@@ -1,5 +1,7 @@
 # Domain Name System (DNS)
 
+**DNS** (Domain Name System). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Application layer. Conventional DNS uses UDP or TCP port 53. Other transports and ports exist for encrypted DNS.

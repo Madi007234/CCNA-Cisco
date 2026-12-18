@@ -1,5 +1,7 @@
 # User Datagram Protocol (UDP)
 
+**UDP** (User Datagram Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Layer 4 transport. Ports identify endpoints. Examples include UDP 53 for many DNS queries and UDP 67/68 for DHCPv4.

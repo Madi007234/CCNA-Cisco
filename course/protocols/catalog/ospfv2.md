@@ -1,5 +1,7 @@
 # OSPFv2
 
+**OSPFv2** (Open Shortest Path First version 2). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 3 for IPv4. IP protocol 89, no TCP or UDP port.
 
 ## How it works

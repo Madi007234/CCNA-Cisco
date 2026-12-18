@@ -1,5 +1,7 @@
 # SFTP
 
+**SFTP** (SSH File Transfer Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer over SSH, commonly TCP 22. SFTP means SSH File Transfer Protocol, not FTP with TLS. Its messages travel in an SSH session rather than using FTP-style control and data connections.
 
 ## How it works

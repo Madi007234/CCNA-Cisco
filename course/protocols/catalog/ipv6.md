@@ -1,5 +1,7 @@
 # Internet Protocol Version 6 (IPv6)
 
+**IPv6** (Internet Protocol version 6). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Layer 3. IPv6 uses a Next Header field, not a TCP or UDP port number of its own.

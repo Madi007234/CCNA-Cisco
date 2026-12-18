@@ -1,5 +1,7 @@
 # IEEE 802.1X Port-Based Network Access Control
 
+**IEEE** (Institute of Electrical and Electronics Engineers). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Supplemental access-control topic.** IEEE 802.1X governs access to a switch port or wireless network. The supplicant and local authenticator exchange EAP over LAN (EAPOL) at Layer 2 without TCP or UDP ports. A separate connection from the authenticator to a backend can use RADIUS.
 
 ## Normal operation

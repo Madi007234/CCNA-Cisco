@@ -1,5 +1,7 @@
 # Transmission Control Protocol (TCP)
 
+**TCP** (Transmission Control Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Layer 4 transport. Ports identify endpoints. Common examples include TCP 80 for plain HTTP and TCP 443 for HTTPS.

@@ -1,5 +1,7 @@
 # Port Address Translation (PAT)
 
+**PAT** (Port Address Translation). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Address translation with Layer 4 identifiers. PAT has no listening port of its own.
 
 ## How it works

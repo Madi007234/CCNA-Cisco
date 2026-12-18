@@ -1,5 +1,7 @@
 # Rapid Spanning Tree Protocol (RSTP)
 
+**RSTP** (Rapid Spanning Tree Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 2. Control uses BPDUs, not transport ports.
 
 ## How it works

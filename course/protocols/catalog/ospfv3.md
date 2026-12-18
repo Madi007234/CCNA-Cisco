@@ -1,5 +1,7 @@
 # OSPFv3
 
+**OSPFv3** (Open Shortest Path First version 3). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 3. IP protocol 89. This lab uses IPv6.
 
 ## How it works

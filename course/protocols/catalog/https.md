@@ -1,5 +1,7 @@
 # HTTPS
 
+**HTTPS** (Hypertext Transfer Protocol Secure). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Conventional port:** 443. **Job:** carry HTTP with confidentiality, integrity, and server authentication.
 
 1. For HTTP/1.1 or HTTP/2 over HTTPS, the client establishes TCP and then negotiates TLS. In HTTP/3, QUIC over UDP incorporates the TLS handshake.

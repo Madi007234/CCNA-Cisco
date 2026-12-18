@@ -1,5 +1,7 @@
 # Internet Control Message Protocol for IPv6 (ICMPv6)
 
+**ICMPv6** (Internet Control Message Protocol for IPv6). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Layer 3 control. IPv6 Next Header 58. It has no TCP or UDP ports.

@@ -1,5 +1,7 @@
 # Cisco Discovery Protocol (CDP)
 
+**CDP** (Cisco Discovery Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 2 Cisco discovery. No transport port.
 
 ## How it works

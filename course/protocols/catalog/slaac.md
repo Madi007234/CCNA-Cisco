@@ -1,5 +1,7 @@
 # Stateless Address Autoconfiguration (SLAAC)
 
+**SLAAC** (Stateless Address Autoconfiguration). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** IPv6 Layer 3 address configuration driven by Router Advertisement messages. SLAAC is a process, not a separate transport protocol, and has no ports.

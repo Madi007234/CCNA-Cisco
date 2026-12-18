@@ -61,10 +61,10 @@ Use this page to see what each lesson covers. Open a lesson for walkthroughs, ex
 
 | Topic | What you will learn |
 | --- | --- |
-| [01. VLANs, trunks, Rapid PVST+ and LACP](extended/01-switching.md#01-vlans-trunks-rapid-pvst-and-lacp) | Topology, Base configuration, Verify LACP and STP, VTP as an optional topic, DHCP and port protection, 802.1X and AAA |
-| [02. OSPFv2, HSRP, IPv4 ACLs and QoS](extended/02-routing.md#02-ospfv2-hsrp-ipv4-acls-and-qos) | Exercise A. OSPFv2 and route verification, Exercise B. HSRP on a single LAN, Exercise C. ACLs and QoS on topology A |
+| [01. VLANs, trunks, Rapid PVST+ and LACP](extended/01-switching.md#01-vlans-trunks-rapid-pvst-and-lacp) | VLANs, trunks, and neighbor discovery, Loop prevention and link aggregation, Topology, Base configuration, Verify LACP and STP, VTP as an optional topic, DHCP and port protection, 802.1X and AAA |
+| [02. OSPFv2, HSRP, IPv4 ACLs and QoS](extended/02-routing.md#02-ospfv2-hsrp-ipv4-acls-and-qos) | Exercise A. OSPFv2 and route verification, Exercise B. HSRP on a single LAN, Exercise C. ACLs and QoS on topology A, Compare route exchange, Default-gateway resilience |
 | [03. WAN and branch connectivity](extended/03-wan.md#03-wan-and-branch-connectivity) | Serial link: compare Cisco HDLC and PPP, Compare WAN service options, Ten-minute design exercise |
-| [04. IPv6, routes and extension headers](extended/04-ipv6.md#04-ipv6-routes-and-extension-headers) | Addressing plan, Host addressing and Neighbor Discovery, Add single-area OSPFv3 for IPv6, Read a chain of extension headers |
+| [04. IPv6, routes and extension headers](extended/04-ipv6.md#04-ipv6-routes-and-extension-headers) | Addressing plan, Host addressing and Neighbor Discovery, Add single-area OSPFv3 for IPv6, Read a chain of extension headers, IPv6 dynamic routing |
 | [05. Automation, APIs and SDN](extended/05-automation.md#05-automation-apis-and-sdn) | Offline practice without credentials, Connect the report to a lab, Model SDN and APIs |
 
 ## Technical deep dives

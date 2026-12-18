@@ -20,6 +20,17 @@ To download only the view you want, open a branch and choose **Code → Download
 - [Switch access and management VLAN](https://github.com/Madi007234/ccna-cisco/tree/task/switch-access-management) - `task/switch-access-management`
 - [VLAN trunks and LACP EtherChannel](https://github.com/Madi007234/ccna-cisco/tree/task/vlan-etherchannel) - `task/vlan-etherchannel`
 
+## Packet Tracer starter activities
+
+- [IPv6 and ICMP](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab5) - `task/packet-tracer-lab5`
+- [Switch port security](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab7) - `task/packet-tracer-lab7`
+- [Virtual LANs](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab8) - `task/packet-tracer-lab8`
+- [First Hop Redundancy Protocols](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab9) - `task/packet-tracer-lab9`
+- [Dynamic Host Configuration Protocol](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab10) - `task/packet-tracer-lab10`
+- [Lab 11, part A](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab11a) - `task/packet-tracer-lab11a`
+- [Lab 11, part B](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab11b) - `task/packet-tracer-lab11b`
+- [Static routing](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab12) - `task/packet-tracer-lab12`
+
 ## Packet Tracer assessments
 
 - [Library Link practice](https://github.com/Madi007234/ccna-cisco/tree/task/pt-library-link) - `task/pt-library-link`

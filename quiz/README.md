@@ -4,7 +4,7 @@
 
 Download or clone the repository and open [index.html](index.html) in your browser. GitHub's file viewer shows the HTML as source. If you use **Download raw file**, save the result as `index.html` and open the downloaded file.
 
-Pick a topic, choose answers, and submit for a score and explanations. You can retry a topic without an account. Scores stay on the current page and are never uploaded. The quiz runs entirely offline after download.
+Start with Mixed Practice or select a topic. Answer one question at a time, review the explanation, and continue to the final score. Questions and choices are shuffled on each attempt. You can retry without an account. Scores stay on the current page and are never uploaded. The quiz runs entirely offline after download.
 
 | Topic groups | What to use |
 | --- | --- |

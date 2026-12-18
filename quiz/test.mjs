@@ -35,13 +35,15 @@ class Element {
   focus() { this.focused = true; }
 }
 
-function start(data = banks) {
+function start(data = banks, search = '') {
   const view = Object.fromEntries([
     'bank', 'assessment-data', 'progress', 'progress-text', 'title', 'exam', 'results',
-    'questions', 'review', 'play', 'result-note', 'score', 'retry', 'pick'
+    'question', 'feedback', 'play', 'result-note', 'score', 'retry', 'check', 'next', 'round-name'
   ].map(key => [key, new Element(key)]));
   view['assessment-data'].textContent = JSON.stringify(data);
   runInNewContext(code, {
+    Math: { random: () => 0, floor: Math.floor, round: Math.round },
+    location: { search }, URLSearchParams,
     document: {
       getElementById: name => view[name],
       createElement: kind => new Element(kind)
@@ -61,42 +63,67 @@ test('standalone bundle embeds every bank exactly and safely', () => {
   assert.doesNotMatch(html, /<script[^>]+ src=|<link[^>]+ href=/);
 });
 
-test('radio choice, submit, per-question feedback and retry use the actual UI script', () => {
-  const view = start();
-  const question = banks[0].questions[0];
-  const group = view.questions.children[0];
-  const choice = group.children[question.correct + 1].children[0];
-  assert.equal(choice.type, 'radio');
-  choice.fire('change');
-  assert.equal(view.progress.value, 1);
+
+const group = view => view.question.children[0];
+const current = view => group(view).children[0].textContent;
+const radios = view => group(view).children.slice(1).map(label => label.children[0]);
+const submit = (view, key) => {
+  radios(view).find(input => Number(input.value) === key).fire('change');
   view.exam.fire('submit');
-  assert.equal(view.score.textContent, '1 / ' + banks[0].questions.length + ' correct');
-  assert.equal(view.review.children[0].children[1].textContent, 'Correct');
-  assert.equal(view.score.focused, true);
+};
+
+test('mixed round contains ten distinct prompts and grading follows shuffled keys', () => {
+  const view = start();
+  const unique = new Map(banks.flatMap(bank => bank.questions).map(q => [q.prompt, q]));
+  const prompts = new Set();
+  for (let i = 0; i < 10; i++) {
+    const prompt = current(view);
+    const q = unique.get(prompt);
+    prompts.add(prompt);
+    assert.notEqual(radios(view)[0].value, '0');
+    submit(view, q.correct);
+    assert.equal(view.feedback.children[0].textContent, 'Correct');
+    assert.equal(view.feedback.focused, true);
+    view.exam.fire('submit');
+    view.next.fire('click');
+  }
+  assert.equal(prompts.size, 10);
+  assert.equal(view.results.hidden, false);
+  assert.equal(view.score.textContent, '10 / 10 correct');
   view.retry.fire('click');
-  assert.equal(view.progress.value, 0);
   assert.equal(view.results.hidden, true);
-  assert.equal(view.questions.querySelector('input').focused, true);
+  assert.equal(view.progress.value, 0);
 });
 
-test('selecting a bank resets progress and treats blanks as unanswered', () => {
+test('topic deep link is validated and a wrong answer explains the correct choice', () => {
+  const target = banks.at(-1);
+  const view = start(banks, '?quiz=' + target.id);
+  assert.equal(view['round-name'].textContent, target.title);
+  const q = target.questions.find(candidate => candidate.prompt === current(view));
+  submit(view, (q.correct + 1) % q.choices.length);
+  assert.equal(view.feedback.children[0].textContent, 'Correct answer: ' + q.choices[q.correct]);
+  assert.equal(view.feedback.children[1].textContent, q.explanation);
+  const invalid = start(banks, '?quiz=not-a-bank');
+  assert.equal(invalid['round-name'].textContent, 'Mixed practice');
+});
+
+test('topic picker resets progress and rejects submit without a choice', () => {
   const view = start();
-  const next = banks.at(-1);
-  view.bank.value = next.id;
-  view.bank.fire('change');
-  assert.equal(view.title.textContent, next.title);
   view.exam.fire('submit');
-  assert.equal(view.score.textContent, '0 / ' + next.questions.length + ' correct');
-  assert.equal(view.review.children[0].children[1].textContent, 'Unanswered');
+  assert.equal(view.feedback.hidden, true);
+  view.bank.value = banks[0].id;
+  view.bank.fire('change');
+  assert.equal(view['round-name'].textContent, banks[0].title);
+  assert.equal(view.progress.value, 0);
 });
 
-test('data that looks like markup is inserted as text', () => {
+test('markup-looking content is displayed as text', () => {
   const text = '<script>not HTML</script> & text';
   const view = start([{
     id: 'markup', title: text,
-    questions: [{ prompt: text, choices: [text, 'Other'], correct: 0, explanation: text }]
+    questions: [{ id: 'm', prompt: text, choices: [text, 'Other'], correct: 0, explanation: text }]
   }]);
-  assert.equal(view.title.textContent, text);
-  view.exam.fire('submit');
-  assert.equal(view.review.children[0].children.at(-1).textContent, text);
+  assert.equal(current(view), text);
+  submit(view, 0);
+  assert.equal(view.feedback.children[1].textContent, text);
 });

@@ -1,132 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>CCNA Practice Quiz</title>
+<title>CCNA Practice</title>
 <style>
-:root{color-scheme:dark;--bg:#101222;--surface:#191d36;--text:#f3f5ff;--muted:#adb7d9;--accent:#ab9bff;--mint:#8ae8cd;--line:#3b466b;--miss:#ffc3ce}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#282454,var(--bg) 54%);color:var(--text);font:16px/1.6 system-ui,sans-serif;min-height:100vh}
-main{max-width:900px;padding:clamp(1rem,5vw,3.5rem);margin:auto}h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1;margin:.6rem 0 1rem;letter-spacing:-.05em}h2,h3,p{margin-top:0}.tag{font-weight:700;color:var(--mint);letter-spacing:.13em;text-transform:uppercase;font-size:.8rem}.muted{color:var(--muted)}
-.panel{padding:clamp(1rem,4vw,2rem);border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 16px 34px #0004;margin:1rem 0}
-label,legend{font-weight:600}fieldset{margin:1.25rem 0;padding:0;border:0;min-width:0}legend{padding:0;margin:0 0 .65rem;width:100%;overflow-wrap:anywhere}.choice{display:flex;align-items:baseline;gap:.7rem;padding:.65rem .85rem;margin:.4rem 0;border:1px solid var(--line);border-radius:10px;cursor:pointer;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--accent);background:#2d2650}.choice input{accent-color:var(--accent);flex:none;margin:0}.choice:focus-within{outline:2px solid var(--mint);outline-offset:2px}
-button,select{font:inherit;border-radius:10px;padding:.65rem .9rem;border:1px solid var(--line)}select{width:100%;background:#101426;color:var(--text);margin:.35rem 0 0}button{font-weight:750;cursor:pointer;color:#171329;background:var(--accent)}button.secondary{background:#101426;color:var(--text)}:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-progress{width:100%;height:.75rem;accent-color:var(--mint)}.controls{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}.response{padding:1rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.good{color:var(--mint)}.wrong{color:var(--miss)}[hidden]{display:none!important}@media(max-width:420px){button{width:100%}.panel{border-radius:14px}}
+:root{font:16px/1.55 system-ui,sans-serif;color:#18233c;background:#f6f8fb;--ink:#18233c;--line:#ccd5e2;--green:#086548}*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:730px;margin:auto;padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}h1{font-size:1.15rem;margin:0}label,legend{font-weight:650}select,button{font:inherit;padding:.55rem .8rem;border-radius:7px;border:1px solid var(--line);color:var(--ink);background:white}select{max-width:min(77vw,285px)}main{padding-top:2.2rem}.meta{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;color:#4b5872}progress{width:100%;height:.55rem;accent-color:var(--green);display:block;margin:.6rem 0 1.1rem}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,5vw,2rem)}fieldset{padding:0;margin:0;border:0;min-width:0}legend{font-size:clamp(1.13rem,3vw,1.45rem);padding:0;margin-bottom:1rem;overflow-wrap:anywhere}.choice{display:flex;gap:.75rem;align-items:baseline;border:1px solid var(--line);border-radius:8px;margin:.55rem 0;padding:.65rem .8rem;cursor:pointer;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--green);background:#edf9f3}.choice input{accent-color:var(--green);flex:none}button{cursor:pointer;font-weight:650}.primary{background:var(--green);border-color:var(--green);color:#fff}.actions{margin-top:1rem;display:flex;gap:.65rem;flex-wrap:wrap}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #3364ca;outline-offset:3px}#feedback{border-left:3px solid var(--green);padding:.6rem .8rem;background:#eff8f3;margin:.8rem 0 0}#feedback.wrong{border-color:#9a5210;background:#fff3e3}#feedback p{margin:.2rem 0}.note{font-size:.86rem;color:#4b5872;margin:.9rem 0}[hidden]{display:none!important}@media(max-width:390px){.actions button{width:100%}}
 </style>
-</head>
-<body>
+<header><div class="bar"><h1>CCNA Practice</h1><div><label for="bank">Topic</label> <select id="bank"></select></div></div></header>
 <main>
-<p class="tag">Original practice • Offline</p>
-<h1>CCNA Practice Quiz</h1>
-<p class="muted">Pick a topic, answer at your own pace, and review the explanations. These are original study questions, not official Cisco exam questions. Nothing is sent or saved by the quiz.</p>
-<section class="panel" aria-label="Quiz settings">
-<label for="bank">Quiz</label>
-<select id="bank"></select>
-</section>
-<section id="play" class="panel" aria-label="Questions">
-<h2 id="title"></h2>
-<p id="progress-text" role="status"></p>
-<progress id="progress" aria-labelledby="progress-text" value="0"></progress>
+<div class="meta"><span id="round-name"></span><span id="progress-text" aria-live="polite"></span></div>
+<progress id="progress" aria-labelledby="progress-text"></progress>
+<section id="play" class="card" aria-label="Practice question">
 <form id="exam">
-<div id="questions"></div>
-<button type="submit">Check answers</button>
+<div id="question"></div>
+<div id="feedback" role="status" tabindex="-1" hidden></div>
+<div class="actions"><button class="primary" id="check" disabled>Check answer</button><button class="primary" id="next" type="button" hidden>Next question</button></div>
 </form>
 </section>
-<section id="results" class="panel" aria-labelledby="score" hidden>
-<h2 id="score" tabindex="-1"></h2>
-<p id="result-note" class="muted"></p>
-<div id="review"></div>
-<div class="controls">
-<button id="retry" type="button">Retry this quiz</button>
-<button id="pick" type="button" class="secondary">Choose another quiz</button>
-</div>
+<section id="results" class="card" aria-labelledby="score" hidden>
+<h2 id="score" tabindex="-1"></h2><p id="result-note"></p>
+<button id="retry" class="primary" type="button">Start a new round</button>
 </section>
+<p class="note">Original practice questions, not official Cisco exam items. Your progress stays on this page.</p>
 <noscript><p>Enable JavaScript to take the offline quiz.</p></noscript>
 </main>
 <script type="application/json" id="assessment-data">__ASSESSMENT_DATA__</script>
 <script>
 'use strict';
 const banks = JSON.parse(document.getElementById('assessment-data').textContent);
-const ui = name => document.getElementById(name);
-const pick = ui('bank');
-let bank, answers;
-function element(kind, value) {
-  const item = document.createElement(kind);
-  if (value !== undefined) item.textContent = value;
-  return item;
+const ui = id => document.getElementById(id);
+const selector = ui('bank');
+let round, index, score, selection, checked;
+function el(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
-function progress() {
-  const marked = answers.filter(answer => answer !== null).length;
-  ui('progress').max = answers.length;
-  ui('progress').value = marked;
-  ui('progress-text').textContent = marked + ' of ' + answers.length + ' answered';
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
-function openQuiz() {
-  bank = banks.find(item => item.id === pick.value) || banks[0];
-  answers = bank.questions.map(() => null);
-  ui('title').textContent = bank.title;
+function unique(questions) {
+  const seen = new Set();
+  return questions.filter(question => {
+    if (seen.has(question.id)) return false;
+    seen.add(question.id);
+    return true;
+  });
+}
+function option(value, title) {
+  const node = el('option', title);
+  node.value = value;
+  selector.append(node);
+}
+option('mixed', 'Mixed practice');
+for (const bank of banks) option(bank.id, bank.title);
+const requested = new URLSearchParams(location.search).get('quiz');
+if (banks.some(bank => bank.id === requested)) selector.value = requested;
+function start(focus = false) {
+  const bank = banks.find(item => item.id === selector.value);
+  const pool = unique(bank ? bank.questions : banks.flatMap(item => item.questions));
+  round = shuffle(pool).slice(0, bank ? pool.length : 10).map(question => ({
+    ...question,
+    options: shuffle(question.choices.map((text, key) => ({ text, key })))
+  }));
+  index = 0;
+  score = 0;
+  ui('round-name').textContent = bank ? bank.title : 'Mixed practice';
   ui('results').hidden = true;
   ui('play').hidden = false;
-  ui('review').replaceChildren();
-  const groups = bank.questions.map((q, index) => {
-    const box = element('fieldset');
-    box.append(element('legend', (index + 1) + '. ' + q.prompt));
-    q.choices.forEach((choice, option) => {
-      const label = element('label');
-      label.className = 'choice';
-      const radio = element('input');
-      radio.type = 'radio';
-      radio.name = 'question-' + index;
-      radio.value = String(option);
-      radio.addEventListener('change', () => {
-        answers[index] = option;
-        progress();
-      });
-      label.append(radio, element('span', choice));
-      box.append(label);
+  render(focus);
+}
+function render(focus) {
+  selection = null;
+  checked = false;
+  const q = round[index];
+  ui('progress').max = round.length;
+  ui('progress').value = index;
+  ui('progress-text').textContent = 'Question ' + (index + 1) + ' of ' + round.length;
+  ui('check').disabled = true;
+  ui('check').hidden = false;
+  ui('next').hidden = true;
+  ui('feedback').hidden = true;
+  ui('feedback').replaceChildren();
+  const group = el('fieldset');
+  const legend = el('legend', q.prompt);
+  legend.tabIndex = -1;
+  group.append(legend);
+  for (const { text, key } of q.options) {
+    const label = el('label');
+    label.className = 'choice';
+    const input = el('input');
+    input.type = 'radio';
+    input.name = 'answer';
+    input.value = String(key);
+    input.addEventListener('change', () => {
+      selection = key;
+      ui('check').disabled = false;
     });
-    return box;
-  });
-  ui('questions').replaceChildren(...groups);
-  progress();
+    label.append(input, el('span', text));
+    group.append(label);
+  }
+  ui('question').replaceChildren(group);
+  if (focus) legend.focus();
 }
-for (const item of banks) {
-  const option = element('option', item.title + ' (' + item.questions.length + ')');
-  option.value = item.id;
-  pick.append(option);
-}
-pick.addEventListener('change', openQuiz);
+selector.addEventListener('change', () => start(true));
 ui('exam').addEventListener('submit', event => {
   event.preventDefault();
-  const correct = bank.questions.filter((question, index) => question.correct === answers[index]).length;
-  const missed = answers.filter(answer => answer === null).length;
-  ui('score').textContent = correct + ' / ' + answers.length + ' correct';
-  ui('result-note').textContent = Math.round(100 * correct / answers.length) + '% · ' +
-    missed + ' unanswered. Unanswered questions count as incorrect.';
-  const blocks = bank.questions.map((q, index) => {
-    const result = element('article');
-    result.className = 'response';
-    const actual = answers[index];
-    const status = element('p', actual === q.correct ? 'Correct' : actual === null ? 'Unanswered' : 'Incorrect');
-    status.className = actual === q.correct ? 'good' : 'wrong';
-    result.append(element('h3', (index + 1) + '. ' + q.prompt), status,
-      element('p', 'Your answer: ' + (actual !== null ? q.choices[actual] : 'Not answered')),
-      element('p', 'Correct answer: ' + q.choices[q.correct]),
-      element('p', q.explanation));
-    return result;
-  });
-  ui('review').replaceChildren(...blocks);
+  if (checked || selection === null) return;
+  checked = true;
+  const q = round[index];
+  const right = selection === q.correct;
+  if (right) score++;
+  ui('question').querySelector('fieldset').disabled = true;
+  ui('check').hidden = true;
+  ui('next').textContent = index + 1 === round.length ? 'See results' : 'Next question';
+  ui('next').hidden = false;
+  ui('progress').value = index + 1;
+  const feedback = ui('feedback');
+  feedback.className = right ? '' : 'wrong';
+  feedback.replaceChildren(el('strong', right ? 'Correct' : 'Correct answer: ' + q.choices[q.correct]), el('p', q.explanation));
+  feedback.hidden = false;
+  feedback.focus();
+});
+ui('next').addEventListener('click', () => {
+  if (!checked) return;
+  index++;
+  if (index < round.length) {
+    render(true);
+    return;
+  }
+  ui('progress-text').textContent = round.length + ' of ' + round.length + ' complete';
   ui('play').hidden = true;
   ui('results').hidden = false;
+  ui('score').textContent = score + ' / ' + round.length + ' correct';
+  ui('result-note').textContent = Math.round(score * 100 / round.length) + '%. Start a new round for a fresh order, or select a topic.';
   ui('score').focus();
 });
-ui('retry').addEventListener('click', () => {
-  openQuiz();
-  ui('questions').querySelector('input').focus();
-});
-ui('pick').addEventListener('click', () => pick.focus());
-openQuiz();
+ui('retry').addEventListener('click', () => start(true));
+start();
 </script>
-</body>
 </html>

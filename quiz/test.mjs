@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 const read = relative => readFileSync(new URL(relative, import.meta.url), 'utf8');
-const html = read('./index.html');
+const bankPath = new URL('./drive-bank.json', import.meta.url);
+const stored = existsSync(bankPath);
+const sample = { title: 'Synthetic test fixture', questions: Array.from({ length: 12 }, (_, i) => ({
+  id: String(i), prompt: 'Question ' + i, choices: ['A', 'B', 'C'], correct: i % 3, explanation: 'Example feedback'
+})) };
+const source = stored ? JSON.parse(read('./drive-bank.json')) : sample;
+const html = stored ? read('./index.html') : read('./template.html').replace('__ASSESSMENT_DATA__', JSON.stringify({ questions: sample.questions }));
 const serialized = html.match(/<script type="application\/json" id="assessment-data">([^<]+)<\/script>/)[1];
-const banks = JSON.parse(serialized);
+const bank = JSON.parse(serialized);
 const code = html.match(/<script>\n([\s\S]+?)<\/script>/)[1];
 
 class Element {
@@ -35,13 +41,14 @@ class Element {
   focus() { this.focused = true; }
 }
 
-function start(data = banks) {
+function start(data = bank) {
   const view = Object.fromEntries([
-    'bank', 'assessment-data', 'progress', 'progress-text', 'title', 'exam', 'results',
-    'questions', 'review', 'play', 'result-note', 'score', 'retry', 'pick'
+    'assessment-data', 'progress', 'progress-text', 'title', 'exam', 'results',
+    'question', 'feedback', 'play', 'result-note', 'score', 'retry', 'check', 'next'
   ].map(key => [key, new Element(key)]));
   view['assessment-data'].textContent = JSON.stringify(data);
   runInNewContext(code, {
+    Math: { random: () => 0, floor: Math.floor, round: Math.round },
     document: {
       getElementById: name => view[name],
       createElement: kind => new Element(kind)
@@ -50,53 +57,83 @@ function start(data = banks) {
   return view;
 }
 
-test('standalone bundle embeds every bank exactly and safely', () => {
-  const files = readdirSync(new URL('../course/assessments/', import.meta.url))
-    .filter(file => file.endsWith('.json')).sort();
-  assert.deepEqual(banks, files.map(file => {
-    const input = JSON.parse(read('../course/assessments/' + file));
-    return { id: file.slice(0, -5), title: input.title, questions: input.questions };
-  }));
+test('only the designated bank is embedded and data cannot close the script', () => {
+  assert.deepEqual(Object.keys(bank), ['questions']);
+  assert.equal(bank.questions.length, source.questions.length);
+  const family = /^(?:Window TCP|OSPF OSPF|Route RT|Flow TCP|Trunk VLAN|Address IPv[46]|STP STP|Design IP[46]|Wildcard ACL|Bundle EC|ARP ARP|Plan IPv[46]|Static RT|Console CLI|Case APP|IPv[46] IP[46]|NAT pool|SVI VLAN|Ticket NF|Frame ETH|Topology NF|ACL trace|ACL interface)-[0-9]+:[ \t]*/i;
+  const wrapper = /^(?:(?:Review|Variant) +[0-9]+(?: *\((?:week|module) +[0-9]+\))?|(?:Week|Module) +[0-9]+):[ \t]*/i;
+  for (const [i, original] of source.questions.entries()) {
+    const { id, prompt, choices, correct, explanation } = original;
+    let expected = prompt;
+    for (;;) {
+      const candidate = expected.replace(wrapper, '').replace(family, '');
+      if (candidate === expected) break;
+      expected = candidate;
+    }
+    assert.deepEqual(bank.questions[i], { id, prompt: expected.trim() ? expected : prompt, choices, correct, explanation });
+  }
+  assert.equal(new Set(bank.questions.map(q => q.id)).size, bank.questions.length);
   assert.doesNotMatch(serialized, /[<>&]/);
-  assert.doesNotMatch(html, /<script[^>]+ src=|<link[^>]+ href=/);
+  assert.doesNotMatch(html, /<select\\b|<script[^>]+ src=|<link[^>]+ href=/);
 });
 
-test('radio choice, submit, per-question feedback and retry use the actual UI script', () => {
-  const view = start();
-  const question = banks[0].questions[0];
-  const group = view.questions.children[0];
-  const choice = group.children[question.correct + 1].children[0];
-  assert.equal(choice.type, 'radio');
-  choice.fire('change');
-  assert.equal(view.progress.value, 1);
+test('the reported Review week and trunk IDs are stripped without changing 802.1Q', {skip: !stored}, () => {
+  const prefix = 'Review 365171 (week 10): Trunk VLAN-267656: ';
+  const original = source.questions.find(q => q.prompt.startsWith(prefix));
+  assert.ok(original, 'expected the reported source question');
+  const display = bank.questions.find(q => q.id === original.id).prompt;
+  assert.equal(display, original.prompt.slice(prefix.length));
+  assert.match(display, /^On an 802\.1Q trunk,/);
+});
+
+const group = view => view.question.children[0];
+const current = view => group(view).children[0].textContent;
+const radios = view => group(view).children.slice(1).map(label => label.children[0]);
+const submit = (view, key) => {
+  radios(view).find(input => Number(input.value) === key).fire('change');
   view.exam.fire('submit');
-  assert.equal(view.score.textContent, '1 / ' + banks[0].questions.length + ' correct');
-  assert.equal(view.review.children[0].children[1].textContent, 'Correct');
-  assert.equal(view.score.focused, true);
+};
+
+test('round contains ten distinct prompts and grading follows shuffled keys', () => {
+  const view = start(sample);
+  const unique = new Map(sample.questions.map(q => [q.prompt, q]));
+  const prompts = new Set();
+  for (let i = 0; i < 10; i++) {
+    const prompt = current(view);
+    const q = unique.get(prompt);
+    prompts.add(prompt);
+    assert.notEqual(radios(view)[0].value, '0');
+    submit(view, q.correct);
+    assert.equal(view.feedback.children[0].textContent, 'Correct');
+    assert.equal(view.feedback.focused, true);
+    view.exam.fire('submit');
+    view.next.fire('click');
+  }
+  assert.equal(prompts.size, 10);
+  assert.equal(view.results.hidden, false);
+  assert.equal(view.score.textContent, '10 / 10 correct');
   view.retry.fire('click');
-  assert.equal(view.progress.value, 0);
   assert.equal(view.results.hidden, true);
-  assert.equal(view.questions.querySelector('input').focused, true);
+  assert.equal(view.progress.value, 0);
 });
 
-test('selecting a bank resets progress and treats blanks as unanswered', () => {
-  const view = start();
-  const next = banks.at(-1);
-  view.bank.value = next.id;
-  view.bank.fire('change');
-  assert.equal(view.title.textContent, next.title);
+test('wrong answers show the original explanation and blank submit is ignored', () => {
+  const view = start(sample);
   view.exam.fire('submit');
-  assert.equal(view.score.textContent, '0 / ' + next.questions.length + ' correct');
-  assert.equal(view.review.children[0].children[1].textContent, 'Unanswered');
+  assert.equal(view.feedback.hidden, true);
+  const q = sample.questions.find(candidate => candidate.prompt === current(view));
+  submit(view, (q.correct + 1) % q.choices.length);
+  assert.equal(view.feedback.children[0].textContent, 'Correct answer: ' + q.choices[q.correct]);
+  assert.equal(view.feedback.children[1].textContent, q.explanation);
 });
 
-test('data that looks like markup is inserted as text', () => {
+test('markup-looking content is displayed as text', () => {
   const text = '<script>not HTML</script> & text';
-  const view = start([{
+  const view = start({
     id: 'markup', title: text,
-    questions: [{ prompt: text, choices: [text, 'Other'], correct: 0, explanation: text }]
-  }]);
-  assert.equal(view.title.textContent, text);
-  view.exam.fire('submit');
-  assert.equal(view.review.children[0].children.at(-1).textContent, text);
+    questions: [{ id: 'm', prompt: text, choices: [text, 'Other'], correct: 0, explanation: text }]
+  });
+  assert.equal(current(view), text);
+  submit(view, 0);
+  assert.equal(view.feedback.children[1].textContent, text);
 });

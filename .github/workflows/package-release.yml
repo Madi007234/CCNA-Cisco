@@ -113,10 +113,19 @@ jobs:
       - name: Smoke-test the trainer over loopback
         run: |
           docker buildx build --load -t ccna-trainer-smoke trainer
-          container=$(docker run -d --rm --read-only --cap-drop ALL -p 127.0.0.1::8080 ccna-trainer-smoke)
-          trap 'docker stop "$container" >/dev/null' EXIT
+          container=$(docker run -d --read-only --cap-drop ALL -p 127.0.0.1::8080 ccna-trainer-smoke)
+          cleanup() {
+            status=$?
+            if (( status != 0 )); then
+              docker inspect --format '{{json .State}}' "$container" || true
+              docker logs "$container" || true
+            fi
+            docker rm -f "$container" >/dev/null || true
+            return "$status"
+          }
+          trap cleanup EXIT
           port=$(docker port "$container" 8080/tcp | cut -d: -f2)
-          curl --fail --silent --show-error --retry 6 --retry-connrefused -o /tmp/trainer.html "http://127.0.0.1:$port/"
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 -o /tmp/trainer.html "http://127.0.0.1:$port/"
           grep -q 'Subnetting practice' /tmp/trainer.html
           curl --fail --silent --show-error -I "http://127.0.0.1:$port/app.mjs" | grep -Ei '^content-type: (text|application)/javascript'
       - name: Publish Linux containers for AMD64 and ARM64

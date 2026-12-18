@@ -62,3 +62,9 @@ flowchart LR
 - Does TCP preserve the boundaries of application writes? **No.** The application frames messages in the byte stream.
 
 Sources: [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293), [RFC 768](https://www.rfc-editor.org/rfc/rfc768).
+
+## Transport choices
+
+- [**TCP** (Transmission Control Protocol)](../protocols/catalog/tcp.md) - Trace reliable ordered delivery and retransmission.
+- [**UDP** (User Datagram Protocol)](../protocols/catalog/udp.md) - Compare independent datagrams without a transport handshake.
+- [QUIC](../protocols/catalog/quic.md) - See how a secure multiplexed transport uses UDP datagrams.

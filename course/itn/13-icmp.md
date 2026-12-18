@@ -58,3 +58,8 @@ In PC-A - R1 - R2 - PC-B, confirm interface state and addressing first.
 3. Does no Echo Reply mean the host is off? **No.** Traffic may be filtered, lost, or unable to return.
 
 Sources: [RFC 792](https://www.rfc-editor.org/rfc/rfc792), [RFC 4443](https://www.rfc-editor.org/rfc/rfc4443).
+
+## Network diagnostics
+
+- [**ICMPv4** (Internet Control Message Protocol for IPv4)](../protocols/catalog/icmpv4.md) - Interpret Echo, Destination Unreachable, and Time Exceeded.
+- [**ICMPv6** (Internet Control Message Protocol for IPv6)](../protocols/catalog/icmpv6.md) - Compare IPv6 diagnostics, including Packet Too Big.

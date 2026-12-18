@@ -49,7 +49,7 @@ In the [first routing lab](labs/router-dual-stack/README.md), put the two PCs on
 | --- | --- |
 | [Protocol guide](course/protocols/README.md) and [glossary](course/GLOSSARY.md) | Follow a packet or look up a protocol, layer, or abbreviation. |
 | [IOS commands](docs/ios-command-reference.md) and [real equipment](docs/real-equipment.md) | Find a verification command or prepare work on an authorized device. |
-| [Python packet examples](examples/protocols/) and [JavaScript route lookup](examples/forwarding/) | Run small experiments alongside the notes. |
+| [Programming labs](examples/README.md) | Run focused exercises in Python, JavaScript, Go, C, Java, and Perl. |
 | [All task branches](docs/branches.md) and [worked solutions](docs/worked-solutions.md) | Find a separate task or review a solution after trying it. |
 | [Classroom setup](docs/classroom.md) and [course checks](https://github.com/Madi007234/CCNA-Cisco/actions) | Run the grader in a classroom or see the Windows, Linux, and macOS test results. |
 

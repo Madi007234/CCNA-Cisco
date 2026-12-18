@@ -2,6 +2,17 @@
 
 Use a fork for personal practice. It has its own branches, submissions, and Actions runs. You do not need write access to the course repository.
 
+## Match your topic to a lab
+
+| If you just studied | Do this next | Collect this evidence |
+| --- | --- | --- |
+| IP addressing and default gateways | [Dual-stack router](../labs/router-dual-stack/README.md) | Interface state plus an IPv4 and IPv6 ping between the two LANs |
+| VLANs and trunks | [VLAN and EtherChannel](../labs/vlan-etherchannel/README.md) | Access VLAN membership, trunk allowance, and bundled links |
+| Routing and OSPF | [OSPF and default routes](../labs/ospf-static-default/README.md) | A neighbor state, installed remote route, and end-to-end test |
+| ACLs | [IPv4 access control](../labs/ipv4-acl/README.md) | One expected permit and one expected deny from the lab |
+
+Use the [curriculum](../course/README.md) for the reading order or use [mixed practice](https://madi007234.github.io/CCNA-Cisco/) to spot weak areas first. Each quiz round lets you review or retry only the questions you missed.
+
 ## 1. Make a copy
 
 1. Open the [course repository](https://github.com/Madi007234/CCNA-Cisco) and select **Fork**.

@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>CCNA Practice</title>
 <style>
-:root{font:16px/1.55 system-ui,sans-serif;color:#18233c;background:#f6f8fb;--ink:#18233c;--line:#ccd5e2;--green:#086548}*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:730px;margin:auto;padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}h1{font-size:1.15rem;margin:0}label,legend{font-weight:650}button{font:inherit;padding:.55rem .8rem;border-radius:7px;border:1px solid var(--line);color:var(--ink);background:white}main{padding-top:2.2rem}.meta{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;color:#4b5872}progress{width:100%;height:.55rem;accent-color:var(--green);display:block;margin:.6rem 0 1.1rem}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,5vw,2rem)}fieldset{padding:0;margin:0;border:0;min-width:0}legend{font-size:clamp(1.13rem,3vw,1.45rem);padding:0;margin-bottom:1rem;overflow-wrap:anywhere}.choice{display:flex;gap:.75rem;align-items:baseline;border:1px solid var(--line);border-radius:8px;margin:.55rem 0;padding:.65rem .8rem;cursor:pointer;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--green);background:#edf9f3}.choice input{accent-color:var(--green);flex:none}button{cursor:pointer;font-weight:650}.primary{background:var(--green);border-color:var(--green);color:#fff}.actions{margin-top:1rem;display:flex;gap:.65rem;flex-wrap:wrap}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #3364ca;outline-offset:3px}#feedback{border-left:3px solid var(--green);padding:.6rem .8rem;background:#eff8f3;margin:.8rem 0 0}#feedback.wrong{border-color:#9a5210;background:#fff3e3}#feedback p{margin:.2rem 0}.note{font-size:.86rem;color:#4b5872;margin:.9rem 0}[hidden]{display:none!important}@media(max-width:390px){.actions button{width:100%}}
+:root{font:16px/1.55 system-ui,sans-serif;color:#18233c;background:#f6f8fb;--ink:#18233c;--line:#ccd5e2;--green:#086548}*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:730px;margin:auto;padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}h1{font-size:1.15rem;margin:0}label,legend{font-weight:650}button{font:inherit;padding:.55rem .8rem;border-radius:7px;border:1px solid var(--line);color:var(--ink);background:white}main{padding-top:2.2rem}.meta{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;color:#4b5872}progress{width:100%;height:.55rem;accent-color:var(--green);display:block;margin:.6rem 0 1.1rem}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,5vw,2rem)}fieldset{padding:0;margin:0;border:0;min-width:0}legend{font-size:clamp(1.13rem,3vw,1.45rem);padding:0;margin-bottom:1rem;overflow-wrap:anywhere}.choice{display:flex;gap:.75rem;align-items:baseline;border:1px solid var(--line);border-radius:8px;margin:.55rem 0;padding:.65rem .8rem;cursor:pointer;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--green);background:#edf9f3}.choice input{accent-color:var(--green);flex:none}button{cursor:pointer;font-weight:650}.primary{background:var(--green);border-color:var(--green);color:#fff}.actions{margin-top:1rem;display:flex;gap:.65rem;flex-wrap:wrap}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #3364ca;outline-offset:3px}#feedback{border-left:3px solid var(--green);padding:.6rem .8rem;background:#eff8f3;margin:.8rem 0 0}#feedback.wrong{border-color:#9a5210;background:#fff3e3}#feedback p{margin:.2rem 0}.review{margin:1rem 0}.review summary{font-weight:650;cursor:pointer}.review li{padding:.35rem 0;overflow-wrap:anywhere}.review li p{margin:.2rem 0}[hidden]{display:none!important}@media(max-width:390px){.actions button{width:100%}}
 </style>
 <header><div class="bar"><h1>CCNA Practice</h1></div></header>
 <main>
@@ -20,7 +20,11 @@
 </section>
 <section id="results" class="card" aria-labelledby="score" hidden>
 <h2 id="score" tabindex="-1"></h2><p id="result-note"></p>
+<details class="review" id="review" hidden><summary>Review missed answers</summary><ol id="missed-list"></ol></details>
+<div class="actions">
 <button id="retry" class="primary" type="button">Start a new round</button>
+<button id="retry-missed" type="button" hidden>Retry missed</button>
+</div>
 </section>
 <noscript><p>Enable JavaScript to take the offline quiz.</p></noscript>
 </main>
@@ -29,7 +33,7 @@
 'use strict';
 const bank = JSON.parse(document.getElementById('assessment-data').textContent);
 const ui = id => document.getElementById(id);
-let round, index, score, selection, checked;
+let round, index, score, selection, checked, missed;
 function el(tag, text) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -43,13 +47,25 @@ function shuffle(items) {
   }
   return copy;
 }
-function start(focus = false) {
-  round = shuffle(bank.questions).slice(0, 10).map(question => ({
+function start(focus = false, pool = bank.questions) {
+  const prompts = new Set();
+  const uniqueQuestions = shuffle(pool).filter(question => {
+    const key = question.prompt.trim().replace(/\s+/g, ' ').toLowerCase();
+    if (prompts.has(key)) return false;
+    prompts.add(key);
+    return true;
+  });
+  round = uniqueQuestions.slice(0, 10).map(question => ({
     ...question,
     options: shuffle(question.choices.map((text, key) => ({ text, key })))
   }));
   index = 0;
   score = 0;
+  missed = [];
+  ui('review').open = false;
+  ui('review').hidden = true;
+  ui('missed-list').replaceChildren();
+  ui('retry-missed').hidden = true;
   ui('results').hidden = true;
   ui('play').hidden = false;
   render(focus);
@@ -94,6 +110,7 @@ ui('exam').addEventListener('submit', event => {
   const q = round[index];
   const right = selection === q.correct;
   if (right) score++;
+  else missed.push({ question: q, selected: selection });
   ui('question').querySelector('fieldset').disabled = true;
   ui('check').hidden = true;
   ui('next').textContent = index + 1 === round.length ? 'See results' : 'Next question';
@@ -116,10 +133,29 @@ ui('next').addEventListener('click', () => {
   ui('play').hidden = true;
   ui('results').hidden = false;
   ui('score').textContent = score + ' / ' + round.length + ' correct';
-  ui('result-note').textContent = Math.round(score * 100 / round.length) + '%. Start a new round for a fresh mix.';
+  ui('result-note').textContent = Math.round(score * 100 / round.length) + '%';
+  const entries = missed.map(({ question, selected }) => {
+    const row = el('li');
+    row.append(
+      el('strong', question.prompt),
+      el('p', 'Your answer: ' + question.choices[selected]),
+      el('p', 'Correct answer: ' + question.choices[question.correct]),
+      el('p', question.explanation)
+    );
+    return row;
+  });
+  ui('missed-list').replaceChildren(...entries);
+  ui('review').hidden = !entries.length;
+  ui('retry-missed').hidden = !entries.length;
+  ui('retry-missed').textContent = 'Retry missed (' + entries.length + ')';
   ui('score').focus();
 });
 ui('retry').addEventListener('click', () => start(true));
+ui('retry-missed').addEventListener('click', () => {
+  if (!ui('results').hidden && missed.length) {
+    start(true, missed.map(item => item.question));
+  }
+});
 start();
 </script>
 </html>

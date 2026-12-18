@@ -44,7 +44,8 @@ class Element {
 function start(data = bank) {
   const view = Object.fromEntries([
     'assessment-data', 'progress', 'progress-text', 'title', 'exam', 'results',
-    'question', 'feedback', 'play', 'result-note', 'score', 'retry', 'check', 'next'
+    'question', 'feedback', 'play', 'result-note', 'score', 'retry', 'check', 'next',
+    'review', 'missed-list', 'retry-missed'
   ].map(key => [key, new Element(key)]));
   view['assessment-data'].textContent = JSON.stringify(data);
   runInNewContext(code, {
@@ -112,6 +113,7 @@ test('round contains ten distinct prompts and grading follows shuffled keys', ()
   assert.equal(prompts.size, 10);
   assert.equal(view.results.hidden, false);
   assert.equal(view.score.textContent, '10 / 10 correct');
+  assert.equal(view['retry-missed'].hidden, true);
   view.retry.fire('click');
   assert.equal(view.results.hidden, true);
   assert.equal(view.progress.value, 0);
@@ -140,4 +142,43 @@ test('markup-looking content is displayed as text', () => {
 
 test('practice page does not show the removed footer note', () => {
   assert.doesNotMatch(html, /Original practice questions|Your progress stays on this page/);
+});
+
+
+test('missed answers can be reviewed or retried without duplicating the score', () => {
+  const sampleText = '<b>not markup</b>';
+  const data = { questions: [
+    { id: 'a', prompt: sampleText, choices: ['First', 'Second'], correct: 0, explanation: 'Reason' },
+    { id: 'b', prompt: 'Other question', choices: ['One', 'Two'], correct: 1, explanation: 'Other reason' }
+  ] };
+  const view = start(data);
+  for (let i = 0; i < 2; i++) {
+    const q = data.questions.find(item => item.prompt === current(view));
+    submit(view, q.id === 'a' ? 1 : q.correct);
+    view.next.fire('click');
+  }
+  assert.equal(view.score.textContent, '1 / 2 correct');
+  assert.equal(view.review.hidden, false);
+  assert.equal(view['missed-list'].children.length, 1);
+  assert.deepEqual(view['missed-list'].children[0].children.map(item => item.textContent), [
+    sampleText, 'Your answer: Second', 'Correct answer: First', 'Reason'
+  ]);
+  assert.equal(view['retry-missed'].textContent, 'Retry missed (1)');
+  view['retry-missed'].fire('click');
+  assert.equal(view.results.hidden, true);
+  assert.equal(view['missed-list'].children.length, 0);
+  assert.equal(current(view), sampleText);
+  assert.equal(view['progress-text'].textContent, 'Question 1 of 1');
+  submit(view, 0);
+  view.next.fire('click');
+  assert.equal(view.score.textContent, '1 / 1 correct');
+  assert.equal(view['retry-missed'].hidden, true);
+});
+
+test('a round skips equivalent prompts without changing the source bank', () => {
+  const q = { prompt: 'Example prompt', choices: ['a', 'b'], correct: 0, explanation: 'Reason' };
+  const view = start({ questions: [
+    { ...q, id: 'a' }, { ...q, id: 'b', prompt: 'example   Prompt' }
+  ] });
+  assert.equal(view['progress-text'].textContent, 'Question 1 of 1');
 });

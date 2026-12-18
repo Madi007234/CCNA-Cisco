@@ -43,6 +43,23 @@ In the [first routing lab](labs/router-dual-stack/README.md), put the two PCs on
 | Linux or macOS | `python3 -m ccna list` |
 | JavaScript forwarding lab | `node examples/forwarding/forwarding.mjs examples/forwarding/routes.json 192.0.2.200` |
 
+## Install the offline checker
+
+Download the Python wheel from [Releases](https://github.com/Madi007234/CCNA-Cisco/releases), then run these commands from the download directory. On Windows, use `py -3` instead of `python3`.
+
+```sh
+python3 -m pip install ccna_cisco_study-1.0.0-py3-none-any.whl
+python3 -m ccna list
+```
+
+The [container package](https://github.com/Madi007234/CCNA-Cisco/pkgs/container/ccna-cisco) is an alternative. It uses Linux containers, including in Docker Desktop on Windows and macOS.
+
+```sh
+docker run --rm --network none ghcr.io/madi007234/ccna-cisco:1.0.0 list
+```
+
+The packages contain the offline console, grading rubrics, and practice quizzes. Use a fork for the full course and Packet Tracer activities.
+
 ## Reference desk
 
 | Resource | Use it when you need to |

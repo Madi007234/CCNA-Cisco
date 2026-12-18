@@ -37,8 +37,23 @@ With the main link available, branch video and scheduled backups cross the prima
 
 **Verify the trace:** Record the preferred route, latency, and loss before and during the lab failover. Confirm that the remote application works on both paths instead of relying only on ping.
 
+### Cloud service and deployment models
+
+Infrastructure as a Service (IaaS) supplies infrastructure while the customer manages the guest OS and applications. Platform as a Service (PaaS) provides a managed application platform so customers focus on code and data. Software as a Service (SaaS) delivers an application, while customers still manage how users and data are handled. Check the service agreement before assigning responsibilities.
+
+Public cloud is offered for open use. Private cloud is for one organization. Community cloud serves organizations with common concerns. Hybrid cloud connects distinct cloud infrastructures for coordinated use or portability. A private IP does not establish a private cloud deployment. For a branch workload, check DNS, identity, routing and the return path before suggesting migration.
+
+Historical comparison: Frame Relay uses virtual circuits on a shared provider network. Compare it conceptually with current Ethernet-based WAN services in the [extended WAN lesson](../extended/03-wan.md), not as a new deployment recommendation.
+
+Reference: [NIST cloud computing definition](https://doi.org/10.6028/NIST.SP.800-145).
+
 ### Practice
 
 For three branches, document the main link, backup, switchover criterion, and verification method. Explain what would happen if both paths depended on the same provider equipment.
 
 **Self-check:** Connectivity between every site does not guarantee good video quality or data confidentiality. Measure both requirements independently.
+
+## Point-to-point WAN links
+
+- [**HDLC** (High-Level Data Link Control)](../protocols/catalog/hdlc.md) - Compare basic serial framing and the Cisco variant.
+- [**PPP** (Point-to-Point Protocol)](../protocols/catalog/ppp.md) - Follow link negotiation and network-layer setup.

@@ -41,3 +41,15 @@ A packet from 10.10.1.20 to 10.10.2.30 matches the agreed protected networks. On
 On a prepared lab, request sanitized counters before and after a normal, approved application request. Compare both directions. If IKE is up but the application does not increase IPsec counters, start with the route and whether the configured protected networks match the flow.
 
 **Self-check:** Encryption does not resolve overlapping address space or create a route by itself.
+
+## Tunneling, key exchange, and protection
+
+- [**GRE** (Generic Routing Encapsulation)](../protocols/catalog/gre.md) - Encapsulates traffic without providing confidentiality by itself.
+- [**IKEv2** (Internet Key Exchange version 2)](../protocols/catalog/ikev2.md) - Authenticates peers and negotiates security associations.
+- [**IPsec** (Internet Protocol Security)](../protocols/catalog/ipsec.md) - Protects selected IP traffic according to the negotiated policy.
+
+## Supplemental: GRE and DMVPN
+
+Generic Routing Encapsulation (GRE) provides tunneling, not encryption on its own. Dynamic Multipoint VPN (DMVPN) combines multipoint GRE and the Next Hop Resolution Protocol (NHRP) to discover tunnel peers in a hub-and-spoke design. IPsec can protect tunnel traffic. When comparing WAN designs, identify which component handles encapsulation, peer discovery, and encryption. Draw the control and traffic paths separately before discussing a production deployment.
+
+Read the [extended WAN lesson](../extended/03-wan.md) for a comparison with other WAN and VPN designs.

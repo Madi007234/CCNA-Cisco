@@ -8,7 +8,8 @@ from pathlib import Path
 from .grade import load_lab, read_text, read_json, safe_key, score_device, score_lab, validate_quiz
 from .ios import parse
 
-ROOT = Path(__file__).resolve().parent.parent
+PACKAGE_DIR = Path(__file__).resolve().parent
+ROOT = PACKAGE_DIR / "data" if (PACKAGE_DIR / "data" / "labs").is_dir() else PACKAGE_DIR.parent
 
 def print_report(result: dict) -> None:
     print(f'{result["title"]}: {result["earned"]}/{result["possible"]}')
@@ -85,7 +86,7 @@ def quiz(name: str, answer_file: Path | None) -> int:
     return int(total!=len(questions))
 
 def main(argv: list[str] | None = None) -> int:
-    parser=argparse.ArgumentParser(prog="python -m ccna",description="Cisco IOS practice console, configuration grading, and quizzes.")
+    parser=argparse.ArgumentParser(prog="ccna",description="Cisco IOS practice console, configuration grading, and quizzes.")
     commands=parser.add_subparsers(dest="action",required=True)
     commands.add_parser("list",help="list labs and quizzes")
     g=commands.add_parser("grade",help="grade *.cfg files")

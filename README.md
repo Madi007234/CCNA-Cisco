@@ -1,12 +1,7 @@
 # Introduction to Networks
 
-[Open the material](course/README.md#introduction-to-networks) · [Full course](https://github.com/Madi007234/ccna-cisco) · [Other branches](docs/branches.md)
+17 modules on Ethernet, IP addressing and subnetting, transport and applications, and building a small dual-stack network.
 
-17 modules from basic connectivity to a small dual-stack network. Each module has examples and an exercise.
+[Open the book in the curriculum](course/README.md#introduction-to-networks)
 
-[Official Cisco Packet Tracer download](https://www.netacad.com/resources/lab-downloads).
-This is independent practice material, not a Cisco exam.
-
----
-
-built with ❤️ by mjk
+<p align="center"><strong>built with ❤️ by mjk</strong></p>

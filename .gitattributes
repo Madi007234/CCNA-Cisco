@@ -1,0 +1,5 @@
+# Offline quiz output is built from quiz/template.html and the practice bank.
+/quiz/index.html linguist-generated=true
+
+# The interface tests are Perl, despite the generic .t suffix.
+/examples/perl-interfaces/*.t linguist-language=Perl

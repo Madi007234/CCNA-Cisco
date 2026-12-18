@@ -1,0 +1,125 @@
+{
+  "title": "INF 313 midterm: lectures 1-8",
+  "questions": [
+    {
+      "id": "inf313-midterm-01",
+      "prompt": "In an encapsulated Ethernet frame carrying TCP over IPv4, which PDU contains the TCP segment?",
+      "choices": [
+        "The Ethernet preamble",
+        "An IP packet",
+        "An ARP reply",
+        "A DNS resource record"
+      ],
+      "correct": 1,
+      "explanation": "TCP data is carried inside the IP payload, which is carried by Ethernet on the link."
+    },
+    {
+      "id": "inf313-midterm-02",
+      "prompt": "Which IOS prompt indicates interface configuration mode?",
+      "choices": [
+        "R1>",
+        "R1#",
+        "R1(config)#",
+        "R1(config-if)#"
+      ],
+      "correct": 3,
+      "explanation": "The config-if indicator identifies the mode for editing an interface."
+    },
+    {
+      "id": "inf313-midterm-03",
+      "prompt": "A client reaches the web server by IP address but not by its known valid hostname. Which service should you check first?",
+      "choices": [
+        "DNS",
+        "EtherChannel",
+        "HSRP",
+        "NTP"
+      ],
+      "correct": 0,
+      "explanation": "The name-to-address lookup is the part missing from the by-IP test."
+    },
+    {
+      "id": "inf313-midterm-04",
+      "prompt": "Which TCP fields enable endpoints to track ordered byte delivery?",
+      "choices": [
+        "IP hop limit and IPv4 checksum",
+        "Source and destination MAC",
+        "Sequence and acknowledgment numbers",
+        "SSID and BSSID"
+      ],
+      "correct": 2,
+      "explanation": "TCP numbers bytes and uses acknowledgments to signal successful delivery."
+    },
+    {
+      "id": "inf313-midterm-05",
+      "prompt": "What is the network address of 198.51.100.173/27?",
+      "choices": [
+        "198.51.100.128",
+        "198.51.100.160",
+        "198.51.100.173",
+        "198.51.100.192"
+      ],
+      "correct": 1,
+      "explanation": "A /27 block has 32 addresses, and 173 lies in the 160-191 block."
+    },
+    {
+      "id": "inf313-midterm-06",
+      "prompt": "How many /64 networks fit inside 2001:db8:abc:1200::/56?",
+      "choices": [
+        "256",
+        "16",
+        "64",
+        "512"
+      ],
+      "correct": 0,
+      "explanation": "There are eight additional subnet bits, so the answer is 2 to the power of 8."
+    },
+    {
+      "id": "inf313-midterm-07",
+      "prompt": "Which protocol carries IPv6 Echo Request messages?",
+      "choices": [
+        "ARP",
+        "TCP",
+        "DHCPv6",
+        "ICMPv6"
+      ],
+      "correct": 3,
+      "explanation": "IPv6 ping uses ICMPv6 Echo Request and Echo Reply."
+    },
+    {
+      "id": "inf313-midterm-08",
+      "prompt": "A router already has installed routes matching a destination at /24 and /27. Which entry does it use for forwarding?",
+      "choices": [
+        "The /24",
+        "Always the default route",
+        "The /27",
+        "The one with the lowest destination port"
+      ],
+      "correct": 2,
+      "explanation": "Forwarding uses the longest matching installed prefix."
+    },
+    {
+      "id": "inf313-midterm-09",
+      "prompt": "One OSPFv2 transit interface is configured as passive. What is the effect on neighbor discovery on that link?",
+      "choices": [
+        "It stops sending OSPF hellos there",
+        "It exchanges hellos faster",
+        "It restarts the peer router",
+        "It replaces OSPF hellos with DHCP discovery"
+      ],
+      "correct": 0,
+      "explanation": "A passive OSPF interface does not send neighbor discovery hellos."
+    },
+    {
+      "id": "inf313-midterm-10",
+      "prompt": "Two point-to-point OSPF routers show FULL adjacency. What should you check next to verify access to the remote LAN?",
+      "choices": [
+        "Only the router hostname",
+        "Route installation and an end-to-end reachability test",
+        "The console terminal baud rate",
+        "Only the latest DHCP transaction ID"
+      ],
+      "correct": 1,
+      "explanation": "Adjacency establishes control-plane connectivity, not successful forwarding to every destination."
+    }
+  ]
+}

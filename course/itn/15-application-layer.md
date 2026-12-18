@@ -57,3 +57,26 @@ flowchart LR
 - Does AAAA return IPv4? **No, it returns IPv6.**
 - Which DORA message confirms a lease? **ACK.**
 - Does HTTP 404 prove that the host is down? **No.** The HTTP server replied, but it did not find the resource.
+
+## Addressing and name lookup
+
+- [**DHCPv4** (Dynamic Host Configuration Protocol for IPv4)](../protocols/catalog/dhcpv4.md) - Obtain IPv4 settings before using the network.
+- [**DNS** (Domain Name System)](../protocols/catalog/dns.md) - Resolve names and inspect query results separately from web access.
+
+## Web and secure sessions
+
+- [**HTTP** (Hypertext Transfer Protocol)](../protocols/catalog/http.md) - Read requests, responses, and status codes.
+- [**HTTPS** (Hypertext Transfer Protocol Secure)](../protocols/catalog/https.md) - Connect HTTP to protected transport.
+- [**TLS** (Transport Layer Security)](../protocols/catalog/tls.md) - Understand peer authentication and session protection.
+
+## File transfer
+
+- [**FTP** (File Transfer Protocol)](../protocols/catalog/ftp.md) - Distinguish the control and data connections.
+- [**TFTP** (Trivial File Transfer Protocol)](../protocols/catalog/tftp.md) - Recognize the simple, unauthenticated transfer protocol used in some device workflows.
+- [**SFTP** (SSH File Transfer Protocol)](../protocols/catalog/sftp.md) - Transfer files over SSH. It is not FTP over TLS.
+
+## Email
+
+- [**SMTP** (Simple Mail Transfer Protocol)](../protocols/catalog/smtp.md) - Submit or relay mail.
+- [**IMAP** (Internet Message Access Protocol)](../protocols/catalog/imap.md) - Synchronize a mailbox.
+- [**POP3** (Post Office Protocol version 3)](../protocols/catalog/pop3.md) - Retrieve messages, often for local storage.

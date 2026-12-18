@@ -37,8 +37,33 @@ A guest device makes a normal request to the approved internet gateway. The gues
 
 **Verify the trace:** From authorized lab endpoints, confirm the allowed service works and the management service is not reachable from the guest segment. Compare the checks with the approved flow table and timestamps.
 
+### Recognize attack categories from defensive evidence
+
+| Category | Observable clue | Defensive action |
+| --- | --- | --- |
+| DoS or DDoS (Denial of Service or Distributed Denial of Service) | Sustained drops or resource exhaustion | Compare to baseline and escalate to the authorized operator |
+| Spoofing and impersonation | An identity or address disagrees with trusted inventory | Verify independently and inspect first-hop protections |
+| Social engineering, phishing, or credential compromise | Unexpected successful logins or repeated failures | Check account logs, revoke suspect sessions and require MFA |
+| Man-in-the-middle or policy violation | Unexpected certificate or gateway identity | Verify certificates and neighbor state against the approved baseline |
+| Malware or data exposure | Unexpected processes or transfers | Preserve evidence and follow the incident isolation plan |
+
+Phishing is a social engineering technique that uses deceptive messages. Spoofing forges an identity, while a man-in-the-middle (on-path) incident involves interception between peers. Correlate several sources before classifying an anomaly. One symptom is not proof of an attack.
+
+### AAA: TACACS+ and RADIUS
+
+AAA means Authentication, Authorization, and Accounting. Authentication verifies identity, authorization decides privileges, and accounting records activity. TACACS+ typically uses TCP 49 and is often used for device administrator access and per-command authorization. Traditional RADIUS typically uses UDP 1812 for authentication and authorization and 1813 for accounting. It is common for 802.1X and WLAN access. These are common uses, not restrictions. Traditional RADIUS does not protect every attribute. Protect both management paths. In an authorized lab, verify console fallback before changing remote AAA, then confirm a legitimate login and its accounting record.
+
+Reference: [Cisco comparison](https://www.cisco.com/c/en/us/support/docs/security-vpn/remote-authentication-dial-user-service-radius/13838-10.html).
+
 ### Practice
 
 Propose three controls for a management VLAN. For each one, name its owner, what evidence would demonstrate that it works, and how you would recover if the change caused a problem.
 
 **Self-check:** SSH protects session contents but does not replace authentication, network access restrictions, or an audit trail.
+
+## Management access and authentication
+
+- [**SSH** (Secure Shell)](../protocols/catalog/ssh.md) - Protect the management session.
+- [IEEE 802.1X](../protocols/catalog/dot1x.md) - Control access at the port before ordinary client traffic.
+- [**RADIUS** (Remote Authentication Dial-In User Service)](../protocols/catalog/radius.md) - Authenticate network access through a server.
+- [**TACACS+** (Terminal Access Controller Access-Control System Plus)](../protocols/catalog/tacacs-plus.md) - Separate device administration authentication and command authorization.

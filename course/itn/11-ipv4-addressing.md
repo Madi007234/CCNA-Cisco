@@ -68,3 +68,66 @@ When addresses look similar, apply each machine's mask before concluding they sh
 - How does a host address its first frame to an off-link destination? **It uses the gateway's MAC but keeps the remote destination IP in the packet.**
 
 Source: [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918).
+
+## IPv4 subnetting step by step
+
+Use the prefix to answer three questions: where does the subnet start, how large is it, and which addresses can you assign?
+
+1. **Count host bits.** IPv4 has 32 bits, so `/27` leaves `32 - 27 = 5` host bits. The block contains `2^5 = 32` addresses.
+2. **Find the block boundary.** For `/27`, the mask is `255.255.255.224` and the last-octet step is `256 - 224 = 32`. The boundaries are 0, 32, 64, 96, and so on. Start at the greatest boundary that does not exceed the address's final octet.
+3. **Find the range.** The next boundary minus one is the broadcast address for an ordinary LAN. The assignable host range is between the network and broadcast addresses. Use `2^host_bits - 2` for ordinary IPv4 LANs. A /31 on a point-to-point link uses both addresses, and a /32 identifies one address rather than a LAN.
+
+### Example: locate an existing host
+
+For `198.51.100.77/27`, 77 falls in the 64–95 block:
+
+| Field | Value |
+| --- | --- |
+| Network | `198.51.100.64/27` |
+| Usable hosts | `198.51.100.65` through `198.51.100.94` |
+| Broadcast | `198.51.100.95` |
+| Host capacity | 30 |
+
+### Example: allocate different-sized subnets with VLSM
+
+Variable Length Subnet Masking (VLSM) lets each segment use a prefix sized for its own needs. Start with the largest host requirement. Count the gateway as a host if it is not already included. For each segment, pick the smallest aligned block that fits. For `192.0.2.0/24`:
+
+| Need | Network | Assignable range | Broadcast |
+| --- | --- | --- | --- |
+| 60 hosts | `192.0.2.0/26` | `.1`–`.62` | `.63` |
+| 28 hosts | `192.0.2.64/27` | `.65`–`.94` | `.95` |
+| 12 hosts | `192.0.2.96/28` | `.97`–`.110` | `.111` |
+| Two lab link endpoints using /30 | `192.0.2.112/30` | `.113`–`.114` | `.115` |
+
+Leave the rest unassigned until you know why you need it. An available address is not necessarily a valid subnet boundary.
+
+### Verify the arithmetic with Python
+
+```python
+from ipaddress import ip_interface, ip_network
+
+network = ip_interface("198.51.100.77/27").network
+assert str(network.network_address) == "198.51.100.64"
+assert str(network.broadcast_address) == "198.51.100.95"
+assert network.num_addresses - 2 == 30
+
+parent = ip_network("192.0.2.0/24")
+plan = [ip_network(p) for p in ("192.0.2.0/26", "192.0.2.64/27", "192.0.2.96/28", "192.0.2.112/30")]
+assert all(p.subnet_of(parent) for p in plan)
+assert all(not a.overlaps(b) for i, a in enumerate(plan) for b in plan[i + 1:])
+```
+
+### IPv4 practice tasks
+
+1. Find the network, broadcast, usable range, and capacity for `203.0.113.130/26`.
+2. Split `192.0.2.0/24` into four equal subnets. Give their network addresses and usable capacity.
+3. Design a non-overlapping plan inside `198.51.100.0/24` for 100, 45, and 18 hosts. Show the prefix chosen for each segment and the total number of unused addresses outside your allocated blocks.
+
+<details>
+<summary>Check your answers</summary>
+
+1. `203.0.113.128/26`, broadcast `.191`, hosts `.129` to `.190`, capacity 62.
+2. `192.0.2.0/26`, `192.0.2.64/26`, `192.0.2.128/26`, and `192.0.2.192/26`. Each has 62 usable addresses.
+3. One valid plan: `198.51.100.0/25`, `198.51.100.128/26`, and `198.51.100.192/27`. The blocks consume 128 + 64 + 32 = 224 addresses. The remaining 32 begin at `198.51.100.224/27`.
+
+</details>

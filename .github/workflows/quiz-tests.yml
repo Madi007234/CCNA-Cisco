@@ -1,0 +1,27 @@
+name: Browser practice tests
+on:
+  push:
+    branches: [main]
+    paths: ['quiz/**', 'subnetting/**', 'course/assessments/**', '.github/workflows/quiz-tests.yml']
+  pull_request:
+    branches: [main]
+    paths: ['quiz/**', 'subnetting/**', 'course/assessments/**', '.github/workflows/quiz-tests.yml']
+permissions:
+  contents: read
+jobs:
+  quiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python quiz/build.py
+      - run: git diff --exit-code -- quiz/index.html
+      - run: node --test quiz/test.mjs subnetting/subnetting.test.mjs

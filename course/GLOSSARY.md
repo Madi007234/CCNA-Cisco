@@ -1,0 +1,160 @@
+# CCNA abbreviation glossary
+
+Expand a term before memorizing it. Protocol pages use the full name on first use. Configuration commands and packet identifiers retain their original spelling.
+
+- **AAA** (Authentication, Authorization, and Accounting) - Identity, privileges, and activity recording.
+- **ABR** (Area Border Router) - A router that connects OSPF areas.
+- **ACE** (Access Control Entry) - One rule in an ACL.
+- **ACL** (Access Control List) - An ordered collection of match and action rules.
+- **AH** (Authentication Header) - IPsec authentication and integrity without encryption.
+- **AI** (Artificial Intelligence) - Techniques used for tasks such as prediction, classification, or generation.
+- **AP** (Access Point) - Provides wireless devices with radio access to a network.
+- **API** (Application Programming Interface) - A defined interface for software communication.
+- **ARP** (Address Resolution Protocol) - Finds a local link-layer address for an IPv4 next hop.
+- **ASBR** (Autonomous System Boundary Router) - A router that introduces external information into an OSPF domain.
+- **ASN** (Autonomous System Number) - Identifies an autonomous system in interdomain routing.
+- **BDR** (Backup Designated Router) - Backup for the designated router.
+- **BGP** (Border Gateway Protocol) - Exchanges reachability according to routing policy.
+- **BPDU** (Bridge Protocol Data Unit) - Control frame exchanged for spanning tree.
+- **BSSID** (Basic Service Set Identifier) - Identifies a particular basic service set.
+- **CAPWAP** (Control and Provisioning of Wireless Access Points) - Controller-to-access-point control and data protocol.
+- **CCNA** (Cisco Certified Network Associate) - Cisco associate-level networking certification.
+- **CDP** (Cisco Discovery Protocol) - Cisco link-local device discovery.
+- **CI** (Continuous Integration) - Automatically verifies software changes as they are integrated.
+- **CIDR** (Classless Inter-Domain Routing) - Represents routing prefixes as an address and prefix length.
+- **CLI** (Command-Line Interface) - Text interface for entering commands.
+- **CRC** (Cyclic Redundancy Check) - The method used to compute an Ethernet FCS.
+- **DAD** (Duplicate Address Detection) - Checks that an IPv6 address is unused on the local link.
+- **DF** (Don't Fragment) - IPv4 flag that tells a router not to fragment that packet.
+- **DHCP** (Dynamic Host Configuration Protocol) - Supplies network configuration to clients.
+- **DHCPv4** (Dynamic Host Configuration Protocol for IPv4) - Leases IPv4 addresses and options.
+- **DHCPv6** (Dynamic Host Configuration Protocol for IPv6) - Supplies IPv6 leases and/or configuration options.
+- **DMVPN** (Dynamic Multipoint Virtual Private Network) - Cisco multipoint VPN design.
+- **DNS** (Domain Name System) - Resolves names and stores other distributed records.
+- **DORA** (Discover, Offer, Request, Acknowledge) - Mnemonic for the typical initial DHCPv4 lease.
+- **DR** (Designated Router) - Elected router on applicable OSPF multiaccess networks.
+- **DSCP** (Differentiated Services Code Point) - IP header field used to mark forwarding treatment.
+- **DTP** (Dynamic Trunking Protocol) - Cisco switchport trunk negotiation protocol.
+- **DUAL** (Diffusing Update Algorithm) - EIGRP's route computation and loop-free convergence method.
+- **EAP** (Extensible Authentication Protocol) - A framework for multiple authentication methods.
+- **EAPOL** (Extensible Authentication Protocol over LAN) - Carries EAP over an access link for 802.1X.
+- **eBGP** (External Border Gateway Protocol) - BGP exchange between different autonomous systems.
+- **EIGRP** (Enhanced Interior Gateway Routing Protocol) - Interior routing protocol that uses DUAL.
+- **ESP** (Encapsulating Security Payload) - IPsec confidentiality and/or integrity protection as configured.
+- **FCS** (Frame Check Sequence) - Integrity-check field in an Ethernet frame.
+- **FHRP** (First Hop Redundancy Protocol) - Protocol family for a redundant default gateway.
+- **FIB** (Forwarding Information Base) - Information used for packet forwarding.
+- **FTP** (File Transfer Protocol) - Transfers files using separate control and data connections.
+- **GRE** (Generic Routing Encapsulation) - Tunnels packets without providing encryption by itself.
+- **GUI** (Graphical User Interface) - Visual interface for interacting with software.
+- **HDLC** (High-Level Data Link Control) - Bit-oriented data-link framing family.
+- **HSRP** (Hot Standby Router Protocol) - Cisco first-hop redundancy protocol.
+- **HTTP** (Hypertext Transfer Protocol) - Protocol for web requests and responses.
+- **HTTPS** (Hypertext Transfer Protocol Secure) - Common name for HTTP across a protected connection.
+- **IEEE** (Institute of Electrical and Electronics Engineers) - Standards organization behind IEEE 802 technologies.
+- **ICMP** (Internet Control Message Protocol) - Carries IP control, errors, and echo messages.
+- **ICMPv4** (Internet Control Message Protocol for IPv4) - The ICMP version used with IPv4.
+- **ICMPv6** (Internet Control Message Protocol for IPv6) - Also carries Neighbor Discovery messages.
+- **IKE** (Internet Key Exchange) - Negotiates parameters and cryptographic keys for IPsec.
+- **IKEv2** (Internet Key Exchange version 2) - A version of IKE used with modern IPsec deployments.
+- **IMAP** (Internet Message Access Protocol) - Synchronizes and accesses server mailboxes.
+- **IOS** (Internetwork Operating System) - Cisco network software found in many teaching labs.
+- **IP** (Internet Protocol) - Addresses and forwards packets between networks.
+- **IPsec** (Internet Protocol Security) - Protects IP traffic under negotiated security associations.
+- **IPv4** (Internet Protocol version 4) - IP version with 32-bit addresses.
+- **IPv6** (Internet Protocol version 6) - IP version with 128-bit addresses.
+- **JSON** (JavaScript Object Notation) - Text representation for structured data.
+- **LACP** (Link Aggregation Control Protocol) - Negotiates compatible links as a logical bundle.
+- **ISO** (International Organization for Standardization) - International standards organization behind the OSI reference model.
+- **ISP** (Internet Service Provider) - Organization that provides access to Internet connectivity.
+- **LAN** (Local Area Network) - A network covering a local area.
+- **LLDP** (Link Layer Discovery Protocol) - Standards-based link-local device discovery.
+- **LSA** (Link-State Advertisement) - Carries OSPF link-state information.
+- **LSDB** (Link-State Database) - Stores the information used in an OSPF shortest-path calculation.
+- **MAC** (Media Access Control) - Link-layer addressing and access functions.
+- **MFA** (Multi-Factor Authentication) - Uses multiple independent factor types when authenticating.
+- **MIB** (Management Information Base) - Defines the objects available to network management.
+- **ML** (Machine Learning) - Methods that learn patterns from data.
+- **MPLS** (Multiprotocol Label Switching) - Forwards traffic based on labels.
+- **MSS** (Maximum Segment Size) - The maximum TCP payload size advertised by a peer.
+- **MSTP** (Multiple Spanning Tree Protocol) - Maps VLANs to spanning-tree instances.
+- **MTU** (Maximum Transmission Unit) - Largest packet an interface or link can carry without fragmentation.
+- **NA** (Neighbor Advertisement) - An ICMPv6 neighbor discovery response or announcement.
+- **NAT** (Network Address Translation) - Translates IP address information at a network boundary.
+- **ND** (Neighbor Discovery) - IPv6 procedures for finding neighbors, routers, and prefixes.
+- **NDP** (Neighbor Discovery Protocol) - Common shorthand for IPv6 Neighbor Discovery.
+- **NETCONF** (Network Configuration Protocol) - Structured configuration operations for network devices.
+- **NFV** (Network Functions Virtualization) - Runs network functions as software.
+- **NHRP** (Next Hop Resolution Protocol) - Resolves a next hop on a nonbroadcast multiaccess network.
+- **NS** (Neighbor Solicitation) - An ICMPv6 neighbor discovery request.
+- **NTP** (Network Time Protocol) - Synchronizes network clocks.
+- **OID** (Object Identifier) - Identifies a management object or other registered entity.
+- **OSI** (Open Systems Interconnection) - Seven-layer model for explaining network behavior.
+- **OSPF** (Open Shortest Path First) - Link-state interior routing protocol.
+- **OSPFv2** (Open Shortest Path First version 2) - The OSPF version used for IPv4 routing.
+- **OSPFv3** (Open Shortest Path First version 3) - OSPF designed for IPv6, with extensions for other address families.
+- **PAgP** (Port Aggregation Protocol) - Cisco link aggregation negotiation protocol.
+- **PAT** (Port Address Translation) - Uses transport identifiers to multiplex NAT translations.
+- **PCAP** (Packet Capture) - Common name for a packet-capture file format or collection.
+- **PDU** (Protocol Data Unit) - Information unit handled by a protocol at a specific layer.
+- **PMTU** (Path Maximum Transmission Unit) - The smallest usable MTU along a path.
+- **PMTUD** (Path Maximum Transmission Unit Discovery) - How endpoints learn the path MTU.
+- **PoE** (Power over Ethernet) - Supplies supported equipment with power over Ethernet cabling.
+- **POP3** (Post Office Protocol version 3) - Retrieves mail from a server.
+- **PPP** (Point-to-Point Protocol) - Frames and configures direct links between two peers.
+- **PSK** (Pre-Shared Key) - A shared secret used when authenticating some kinds of connections.
+- **PVST+** (Per-VLAN Spanning Tree Plus) - Cisco per-VLAN spanning tree operation.
+- **QoS** (Quality of Service) - Controls traffic handling according to service requirements.
+- **RA** (Router Advertisement) - Provides IPv6 router and prefix information.
+- **RADIUS** (Remote Authentication Dial-In User Service) - Central authentication, authorization, and accounting protocol.
+- **REST** (Representational State Transfer) - Architectural style used by many HTTP APIs.
+- **RESTCONF** (RESTCONF Protocol) - Standard name for an HTTP-based interface to YANG-modeled data.
+- **RF** (Radio Frequency) - The physical medium for wireless communication.
+- **RFC** (Request for Comments) - An Internet standards or technical publication.
+- **RIB** (Routing Information Base) - Routing information used to select routes.
+- **RIP** (Routing Information Protocol) - A legacy distance-vector protocol.
+- **RS** (Router Solicitation) - A request for IPv6 router information.
+- **RSSI** (Received Signal Strength Indicator) - An indicator of received signal strength.
+- **RSTP** (Rapid Spanning Tree Protocol) - Quicker spanning-tree convergence on supported links.
+- **SA** (Security Association) - Parameters and state for a protected communication path.
+- **SDN** (Software-Defined Networking) - Programmable network control architecture.
+- **SFP** (Small Form-Factor Pluggable) - Removable transceiver form factor.
+- **SFTP** (SSH File Transfer Protocol) - File-transfer operations over an SSH channel.
+- **SLAAC** (Stateless Address Autoconfiguration) - IPv6 address formation using advertised prefixes.
+- **SMTP** (Simple Mail Transfer Protocol) - Submits and relays email.
+- **SNMP** (Simple Network Management Protocol) - Reads management objects and supports notifications.
+- **SNR** (Signal-to-Noise Ratio) - Compares wanted signal strength with noise.
+- **SPF** (Shortest Path First) - Cost-based path calculation used by OSPF.
+- **SSH** (Secure Shell) - Encrypted remote login and secure channels.
+- **SSID** (Service Set Identifier) - Configured name used to identify a wireless network.
+- **STP** (Spanning Tree Protocol) - Prevents Layer 2 forwarding loops.
+- **SVI** (Switched Virtual Interface) - A logical IP interface associated with a VLAN.
+- **TACACS+** (Terminal Access Controller Access-Control System Plus) - Common protocol for centralized device administration.
+- **TCP** (Transmission Control Protocol) - Reliable connection-oriented byte stream.
+- **TCP/IP** (Transmission Control Protocol / Internet Protocol) - Name for the Internet protocol suite, not a single protocol.
+- **TFTP** (Trivial File Transfer Protocol) - Simple UDP-based file transfer.
+- **TLS** (Transport Layer Security) - Secures connections and authenticates peers.
+- **TTL** (Time to Live) - IPv4 field reduced at each routed hop.
+- **UDP** (User Datagram Protocol) - Datagram transport without built-in reliable delivery.
+- **UTP** (Unshielded Twisted Pair) - Common copper cabling without a shield.
+- **VLAN** (Virtual Local Area Network) - Logical Layer 2 broadcast domain.
+- **VLSM** (Variable Length Subnet Mask) - Allocates different IPv4 subnet sizes within one address block.
+- **VM** (Virtual Machine) - A virtualized computing environment.
+- **VPN** (Virtual Private Network) - Logical network connection across another network.
+- **VRF** (Virtual Routing and Forwarding) - Separate routing and forwarding contexts.
+- **VRRP** (Virtual Router Redundancy Protocol) - Standards-based first-hop redundancy protocol.
+- **VTP** (VLAN Trunking Protocol) - Cisco VLAN database distribution mechanism.
+- **WAN** (Wide Area Network) - A network that links geographically separate sites.
+- **WLAN** (Wireless Local Area Network) - A local network accessed over radio.
+- **WLC** (Wireless LAN Controller) - Centrally manages compatible wireless access points.
+- **WPA** (Wi-Fi Protected Access) - Family of wireless security modes.
+- **XML** (Extensible Markup Language) - Markup format for structured documents and messages.
+- **YAML** (YAML Ain't Markup Language) - Human-readable data serialization language.
+- **YANG** (Yet Another Next Generation) - Language for modeling network configuration and state.
+
+## Protocol names with no expansion
+
+- **QUIC** is a name, not an acronym, as specified in [RFC 9000](https://www.rfc-editor.org/rfc/rfc9000).
+- **Ethernet**, **Telnet**, and **Syslog** are protocol names. The glossary does not invent expansions for them.
+
+[Curriculum](README.md) · [Full topic map](TOPICS.md) · [Protocol index](protocols/README.md)

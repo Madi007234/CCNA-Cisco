@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>CCNA Subnetting Practice</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="bar"><a href="../">Back to quiz</a><label>Practice type <select id="mode"><option value="mixed">Mixed</option><option>IPv4</option><option>IPv6</option></select></label></div></header>
+<main>
+<h1>Subnetting practice</h1>
+<p class="intro">Work through one case at a time. Use the hint if you get stuck, then check your answer.</p>
+<div class="stats"><span id="category"></span><span id="score" role="status"></span></div>
+<section class="card" aria-labelledby="prompt">
+<h2 id="prompt" tabindex="-1"></h2>
+<form id="practice">
+<div id="fields"></div>
+<div class="actions"><button class="primary" id="check" type="submit">Check answer</button><button type="button" id="hint-button" aria-expanded="false" aria-controls="hint">Show hint</button><button type="button" id="next">Next case</button></div>
+</form>
+<p id="hint" class="hint" hidden></p>
+<div id="feedback" role="status" tabindex="-1" hidden></div>
+</section>
+<p id="deck" class="note"></p>
+<p class="note">Progress stays in this browser.</p>
+<noscript>Enable JavaScript to use the trainer.</noscript>
+</main>
+</body>
+</html>

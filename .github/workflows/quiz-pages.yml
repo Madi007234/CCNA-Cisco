@@ -1,0 +1,45 @@
+name: Publish practice tools
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['quiz/**', 'subnetting/**', 'course/assessments/**', '.github/workflows/quiz-pages.yml']
+permissions: {}
+concurrency:
+  group: ccna-quiz-pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    if: github.repository == 'Madi007234/CCNA-Cisco' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python quiz/build.py
+      - run: node --test quiz/test.mjs subnetting/subnetting.test.mjs
+      - name: Stage only public practice
+        run: |
+          mkdir -p site/subnetting
+          cp quiz/index.html site/index.html
+          cp subnetting/{index.html,style.css,app.mjs,subnetting.mjs} site/subnetting/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: release
+        uses: actions/deploy-pages@v4

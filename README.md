@@ -1,12 +1,7 @@
 # Enterprise Networking, Security, and Automation
 
-[Open the material](course/README.md#enterprise-networking-security-and-automation) · [Full course](https://github.com/Madi007234/ccna-cisco) · [Other branches](docs/branches.md)
+14 core modules plus Discovery Protocols and SDN, with labs on OSPF, ACLs, WAN, monitoring, and automation.
 
-14 modules covering OSPF, ACLs, WAN, network operations, and automation.
+[Open the book in the curriculum](course/README.md#enterprise-networking-security-and-automation)
 
-[Official Cisco Packet Tracer download](https://www.netacad.com/resources/lab-downloads).
-This is independent practice material, not a Cisco exam.
-
----
-
-built with ❤️ by mjk
+<p align="center"><strong>built with ❤️ by mjk</strong></p>

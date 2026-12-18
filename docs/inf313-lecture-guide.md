@@ -16,6 +16,10 @@ This companion maps the eleven numbered INF 313 practice slide decks to original
 | 10. VLAN and Inter-VLAN Routing | Place test hosts in VLANs 10 and 20. Confirm that cross-VLAN communication requires routing, then add router subinterfaces or switch virtual interfaces (SVIs). Check access assignments, trunk allowance, tags and the gateway before changing routing. | [Switching practice](../course/extended/01-switching.md), [Network Design](../course/ensa/11-network-design.md) |
 | 11. STP and EtherChannel | In an isolated redundant switch topology, predict the root and the path each switch selects. Verify interface roles before adding a lab LACP bundle. Check that both ends agree on member settings and that spanning tree sees the port-channel as one logical link. | [Switching practice](../course/extended/01-switching.md), [Network Troubleshooting](../course/ensa/12-network-troubleshooting.md) |
 
+## Download the PowerPoint companions
+
+[Open the presentation index](../presentations/README.md) for the eleven editable English decks. These are original public companion slides for the lecture topics, not copies of the private slide PDFs.
+
 ## What to record
 
 For each exercise, include an expected result, a command or observation, the actual result, and a short explanation. If the test fails, record the first mismatch before making any changes. Use test networks and authorized simulators. Do not paste real credentials or student information into reports.

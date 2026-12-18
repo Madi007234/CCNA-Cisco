@@ -88,6 +88,7 @@ Combined ENSA practice from this question bank: `python3 -m ccna quiz ensa-pract
 ## INF 313 companion
 
 - [Guide to the eleven practice lectures](../docs/inf313-lecture-guide.md).
+- [Download the eleven editable PowerPoint companions](../presentations/README.md).
 - [Four-segment campus workshop](../labs/guided/four-segment-campus.md) and [worked solutions](../docs/worked-solutions.md).
 - INF 313 practice variants: `python3 -m ccna quiz inf313-practice`.
 

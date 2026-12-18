@@ -415,6 +415,7 @@ For named protocols and their OSI layers, see the [protocol curriculum](protocol
 
 ### [INF 313 Practice Lecture Guide](../docs/inf313-lecture-guide.md#inf-313-practice-lecture-guide)
 
+- [Download the PowerPoint companions](../docs/inf313-lecture-guide.md#download-the-powerpoint-companions)
 - [What to record](../docs/inf313-lecture-guide.md#what-to-record)
 
 ### [INF 313 Lecture 02 Companion: IOS and the CLI](../docs/inf313-handouts/02-ios-and-cli.md#inf-313-lecture-02-companion-ios-and-the-cli)

@@ -2,7 +2,7 @@
 
 Learn networking by building it. Start with a single switch, work through IPv4 and IPv6, then connect a small campus with VLANs, routing, and access controls. Practice a subset of Cisco IOS commands locally before testing the network in Packet Tracer.
 
-[Curriculum](course/README.md) · [Topic map](course/TOPICS.md) · [Protocols and OSI](course/protocols/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS command reference](docs/ios-command-reference.md) · [Hardware gallery](docs/hardware-gallery.md) · [Play the quizzes](https://madi007234.github.io/CCNA-Cisco/)
+[Curriculum](course/README.md) · [Topic map](course/TOPICS.md) · [PowerPoint slides](presentations/README.md) · [Protocols and OSI](course/protocols/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS command reference](docs/ios-command-reference.md) · [Hardware gallery](docs/hardware-gallery.md) · [Play the quizzes](https://madi007234.github.io/CCNA-Cisco/)
 
 ## Find materials and choose a branch
 
@@ -22,6 +22,7 @@ Learn networking by building it. Start with a single switch, work through IPv4 a
 | `labs/` | Topologies, starter configs, checklists, and reference configs |
 | `docs/` | Packet Tracer setup, INF 313 lecture guide, worked solutions, and classroom instructions |
 | `quiz/` | Browser quiz with explanations and scoring |
+| `presentations/` | Eleven editable PowerPoint decks matching the existing INF 313 practice topics |
 | `ccna/`, `tests/` | Offline console, grader, and its tests |
 
 ## Quick start

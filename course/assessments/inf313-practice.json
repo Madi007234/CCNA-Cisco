@@ -1,0 +1,149 @@
+{
+  "title": "INF 313 topic review: original practice variants",
+  "questions": [
+    {
+      "id": "inf-tcp-1",
+      "prompt": "A TCP sender has 28,800 bytes of usable receive window. It sends only full 1,460-byte payloads. How many full segments fit?",
+      "choices": [
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "correct": 1,
+      "explanation": "Use floor(28800 / 1460). Nineteen payloads fit and leave 1,060 bytes."
+    },
+    {
+      "id": "inf-tcp-2",
+      "prompt": "The effective congestion window is 11,000 bytes and the advertised receive window is 18,000 bytes. Ignoring in-flight bytes, what is the smaller sending limit?",
+      "choices": [
+        "7,000 bytes",
+        "11,000 bytes",
+        "18,000 bytes",
+        "29,000 bytes"
+      ],
+      "correct": 1,
+      "explanation": "The usable sending window is constrained by the smaller of the two windows."
+    },
+    {
+      "id": "inf-nat-1",
+      "prompt": "One ordinary IPv4 /28 subnet is reserved for a NAT pool. Excluding network and broadcast, how many addresses are usable?",
+      "choices": [
+        "12",
+        "14",
+        "15",
+        "16"
+      ],
+      "correct": 1,
+      "explanation": "A /28 has 16 addresses. Subtract the network and broadcast addresses."
+    },
+    {
+      "id": "inf-nat-2",
+      "prompt": "A NAT overload rule allows several lab clients to share one outside IPv4 address. How are simultaneous TCP sessions distinguished?",
+      "choices": [
+        "Only by the source MAC",
+        "Through the transport identifiers in translation entries",
+        "By changing each client's VLAN",
+        "By adding an OSPF area"
+      ],
+      "correct": 1,
+      "explanation": "PAT uses transport identifiers, such as source ports, along with protocol and address information."
+    },
+    {
+      "id": "inf-ospf-1",
+      "prompt": "With a 100 Mbps OSPF reference bandwidth and a floor-based cost, three 10 Mbps links are traversed. What is the summed cost?",
+      "choices": [
+        "3",
+        "10",
+        "30",
+        "100"
+      ],
+      "correct": 2,
+      "explanation": "Each link costs floor(100/10) = 10. The total for three is 30."
+    },
+    {
+      "id": "inf-ospf-2",
+      "prompt": "Two paths have OSPF costs 15 + 15 and 5 + 45. If all other selection factors are equal, which path is preferred?",
+      "choices": [
+        "The path with total cost 30",
+        "The path with total cost 50",
+        "Both paths are automatically equal",
+        "The path with the highest interface number"
+      ],
+      "correct": 0,
+      "explanation": "OSPF compares the total path cost, not only the lowest link cost."
+    },
+    {
+      "id": "inf-app-1",
+      "prompt": "Which protocol is designed for simple file transfers over UDP in a controlled network?",
+      "choices": [
+        "SFTP",
+        "TFTP",
+        "SMTP",
+        "HTTPS"
+      ],
+      "correct": 1,
+      "explanation": "TFTP uses UDP and does not provide the authentication features of SFTP. Use it only for appropriate lab tasks."
+    },
+    {
+      "id": "inf-ip-1",
+      "prompt": "How many IPv4 host bits remain with a /20 prefix?",
+      "choices": [
+        "8",
+        "12",
+        "20",
+        "24"
+      ],
+      "correct": 1,
+      "explanation": "An IPv4 address has 32 bits, so 32 - 20 = 12."
+    },
+    {
+      "id": "inf-ip-2",
+      "prompt": "Which ordinary subnet contains 198.51.100.123/27?",
+      "choices": [
+        "198.51.100.64/27",
+        "198.51.100.96/27",
+        "198.51.100.112/27",
+        "198.51.100.128/27"
+      ],
+      "correct": 1,
+      "explanation": "A /27 advances in blocks of 32. The address .123 is in .96 through .127."
+    },
+    {
+      "id": "inf-dhcp-1",
+      "prompt": "An IPv4 client and DHCP server are on different routed segments. Where should you configure the relay on the router?",
+      "choices": [
+        "On the interface that receives the client's broadcast",
+        "On the WAN interface with the highest speed",
+        "Only on a remote loopback",
+        "Under the switch's VTY lines"
+      ],
+      "correct": 0,
+      "explanation": "The client-facing relay receives the broadcast and forwards it toward the server."
+    },
+    {
+      "id": "inf-acl-1",
+      "prompt": "An inbound ACL already permits every IP packet from a client subnet. A later rule denies HTTP to the lab server. Which rule matches that HTTP packet?",
+      "choices": [
+        "The later and more specific denial",
+        "The first matching permit",
+        "Both, then the highest line number wins",
+        "Neither, unless NAT is configured"
+      ],
+      "correct": 1,
+      "explanation": "IOS evaluates the ACL in order. A prior matching permit prevents a later rule from being evaluated."
+    },
+    {
+      "id": "inf-nd-1",
+      "prompt": "In a dual-stack lab, IPv4 reaches the gateway and IPv6 does not. Which starting check is specific to the IPv6 path?",
+      "choices": [
+        "Inspect IPv6 interface addresses and neighbor discovery",
+        "Clear the IPv4 ARP table only",
+        "Replace OSPF with BGP",
+        "Disable Ethernet switching"
+      ],
+      "correct": 0,
+      "explanation": "Check IPv6 addressing and Neighbor Discovery instead of assuming the IPv4 result proves IPv6 works."
+    }
+  ]
+}

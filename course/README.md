@@ -54,6 +54,12 @@ Final quiz: `python3 -m ccna quiz itn-practice-final`. Build the [two Packet Tra
 
 Combined ENSA practice from this question bank: `python3 -m ccna quiz ensa-practice`.
 
+## INF 313 companion
+
+- [Guide to the eleven practice lectures](../docs/inf313-lecture-guide.md).
+- [Four-segment campus workshop](../labs/guided/four-segment-campus.md) and [worked solutions](../docs/worked-solutions.md).
+- INF 313 practice variants: `python3 -m ccna quiz inf313-practice`.
+
 ## Supplemental practice
 
 - [Switching, resilience, WAN, IPv6, and automation](extended/README.md).

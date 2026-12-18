@@ -98,3 +98,9 @@ To download only the view you want, open a branch and choose **Code → Download
 - [NAT at the edge](https://github.com/Madi007234/ccna-cisco/tree/task/pt-nat-edge) - `task/pt-nat-edge`
 - [DHCP relay troubleshooting](https://github.com/Madi007234/ccna-cisco/tree/task/pt-dhcp-relay) - `task/pt-dhcp-relay`
 - [SLAAC and stateless DHCPv6](https://github.com/Madi007234/ccna-cisco/tree/task/pt-dhcpv6-slaac) - `task/pt-dhcpv6-slaac`
+
+## INF 313 companion branches
+
+- [INF 313 practice lectures](https://github.com/Madi007234/ccna-cisco/tree/book/inf313) - `book/inf313`
+- [Four-segment campus workshop](https://github.com/Madi007234/ccna-cisco/tree/task/inf313-campus-workshop) - `task/inf313-campus-workshop`
+- [INF 313 practice quiz](https://github.com/Madi007234/ccna-cisco/tree/task/quiz-inf313-practice) - `task/quiz-inf313-practice`

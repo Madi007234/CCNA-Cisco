@@ -2,7 +2,7 @@
 
 Learn networking by building it. Start with a single switch, work through IPv4 and IPv6, then connect a small campus with VLANs, routing, and access controls. Practice a subset of Cisco IOS commands locally before testing the network in Packet Tracer.
 
-[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS quick reference](docs/cli-reference.md) · [Hardware gallery](docs/hardware-gallery.md)
+[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS command reference](docs/ios-command-reference.md) · [Hardware gallery](docs/hardware-gallery.md) · [Practice quizzes](quiz/README.md)
 
 ## Find materials and choose a branch
 
@@ -20,7 +20,8 @@ Learn networking by building it. Start with a single switch, work through IPv4 a
 | `course/itn/`, `course/ensa/`, `course/extended/` | Lessons, worked examples, and module exercises |
 | `course/assessments/` | Original self-check question banks |
 | `labs/` | Topologies, starter configs, checklists, and reference configs |
-| `docs/` | Packet Tracer setup, study aids, and classroom instructions |
+| `docs/` | Packet Tracer setup, INF 313 lecture guide, worked solutions, and classroom instructions |
+| `quiz/` | Browser quiz with explanations and scoring |
 | `ccna/`, `tests/` | Offline console, grader, and its tests |
 
 ## Quick start
@@ -68,6 +69,10 @@ python3 -m ccna quiz itn-addressing
 ```
 
 The checker reads configuration text and scores it by mode. It does not run Cisco IOS or read `.pkt` or `.pka` files. Use [Packet Tracer](docs/packet-tracer.md) to verify ping, neighbor formation, and traffic filtering.
+
+## INF 313 practice and solutions
+
+Use the [real equipment guide](docs/real-equipment.md) before touching a switch or router. The [INF 313 lecture guide](docs/inf313-lecture-guide.md) follows the eleven practice lectures. Use the [four-segment campus workshop](labs/guided/four-segment-campus.md) for a fresh integrated task and the [worked solutions](docs/worked-solutions.md) after attempting the labs. The [browser quizzes](quiz/README.md) include an INF 313 review with new question variants based on topic patterns from the course's question bank.
 
 ## Course material and CI
 

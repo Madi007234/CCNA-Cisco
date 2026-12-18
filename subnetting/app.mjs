@@ -1,4 +1,4 @@
-import { buildBank, gradeCase } from './subnetting.mjs'
+import { buildBank, gradeCase } from './subnetting.mjs?v=worked-2'
 
 const bank = buildBank()
 const byId = new Map(bank.map(item => [item.id, item]))

@@ -26,6 +26,22 @@ Static NAT creates a fixed mapping. Dynamic NAT allocates an address from a pool
 
 Make a normal request from the client to the test server. Check `show ip nat translations` and `show ip nat statistics`. The inside local address should be the client's address and the inside global address should be 198.51.100.2. If no entry appears, check interface roles, the matching ACL, and routing. A ping sourced from R1 is not equivalent to a client packet passing through R1.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Receive inside flow"]
+    B["Match NAT selector"]
+    C["Allocate PAT mapping"]
+    D["Forward to outside"]
+    E["Translate the reply"]
+    A --> B --> C --> D --> E
+```
+
+A request from 10.10.10.20 enters G0/0 and matches ACL 7. Routing selects the outside interface, and PAT records a translation to 198.51.100.2 with a value that distinguishes the flow. The server replies to that visible mapping. R1 uses the table to restore the client destination before forwarding the reply inside.
+
+**Verify the trace:** Start the request from the client, not R1. Check the inside local and global columns with `show ip nat translations`, then repeat from a second client to see separate entries.
+
 ### Practice
 
 Add a second client and start two normal TCP sessions to the test server. Compare the inside local addresses and the way the translations are distinguished.

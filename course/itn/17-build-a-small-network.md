@@ -15,6 +15,22 @@ Use R1, two access switches, PC-Staff, PC-Lab, and Server. R1 has two physical L
 
 A /27 offers 30 ordinary host addresses, while a /28 offers 14. Document the addresses and ports before assigning them.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["Lab PC requests the portal name"] --> B["R1 forwards between LANs"]
+    B --> C["Staff server answers DNS"]
+    C --> D["Lab PC opens HTTP to the resolved IP"]
+    D --> E["Server replies through the Staff gateway"]
+```
+
+1. PC-Lab at .34/28 looks up `portal.example.test` through DNS server .20. The server is not on the PC's own .32/28, so the first frame goes to gateway .33.
+2. R1 forwards the DNS traffic to Staff. The server's DNS answer needs its gateway .1 to reach PC-Lab, even though the two LANs share the first three address octets.
+3. PC-Lab uses the returned address and starts a separate HTTP session. The same gateway and return path are needed again.
+
+**Verify the trace:** Check the gateway, server IP, name resolution, and HTTP in that order. With the server gateway removed in a copy of the lab, compare Staff and Lab results. If Staff can still browse locally while Lab loses both DNS and HTTP replies, restore .1 and repeat the checks.
+
 ## Packet Tracer practice
 
 1. Draw the topology and label interfaces and prefixes. Connect Server and PC-Staff to S1, and PC-Lab to S2.

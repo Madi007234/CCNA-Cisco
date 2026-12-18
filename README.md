@@ -2,7 +2,7 @@
 
 Learn networking by building it. Start with a single switch, work through IPv4 and IPv6, then connect a small campus with VLANs, routing, and access controls. Practice a subset of Cisco IOS commands locally before testing the network in Packet Tracer.
 
-[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS quick reference](docs/cli-reference.md)
+[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS quick reference](docs/cli-reference.md) · [Hardware gallery](docs/hardware-gallery.md)
 
 ## Find materials and choose a branch
 
@@ -58,7 +58,7 @@ Use `py -3` instead of `python3` in Windows PowerShell. This example is only par
 | [IPv4 ACL](labs/ipv4-acl/README.md) | Traffic filtering and rule order |
 | [Campus network](labs/campus-capstone/README.md) | VLANs, DHCP, and inter-VLAN routing |
 
-Each lab includes a connection or addressing plan, starter files, a rubric, and reference configurations. For longer hands-on builds, try the [two Packet Tracer assessments](docs/packet-tracer-finals.md).
+Each lab includes a connection or addressing plan, starter files, a rubric, and reference configurations. For longer hands-on builds, try the [two Packet Tracer assessments](docs/packet-tracer-finals.md). For targeted practice, see [Edge NAT](labs/guided/nat-at-the-edge.md), [DHCP relay troubleshooting](labs/guided/dhcp-relay-troubleshooting.md), or [SLAAC and stateless DHCPv6](labs/guided/ipv6-slaac-dhcpv6.md).
 
 Save `show running-config` as a UTF-8 text file named for the device, such as `submissions/R1.cfg`, or use `:save` in the console. Then run:
 
@@ -73,7 +73,7 @@ The checker reads configuration text and scores it by mode. It does not run Cisc
 
 Start with [Introduction to Networks](course/README.md#introduction-to-networks), then move on to [ENSA](course/README.md#enterprise-networking-security-and-automation) and the [supplemental practice](course/README.md#supplemental-practice). The questions and assessments are original practice material, not Cisco exam items or an official Cisco course.
 
-For local tests, run `python3 -m unittest discover -s tests`. [GitHub Actions](https://github.com/Madi007234/ccna-cisco/actions) covers Windows, Linux, and macOS. See [classroom setup](docs/classroom.md) for automated student submissions.
+For local tests, run `python3 -m unittest discover -s tests`. [GitHub Actions](https://github.com/Madi007234/ccna-cisco/actions) covers Windows, Linux, and macOS. See [classroom setup](docs/classroom.md) for automated student submissions. The device photos retain the separate licenses listed in the [hardware gallery](docs/hardware-gallery.md).
 
 ---
 

@@ -21,6 +21,22 @@ Guests need internet access. Staff also need the corporate DNS service and an ap
 
 On the lab router, compare `show ip ssh`, `show logging`, and `show ip interface brief` with the approved configuration. Avoid enabling verbose debugging on production devices. Do not publish logs containing personal data or credentials.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Identify the required flow"]
+    B["Check access policy"]
+    C["Allow or deny"]
+    D["Log relevant events"]
+    E["Review and improve"]
+    A --> B --> C --> D --> E
+```
+
+A guest device makes a normal request to the approved internet gateway. The guest VLAN is kept separate from the management VLAN, so this permitted flow does not imply access to switch administration. An administrator instead connects from a management segment, authenticates under an individual account, and leaves an audit record for approved changes.
+
+**Verify the trace:** From authorized lab endpoints, confirm the allowed service works and the management service is not reachable from the guest segment. Compare the checks with the approved flow table and timestamps.
+
 ### Practice
 
 Propose three controls for a management VLAN. For each one, name its owner, what evidence would demonstrate that it works, and how you would recover if the change caused a problem.

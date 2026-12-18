@@ -35,6 +35,22 @@ show ip ssh
 
 Some Packet Tracer IOS images prompt for the key size separately. Check supported commands on your lab device. VTY ranges vary by model. Review `show running-config` for additional VTY ranges that may need the same policy. Production management settings are outside this lab.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["Authorized management PC"] --> B["Router accepts an SSH session"]
+    B --> C["IOS verifies the local user"]
+    C --> D["Account permissions govern commands"]
+    D --> E["Configured logging records activity"]
+```
+
+1. The management PC reaches the router over the lab's management LAN. The configured VTY lines accept SSH rather than Telnet.
+2. SSH establishes an encrypted channel and presents the router's identity to the client. IOS checks the supplied account against its local user database for this configuration.
+3. After authentication, the account's assigned privileges govern its available commands. Session accounting is separate and requires appropriate logging or AAA configuration.
+
+**Verify the trace:** Keep the console open and use a known authorized lab account from the management PC. Check `show ip ssh` and the relevant VTY configuration on the router. Confirm that the intended account can perform its assigned work without granting additional privileges.
+
 ## Practice and troubleshooting
 
 1. From the authorized PC, verify reachability, then run `ssh -l netadmin 192.168.10.1` if that is the lab router's address.

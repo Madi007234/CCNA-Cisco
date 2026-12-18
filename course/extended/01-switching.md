@@ -1,5 +1,21 @@
 # 01. VLANs, trunks, Rapid PVST+ and LACP
 
+## How it works
+
+```mermaid
+flowchart LR
+  A["PC-A in VLAN 10"] --> B["S1 access port"]
+  B --> C["Po1 trunk"]
+  C --> D["S2 access port"]
+  D --> E["PC-B in VLAN 10"]
+```
+
+An access port accepts a host frame and associates it with its configured VLAN. The switch learns the source MAC in that VLAN. VLAN 10 crosses the trunk as tagged traffic in this lab because VLAN 99 is native. The receiving switch forwards the frame inside VLAN 10 and sends it out its access port without a trunk tag. A host in VLAN 20 needs a Layer 3 gateway to reach a host in VLAN 10.
+
+LACP checks which physical links can form Po1. Once they are bundled, STP treats Po1 as one logical port. Traffic is distributed according to a hash, so a single flow need not use both physical members. After you remove one member, confirm that Po1 stays up and that the other member still carries traffic. When you add the separate Fa0/3 trunk, STP can keep a second path available without forwarding user traffic over both paths in the same VLAN.
+
+DHCP snooping uses the port's assigned trust role. The client can request a lease from its access port, and valid server replies arrive on the trusted port. A binding entry, when supported, is better evidence than a ping alone because it ties the learned lease to a VLAN and interface. For 802.1X, verify the authorization state of a legitimate client separately from DHCP address assignment.
+
 ## Topology
 
 - Connect S1 and S2 using Fa0/1 and Fa0/2. These two links form Port-channel 1.

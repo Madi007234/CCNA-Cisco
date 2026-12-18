@@ -21,6 +21,22 @@ A branch hosts video meetings and sends backups overnight. Stable delay and low 
 
 In your lab, compare `show interfaces`, `show ip route`, ping to an approved destination, and traceroute. A small sample of ICMP responses does not replace measurements over a suitable period. A different traceroute path does not necessarily indicate service failure.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Branch sends traffic"]
+    B["Choose available WAN path"]
+    C["Provider carries traffic"]
+    D["Remote site receives"]
+    E["Compare service metrics"]
+    A --> B --> C --> D --> E
+```
+
+With the main link available, branch video and scheduled backups cross the primary WAN according to the configured routing. In an approved lab failover, the route can move to a backup link. The application can recover even when its delay, loss, or upstream speed differs on the backup.
+
+**Verify the trace:** Record the preferred route, latency, and loss before and during the lab failover. Confirm that the remote application works on both paths instead of relying only on ping.
+
 ### Practice
 
 For three branches, document the main link, backup, switchover criterion, and verification method. Explain what would happen if both paths depended on the same provider equipment.

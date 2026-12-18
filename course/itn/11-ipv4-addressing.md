@@ -34,6 +34,24 @@ Use an aligned network boundary, not just the next address you notice is free. F
 
 Unicast targets one destination. IPv4 broadcast targets the relevant broadcast domain, subject to forwarding policy. Multicast targets members of a group. The RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. Private addresses are not globally routed as public addresses. The 127.0.0.0/8 range is reserved for loopback.
 
+## How it works
+
+```mermaid
+flowchart TD
+    A["Read destination and subnet mask"] --> B["Compare network prefixes"]
+    B --> C{"On the same subnet?"}
+    C -->|Yes| D["Resolve the destination MAC"]
+    C -->|No| E["Resolve the gateway MAC"]
+    D --> F["Send the IP packet in a frame"]
+    E --> F
+```
+
+1. PC1 at 192.168.50.66/27 finds its own network by applying the mask: .66 belongs to the .64-.95 block.
+2. The PC applies the same mask to .70. It gets .64 again and resolves .70 directly with ARP.
+3. The destination .100 instead falls in the .96-.127 block under PC1's mask. PC1 sends the frame to its local gateway .65, keeping .100 as the destination IP.
+
+**Verify the trace:** Ping .70 and .100 from PC1 in Simulation Mode. The ARP target should be .70 for the local test and .65 for the routed test if those entries are not already cached. A /24 misconfiguration makes PC1 try to resolve .100 directly.
+
 ## Practice and troubleshooting
 
 1. On one LAN, assign PC1 .66/27 and PC2 .70/27, both from 192.168.50.0/24. They are in .64/27 and can exchange traffic without a gateway.

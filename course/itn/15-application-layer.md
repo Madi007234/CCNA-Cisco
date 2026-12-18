@@ -24,6 +24,21 @@ Default ports are conventions, not proof that a particular service is running. I
 3. With an address, the client starts a transport session. HTTPS verifies the server identity using its certificate.
 4. The server sends an application response. HTTP 200 indicates successful handling. HTTP 404 means the requested resource was not found in that context, not that the network is down.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["DHCP supplies network settings"] --> B["DNS resolves the hostname"]
+    B --> C["Client connects to the web service"]
+    C --> D["Server returns an HTTP response"]
+```
+
+1. A new DHCP client obtains its IP address, mask, and any advertised DNS setting. This does not fetch a web page.
+2. When the user asks for `lab.example.test`, the DNS server returns its configured A record, 192.168.40.2.
+3. In this HTTP lab, the client connects to TCP port 80 at 192.168.40.2 and sends a request. An HTTP response such as status 200 comes after DNS and TCP are already working.
+
+**Verify the trace:** Use a client without a cached lookup to compare `http://lab.example.test` and `http://192.168.40.2`. In Simulation Mode, the name-based request should show DNS before HTTP. An address-based request avoids the hostname lookup in this lab.
+
 ## Packet Tracer practice
 
 1. In one lab LAN, enable DHCP, DNS, and HTTP on Server. Give it a static address such as 192.168.40.2/24 and exclude it from the DHCP pool. Add the A record `lab.example.test` pointing to 192.168.40.2.

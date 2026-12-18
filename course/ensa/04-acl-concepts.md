@@ -14,6 +14,21 @@ Consider three entries in order: permit TCP from 10.20.30.0/24 to 192.0.2.10 on 
 
 An inbound ACL checks a packet as it enters the selected interface. An outbound ACL checks it as it leaves. Describing a packet as "going to the server" does not identify its direction unless you also name the interface.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Packet arrives"]
+    B["Read next rule"]
+    C["First match decides"]
+    D["Apply permit or deny"]
+    A --> B --> C --> D
+```
+
+An IPv4 packet from 10.20.30.25 reaches the input ACL with TCP destination 192.0.2.10 port 443. It matches the HTTPS permit and processing stops. Change only its destination to 192.0.2.11 and the first entry no longer matches. The next deny covers that server subnet and stops the packet. Without a matching entry, the implicit deny would apply.
+
+**Verify the trace:** Write the two packet headers and matching rule numbers before testing. Compare your prediction with observed ACL counters on the lab router.
+
 ### Practice
 
 Create a five-row test matrix with source, destination, protocol, port, and expected matching entry. Include DNS and TCP port 80. Identify the interface and direction for the ACL.

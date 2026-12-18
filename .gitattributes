@@ -1,5 +1,11 @@
 # Offline quiz output is built from quiz/template.html and the practice bank.
 /quiz/index.html linguist-generated=true
 
-# The interface tests are Perl, despite the generic .t suffix.
-/examples/perl-interfaces/*.t linguist-language=Perl
+# These are course source files, not third-party examples or generated assets.
+/examples/go-prefix/*.go linguist-language=Go linguist-detectable -linguist-vendored -linguist-generated
+/examples/c-checksum/*.c linguist-language=C linguist-detectable -linguist-vendored -linguist-generated
+/examples/c-checksum/*.h linguist-language=C linguist-detectable -linguist-vendored -linguist-generated
+/examples/java-switch/*.java linguist-language=Java linguist-detectable -linguist-vendored -linguist-generated
+/examples/perl-interfaces/*.pl linguist-language=Perl linguist-detectable -linguist-vendored -linguist-generated
+/examples/perl-interfaces/*.pm linguist-language=Perl linguist-detectable -linguist-vendored -linguist-generated
+/examples/perl-interfaces/*.t linguist-language=Perl linguist-detectable -linguist-vendored -linguist-generated

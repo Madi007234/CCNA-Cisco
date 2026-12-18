@@ -1,0 +1,29 @@
+import re
+import unittest
+from pathlib import Path
+
+from tools.build_topic_index import curriculum_subtopics, generate
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class StudyMapTests(unittest.TestCase):
+    def test_every_numbered_module_has_visible_coverage(self):
+        mapping = curriculum_subtopics()
+        expected = set((ROOT / 'course').glob('itn/[0-9]*.md'))
+        expected |= set((ROOT / 'course').glob('ensa/[0-9]*.md'))
+        self.assertEqual(set(mapping), expected)
+        self.assertEqual(len(expected), 31)
+        self.assertIn('IP packet and hop', mapping[ROOT / 'course/itn/08-network-layer.md'])
+
+    def test_study_map_includes_each_protocol_once(self):
+        index = generate()
+        entries = list((ROOT / 'course/protocols/catalog').glob('*.md'))
+        self.assertGreaterEqual(len(entries), 50)
+        for path in entries:
+            self.assertEqual(len(re.findall(r'\(protocols/catalog/' + re.escape(path.name) + r'(?:#|\))', index)), 1)
+
+    def test_every_original_lecture_is_linked_in_curriculum(self):
+        course = (ROOT / 'course/README.md').read_text(encoding='utf-8')
+        filenames = set(re.findall(r'presentations/originals/(lecture-\d+\.pdf)\)', course))
+        self.assertEqual(filenames, {f'lecture-{n:02}.pdf' for n in range(1, 12)})

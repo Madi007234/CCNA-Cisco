@@ -1,44 +1,44 @@
-# 03. WAN и связь филиалов
+# 03. WAN and branch connectivity
 
-## Серийный канал: сравните Cisco HDLC и PPP
+## Serial link: compare Cisco HDLC and PPP
 
-Эта часть историческая и предназначена для симулятора с подходящими serial-модулями. Две линии Ethernet с разными IP не заменяют serial для этой задачи. Используйте два учебных маршрутизатора, один DCE-кабель и адреса 10.70.0.1/30 и 10.70.0.2/30. Имя serial-интерфейса проверьте в своем образе. Через show controllers serial 0/0/0 найдите DCE. Если универсальный serial-модуль не поддерживается, прочитайте конфигурации и объясните результат без имитации успешного теста.
+This legacy exercise requires a simulator with suitable serial modules. Two Ethernet interfaces do not substitute for the serial link. Use two lab routers, a DCE/DTE serial connection and addresses 10.70.0.1/30 and 10.70.0.2/30. Verify serial interface names on your image. Use show controllers serial 0/0/0 to identify the DCE end. If the simulator does not support suitable modules, review the configurations and explain the expected results without claiming you ran the exercise.
 
-На обоих концах:
+On each end:
 
 ~~~text
 interface serial 0/0/0
- ip address <IP-этого-устройства> 255.255.255.252
+ ip address <THIS-DEVICE-IP> 255.255.255.252
  encapsulation hdlc
  no shutdown
 ~~~
 
-На DCE, если для лабораторного канала требуется локальное тактирование, дополнительно:
+On the DCE end, if the lab link requires local clocking:
 
 ~~~text
 interface serial 0/0/0
  clock rate 64000
 ~~~
 
-1. Проверьте show interfaces serial 0/0/0. Запишите двусторонний статус, инкапсуляцию и результат ping соседа.
-2. Поменяйте инкапсуляцию на encapsulation ppp на обоих концах. IP и маски не меняйте. Повторите те же проверки. PPP согласует параметры через LCP, а IPv4 использует IPCP.
-3. Если связь не появилась, сверяйте сначала интерфейсы, кабель и DCE, затем одинаковую инкапсуляцию и IP. Не сравнивайте производительность реальных каналов по времени ping в симуляторе.
+1. Run show interfaces serial 0/0/0 and record status, encapsulation and the result of pinging the peer from both ends.
+2. Set encapsulation ppp on both ends, keeping the IP addresses and masks. Repeat the checks. PPP uses LCP to negotiate link parameters and IPCP for IPv4.
+3. If the link stays down, check interfaces, cabling and clocking first, then matching encapsulation and IP settings. Simulator ping times do not establish real WAN performance.
 
-Cisco HDLC и PPP здесь показывают разницу инкапсуляций. Это не руководство по выбору технологии для нового офиса.
+The example compares serial encapsulations. It is not a recommendation to deploy a serial connection in a new office.
 
-## Что означает заказ услуги WAN
+## Compare WAN service options
 
-| Вариант | Что видит администратор клиента | Что проверить |
+| Option | What the customer sees | What to verify |
 | --- | --- | --- |
-| Frame Relay, исторический | Виртуальный канал PVC с локальным идентификатором DLCI | По старой схеме сопоставьте DLCI на каждом конце, не считайте его глобальным номером |
-| Metro Ethernet | Ethernet-сервис для двух или нескольких площадок | Схему сервиса, согласованные VLAN, MTU, ответственность клиента и провайдера |
-| MPLS L3VPN | IP-соседство CE с услугой маршрутизации провайдера | Какие префиксы принимает провайдер, условия изоляции VRF, маршруты к нужным филиалам |
-| IPsec через Internet | Защищенный обмен между определенными участниками | Политику доступа, MTU, обработку ключей и статус туннеля на разрешенном учебном оборудовании |
+| Frame Relay, legacy | A PVC identified by a locally significant DLCI | Match DLCIs to each end from the diagram. Do not treat them as global IDs |
+| Metro Ethernet | Ethernet service between sites | Service topology, VLAN handoff, MTU and provider/customer responsibilities |
+| MPLS L3VPN | IP routing between customer edge and provider | Accepted prefixes, separation of VRFs and connectivity to the required branches |
+| IPsec over the Internet | Protected traffic between configured peers | Access policy, MTU, key management and tunnel state on authorized equipment |
 
-MPLS L3VPN обеспечивает разделение маршрутов, но шифрование нужно проверять отдельно. Туннель GRE сам по себе не обеспечивает конфиденциальность. Для защиты GRE можно сочетать с IPsec. DMVPN использует mGRE и NHRP для работы с несколькими площадками. Если используется IPsec, он добавляет защиту трафика в соответствии с политикой. Слово VPN без уточнения не гарантирует шифрование.
+An MPLS L3VPN separates routes. Encryption is a separate requirement. GRE encapsulates packets but does not encrypt them. You can combine GRE with IPsec for protection. DMVPN uses mGRE and NHRP to connect multiple sites. When deployed with IPsec, protection depends on the defined policy. The word VPN alone does not guarantee encryption.
 
-## Проектное задание на 10 минут
+## Ten-minute design exercise
 
-Два филиала имеют сети 10.70.10.0/24 и 10.70.20.0/24. Для лабораторной записи выделите отдельную тестовую сеть транзита 10.70.255.0/30. Выберите между услугой Ethernet и site-to-site IPsec, если оба филиала уже имеют Интернет, а трафик между ними требует шифрования.
+Two branches use 10.70.10.0/24 and 10.70.20.0/24. Reserve 10.70.255.0/30 for the lab transit diagram. Choose between an Ethernet service and site-to-site IPsec when both branches already have Internet access and their inter-site traffic must be encrypted.
 
-Сдайте схему с LAN и транзитом, список допустимых сетей, обратный маршрут, ожидаемое поведение при отказе и способ подтверждения. Для VPN это не только ping. На реальном разрешенном стенде статус IKE/IPsec и изменение счетчиков защищенного трафика дополняют проверку хостов. В Packet Tracer наличие GRE, IPsec или команд MPLS зависит от выбранной модели и версии. Если функции нет, вместо фиктивного статуса сдайте проект и список ожидаемых проверок.
+Submit a diagram, allowed networks, the return route, expected behavior under failure and a verification plan. For a VPN, ping alone does not prove protection. On authorized equipment, IKE/IPsec status and protected-traffic counters complement the end-host test. GRE, IPsec and MPLS capabilities vary across Packet Tracer models and versions. Where features are unavailable, submit a design and expected checks rather than a fabricated status.

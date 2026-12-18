@@ -1,17 +1,17 @@
-# 02. OSPFv2, HSRP, IPv4 ACL и QoS
+# 02. OSPFv2, HSRP, IPv4 ACLs and QoS
 
-Здесь три независимых упражнения. Не смешивайте их адреса и состояния интерфейсов.
+Use separate copies where indicated. Keep the addressing and interface state of the exercises separate.
 
-## Упражнение A. OSPFv2 и проверка маршрута
+## Exercise A. OSPFv2 and route verification
 
-| Устройство | G0/0 в сторону второго маршрутизатора | G0/1 в сторону своего LAN |
+| Device | G0/0 toward the other router | G0/1 toward its LAN |
 | --- | --- | --- |
 | R1 | 10.50.0.1/30 | 10.50.10.1/24 |
 | R2 | 10.50.0.2/30 | 10.50.20.1/24 |
 
-Слева PC-A 10.50.10.10/24 со шлюзом 10.50.10.1. Справа сервер 10.50.20.20/24 со шлюзом 10.50.20.1. Настройте ip address и no shutdown на соответствующих интерфейсах. До запуска OSPF проверьте ping между смежными G0/0. В простом стенде не должно быть других маршрутов между LAN.
+PC-A is 10.50.10.10/24 with gateway 10.50.10.1. The server is 10.50.20.20/24 with gateway 10.50.20.1. Set ip address and no shutdown on the router interfaces. Ping between the two G0/0 interfaces before configuring OSPF. There should be no other route between the LANs in this exercise.
 
-На R1:
+On R1:
 
 ~~~text
 router ospf 10
@@ -22,7 +22,7 @@ router ospf 10
  network 10.50.10.0 0.0.0.255 area 0
 ~~~
 
-На R2:
+On R2:
 
 ~~~text
 router ospf 10
@@ -33,17 +33,17 @@ router ospf 10
  network 10.50.20.0 0.0.0.255 area 0
 ~~~
 
-1. На обоих устройствах выполните show ip ospf neighbor. Ожидается FULL для этой пары. Ethernet по умолчанию использует broadcast и выбирает DR/BDR. Для сравнения можно задать ip ospf network point-to-point на G0/0 на обоих концах, если образ поддерживает команду. Тогда DR/BDR для этой линии не нужен.
-2. На R1 выполните show ip route ospf. Ожидается O для 10.50.20.0/24 через 10.50.0.2. На R2 ожидается обратный O-маршрут.
-3. С PC-A проверьте ping до сервера. Если соседа нет, проверьте L1/L2, адреса, area, таймеры, тип сети, уникальность router-id и passive-interface. Если маршрут есть, а ping не проходит, проверьте второй маршрут и шлюзы хостов.
+1. Run show ip ospf neighbor on both routers. Expect FULL for this pair. Ethernet uses the broadcast network type by default, so the neighbors elect a DR and BDR. For comparison, if supported, configure ip ospf network point-to-point on G0/0 at both ends. The point-to-point link does not require a DR or BDR.
+2. Run show ip route ospf on R1. Expect an O route for 10.50.20.0/24 via 10.50.0.2. R2 should have the corresponding return route.
+3. Ping the server from PC-A. If adjacency fails, check the physical link, addressing, area, timers, network type, unique router IDs and passive interfaces. If routes are present but ping fails, check the return route and end-host gateways.
 
-EIGRP и eBGP оставьте на расширение. EIGRP применяют для обмена маршрутами внутри домена, eBGP соединяет разные автономные системы. eBGP опирается на политику, а не сводится к поиску кратчайшего физического пути. Ни EIGRP, ни eBGP не названы отдельной целью в опубликованных списках CCNA v1.1 и v2.0. Не заменяйте ими OSPFv2 при подготовке.
+EIGRP and eBGP are optional extensions. EIGRP exchanges routes inside a routing domain. eBGP exchanges routes between autonomous systems and uses policy, not just physical path length. Neither is an explicit standalone objective in the published CCNA v1.1 and v2.0 outlines. Do not substitute either for OSPFv2 when preparing.
 
-## Упражнение B. HSRP для одного LAN
+## Exercise B. HSRP on a single LAN
 
-В отдельной копии подключите R1, R2 и PC к одному L2-коммутатору. G0/0 R1 имеет 10.60.10.2/24, G0/0 R2 имеет 10.60.10.3/24, PC имеет 10.60.10.10/24. Шлюз клиента - общий виртуальный IP 10.60.10.1.
+In a separate copy, connect R1, R2 and the PC to one Layer 2 switch. R1 G0/0 is 10.60.10.2/24, R2 G0/0 is 10.60.10.3/24 and the PC is 10.60.10.10/24. Set the client gateway to shared virtual IP 10.60.10.1.
 
-На R1:
+On R1:
 
 ~~~text
 interface g0/0
@@ -54,7 +54,7 @@ interface g0/0
  no shutdown
 ~~~
 
-На R2:
+On R2:
 
 ~~~text
 interface g0/0
@@ -65,11 +65,11 @@ interface g0/0
  no shutdown
 ~~~
 
-Проверьте show standby brief и ping к 10.60.10.1. Ожидается R1 Active, R2 Standby. Выключите G0/0 на R1, дождитесь перехода, посмотрите show standby brief на R2 и повторите ping. Восстановите порт R1. Благодаря более высокому priority и preempt R1 может вернуть роль Active. Это проверка резервирования первого шлюза. Чтобы проверить доступ к внешней сети, оба маршрутизатора должны иметь рабочие маршруты дальше. HSRP не создает их сам.
+Use show standby brief and ping 10.60.10.1. Expect R1 Active and R2 Standby. Shut down R1 G0/0, wait for the transition, check R2 and repeat the ping. Restore the port. R1 can resume the Active role because it has higher priority and preempt enabled. This verifies first-hop redundancy only. To test connectivity beyond the LAN, both routers need working upstream routes. HSRP does not create those routes.
 
-## Упражнение C. ACL и QoS на рабочей топологии A
+## Exercise C. ACLs and QoS on topology A
 
-Включите HTTP только на учебном сервере 10.50.20.20. Перед ACL с двух клиентов, 10.50.10.10 и 10.50.10.11, откройте http://10.50.20.20 и запишите результат. Затем примените входящую IPv4 ACL на R1 к трафику от левого LAN:
+Enable HTTP only on the lab server at 10.50.20.20. Before applying the ACL, use two clients, 10.50.10.10 and 10.50.10.11, to open http://10.50.20.20 and record the baseline. Apply this IPv4 ACL inbound on the interface facing the left LAN:
 
 ~~~text
 ip access-list extended LAB-WEB
@@ -80,11 +80,11 @@ interface g0/1
  ip access-group LAB-WEB in
 ~~~
 
-Первое совпадение определяет действие. Явный permit ip any any в конце оставляет остальное без изменений. Без этого правила сработал бы неявный deny. Проверьте повторно по браузеру: .10 должен открыть страницу, .11 не должен. Ping от .10 к серверу не является положительной проверкой TCP/80 и здесь также блокируется. Посмотрите show access-lists LAB-WEB до и после. Если модель не показывает счетчики, приложите два наблюдаемых результата клиентских проверок.
+The first match decides the outcome. The final permit ip any any leaves other traffic unchanged. Without it, the implicit deny would apply. Repeat the browser test: .10 should reach the page and .11 should not. A ping from .10 to the server does not test TCP port 80, and this policy also blocks that ping. Record show access-lists LAB-WEB before and after. Where counters are unavailable, save the two observed client results.
 
-QoS управляет очередностью и обработкой трафика, но не заменяет ACL. Classification определяет класс, marking ставит метку, queueing обслуживает очереди. Policing проверяет скорость и может отбрасывать или перемаркировать превышение, shaping сглаживает поток буферизацией. Метка DSCP сама не гарантирует задержку.
+QoS changes how traffic is handled. It does not replace access control. Classification identifies a traffic class, marking sets a label, and queueing determines service order. Policing meters traffic and can drop or remark excess packets. Shaping queues traffic to smooth the sending rate. A DSCP marking alone does not guarantee delay.
 
-В образе с MQC предложите одно изменение, которое можете подтвердить: пометьте контролируемый ICMP между LAN для демонстрации класса на интерфейсе G0/1 входящим policy-map. Сначала снимите входящую LAB-WEB или адресуйте ping учебному получателю, которого она не блокирует. Сохраняйте политику явной:
+On an image with MQC support, mark a controlled ICMP flow to demonstrate classification on R1 G0/1 inbound. Remove LAB-WEB first or ping a permitted lab host so the ACL does not block your test traffic.
 
 ~~~text
 ip access-list extended DEMO-CLASS
@@ -98,4 +98,4 @@ interface g0/1
  service-policy input DEMO-MARK
 ~~~
 
-Проверьте рост счетчиков через show policy-map interface g0/1, если модель их показывает. При наличии учебного захвата можно сравнить DSCP до и после. Счетчик класса подтверждает совпадение, а не причину задержки. Если MQC не реализован, сохраните настройку как проект для CML или оборудования, а результат отметьте НЕ ПРОВЕРЕНО.
+Use show policy-map interface g0/1 to look for class-counter changes where supported. If you have a lab capture, compare DSCP before and after marking. The counter confirms classification, not what caused delay. If your model lacks MQC, save the plan for an authorized CML image or training device and mark the test NOT VERIFIED.

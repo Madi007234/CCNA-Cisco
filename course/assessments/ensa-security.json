@@ -1,33 +1,33 @@
 {
-  "title": "Безопасность и ACL",
+  "title": "Network security and ACLs",
   "questions": [
     {
       "id": "ensa-controls",
-      "prompt": "Какой набор мер лучше отвечает требованию ограничить доступ к консоли управления и разбирать изменения после инцидента?",
+      "prompt": "What best restricts management access and helps a team investigate configuration changes?",
       "choices": [
-        "Один общий пароль и выключенный syslog",
-        "Отдельная сеть управления, персональный доступ, минимальные права и сверка журналов",
-        "Только увеличение скорости uplink",
-        "Открытый Telnet со всех сегментов и ежемесячный бэкап"
+        "One shared password and disabled syslog",
+        "A separate management network, individual accounts, least privilege, and audit logs",
+        "A faster uplink alone",
+        "Telnet from every segment and a monthly backup"
       ],
       "correct": 1,
-      "explanation": "Сегментация и персональные права ограничивают доступ, а журнал связывает действия с временем и учётной записью."
+      "explanation": "Segmentation and individual privileges constrain access. Audit logs help associate actions with a time and an account."
     },
     {
       "id": "ensa-order",
-      "prompt": "Правило 10 запрещает любой IP к серверу. Правило 20 разрешает HTTPS к тому же серверу. Что произойдёт с подходящим HTTPS-пакетом?",
+      "prompt": "Entry 10 denies all IP to a server. Entry 20 permits HTTPS to the same server. What happens to a matching HTTPS packet?",
       "choices": [
-        "Правило 20 выигрывает, так как оно точнее",
-        "Маршрутизатор одновременно применит обе команды",
-        "Поведение определяет только NAT",
-        "Первым сработает запрет"
+        "Entry 20 wins because it is more specific",
+        "The router applies both entries at the same time",
+        "Only NAT determines the result",
+        "The deny matches first"
       ],
       "correct": 3,
-      "explanation": "ACL применяет первое совпадение. Порядок важнее того, что более позднее правило точнее."
+      "explanation": "An ACL stops at the first matching rule. A more specific entry later in the list does not override an earlier match."
     },
     {
       "id": "ensa-wildcard",
-      "prompt": "Какой wildcard соответствует совпадению с первыми 26 битами IPv4-адреса?",
+      "prompt": "Which wildcard mask matches the first 26 bits of an IPv4 address?",
       "choices": [
         "0.0.0.63",
         "255.255.255.192",
@@ -35,19 +35,19 @@
         "0.0.0.31"
       ],
       "correct": 0,
-      "explanation": "У /26 остаётся 6 низких битов. 2 в степени 6 минус 1 равно 63."
+      "explanation": "A /26 leaves six low-order bits to ignore. Their maximum value is 2 to the sixth power minus 1, which is 63."
     },
     {
       "id": "ensa-direction",
-      "prompt": "Пакеты из клиентского LAN входят в R1 через G0/0. Как применить список именно при входе на этот интерфейс?",
+      "prompt": "Client LAN packets enter R1 through G0/0. How do you apply an ACL on entry to that interface?",
       "choices": [
         "ip access-list extended CLIENT-HTTPS in",
-        "ip access-group CLIENT-HTTPS out на G0/0",
-        "ip access-group CLIENT-HTTPS in на G0/0",
-        "ip nat inside на G0/0"
+        "ip access-group CLIENT-HTTPS out on G0/0",
+        "ip access-group CLIENT-HTTPS in on G0/0",
+        "ip nat inside on G0/0"
       ],
       "correct": 2,
-      "explanation": "Команда ip access-group прикрепляет ACL к интерфейсу. Направление in соответствует входу пакетов на нём."
+      "explanation": "The ip access-group command binds the ACL to an interface. The in direction applies as packets enter it."
     }
   ]
 }

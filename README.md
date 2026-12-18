@@ -1,17 +1,17 @@
 # CCNA Cisco
 
-Практикум по сетям на русском. Начни с первого коммутатора, пройди IPv4 и IPv6, затем собери сеть с VLAN, маршрутизацией и управлением доступом. Команды и сокращения Cisco оставлены на английском.
+Learn networking by building it. Start with a single switch, work through IPv4 and IPv6, then connect a small campus with VLANs, routing, and access controls. Practice a subset of Cisco IOS commands locally before testing the network in Packet Tracer.
 
-[Учебная программа](course/README.md) · [Лабораторные](#лабораторные) · [Скачать Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Шпаргалка IOS](docs/cli-reference.md) · [Автопроверка](docs/classroom.md)
+[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [IOS quick reference](docs/cli-reference.md)
 
-## Быстрый старт
+## Quick start
 
-Требуется Python 3.10 или новее. Скачай репозиторий через **Code → Download ZIP**, распакуй его и открой терминал в папке проекта. Ничего устанавливать через pip не нужно.
+Install Python 3.10 or later, download the repository through **Code → Download ZIP**, and open a terminal in the extracted directory. No pip packages are required.
 
 - **Windows:** `py -3 -m ccna list`
-- **Linux и macOS:** `python3 -m ccna list`
+- **Linux and macOS:** `python3 -m ccna list`
 
-Попробуй консоль на примере двух интерфейсов маршрутизатора:
+Try the practice console. Text before the prompt is not part of the command.
 
 ```text
 python3 -m ccna console router-dual-stack R1
@@ -26,35 +26,35 @@ lab(config-if)# :save
 lab(config-if)# :quit
 ```
 
-В PowerShell используй `py -3` вместо `python3`. Префиксы `lab#` и `lab(config-if)#` вводить не нужно. Пример закрывает только часть задания, авточекер покажет недостающие пункты. Полный адресный план есть в [лабораторной](labs/router-dual-stack/README.md).
+Use `py -3` instead of `python3` in Windows PowerShell. This example is only part of the lab. The score tells you what is missing, and the full address plan is in the [dual-stack lab](labs/router-dual-stack/README.md).
 
-## Лабораторные
+## Labs
 
-| Задание | Что проверить |
+| Lab | What it covers |
 | --- | --- |
-| [Управление коммутатором](labs/switch-access-management/README.md) | Management VLAN, SVI и доступ по SSH |
-| [Маршрутизатор dual stack](labs/router-dual-stack/README.md) | Адреса IPv4 и IPv6, состояние портов |
-| [VLAN и EtherChannel](labs/vlan-etherchannel/README.md) | Access, trunk и агрегированный канал LACP |
-| [OSPF и маршрут по умолчанию](labs/ospf-static-default/README.md) | Соседство и распространение default route |
-| [IPv4 ACL](labs/ipv4-acl/README.md) | Разрешённые и запрещённые потоки |
-| [Кампусная сеть](labs/campus-capstone/README.md) | VLAN, DHCP и маршрутизация между сегментами |
+| [Switch management](labs/switch-access-management/README.md) | Management VLAN, SVI, and SSH access |
+| [Dual-stack router](labs/router-dual-stack/README.md) | IPv4, IPv6, and interface configuration |
+| [VLAN and EtherChannel](labs/vlan-etherchannel/README.md) | Access ports, trunks, and LACP |
+| [OSPF and default route](labs/ospf-static-default/README.md) | Adjacency and default route propagation |
+| [IPv4 ACL](labs/ipv4-acl/README.md) | Traffic filtering and rule order |
+| [Campus network](labs/campus-capstone/README.md) | VLANs, DHCP, and inter-VLAN routing |
 
-Каждое задание содержит схему или таблицу соединений, адресный план, стартовые конфигурации, критерии и эталон. Две отдельные [итоговые работы для Packet Tracer](docs/packet-tracer-finals.md) нужно собрать самостоятельно по таблицам.
+Each lab includes a connection or addressing plan, starter files, a rubric, and reference configurations. For longer hands-on builds, try the [two Packet Tracer assessments](docs/packet-tracer-finals.md).
 
-Для проверки собственной работы скопируй вывод `show running-config` в `submissions/R1.cfg` или сохрани конфигурацию командой `:save`, затем запусти:
+Save `show running-config` as a UTF-8 text file named for the device, such as `submissions/R1.cfg`, or use `:save` in the console. Then run:
 
 ```sh
 python3 -m ccna grade router-dual-stack submissions --json result.json
 python3 -m ccna quiz itn-addressing
 ```
 
-Проверка читает текстовые конфигурации и проверяет команды по режимам. Она не запускает IOS, не читает `.pkt` или `.pka` и не проверяет, идут ли пакеты по сети. Для ping, соседства OSPF и реальной проверки ACL используй [Packet Tracer](docs/packet-tracer.md).
+The checker reads configuration text and scores it by mode. It does not run Cisco IOS or read `.pkt` or `.pka` files. Use [Packet Tracer](docs/packet-tracer.md) to verify ping, neighbor formation, and traffic filtering.
 
-## Материалы и тесты
+## Course material and CI
 
-Начни с [Introduction to Networks](course/README.md#introduction-to-networks), затем переходи к [ENSA](course/README.md#enterprise-networking-security-and-automation) и [дополнительным темам](course/README.md#дополнительные-темы). Контрольные вопросы и практические экзамены написаны для этого проекта. Это не копии заданий NetAcad и не официальный курс Cisco.
+Start with [Introduction to Networks](course/README.md#introduction-to-networks), then move on to [ENSA](course/README.md#enterprise-networking-security-and-automation) and the [supplemental practice](course/README.md#supplemental-practice). The questions and assessments are original practice material, not Cisco exam items or an official Cisco course.
 
-Автотесты проекта: `python3 -m unittest discover -s tests`. [GitHub Actions](https://github.com/Madi007234/ccna-cisco/actions) запускает их на Windows, Linux и macOS.
+For local tests, run `python3 -m unittest discover -s tests`. [GitHub Actions](https://github.com/Madi007234/ccna-cisco/actions) covers Windows, Linux, and macOS. See [classroom setup](docs/classroom.md) for automated student submissions.
 
 ---
 

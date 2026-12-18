@@ -1,45 +1,45 @@
 {
-  "title": "ENSA: смешанная практика по 14 модулям",
+  "title": "ENSA: Mixed Review of 14 Modules",
   "questions": [
     {
       "id": "ensa-cost",
-      "prompt": "Одинаковая стоимость от R3 до цели. Из R1 прямо в R3 стоимость 30, через R2 звенья 10 и 10. Какой путь предпочтёт OSPF?",
+      "prompt": "The cost from R3 to the destination is the same for both paths. R1 can reach R3 directly at cost 30 or through R2 over links costing 10 and 10. Which path does OSPF prefer?",
       "choices": [
-        "Прямой, потому что меньше переходов",
-        "Через R2, потому что 20 меньше 30",
-        "Оба, потому что cost любой сети одинаков",
-        "Ни один до установки статического маршрута"
+        "The direct path because it has fewer hops",
+        "Through R2 because 20 is less than 30",
+        "Both paths because all link costs are equal",
+        "Neither until a static route is added"
       ],
       "correct": 1,
-      "explanation": "OSPF сравнивает итоговую стоимость. Сумма двух звеньев обхода равна 20."
+      "explanation": "OSPF compares the total path cost. The two links through R2 sum to 20."
     },
     {
       "id": "ensa-two-way",
-      "prompt": "На Ethernet два DROTHER видят друг друга как 2-WAY, а с DR имеют FULL. Как трактовать это наблюдение?",
+      "prompt": "On Ethernet, two DROTHER routers report 2-WAY with each other and FULL with the DR. What does this show?",
       "choices": [
-        "Всегда неверная маска подсети",
-        "На сегменте нет DR",
-        "Обязательно конфликт Router ID",
-        "Для двух DROTHER это может быть нормой"
+        "The subnet mask must be wrong",
+        "The segment does not have a DR",
+        "The router IDs necessarily conflict",
+        "This can be normal for two DROTHER routers"
       ],
       "correct": 3,
-      "explanation": "Два DROTHER не обязаны устанавливать полное соседство друг с другом. FULL ожидается с DR и BDR на таком сегменте."
+      "explanation": "DROTHER routers need not establish a full adjacency with each other. They establish FULL adjacencies with the DR and BDR."
     },
     {
       "id": "ensa-passive",
-      "prompt": "LAN G0/0 соответствует строке network для OSPF area 0 и объявлен passive-interface. Что ожидается?",
+      "prompt": "LAN interface G0/0 matches an OSPF network statement for area 0 and is configured as passive. What should happen?",
       "choices": [
-        "LAN может объявляться, но соседство на G0/0 не формируется",
-        "Префикс исключается из OSPF и удаляется из connected",
-        "Устройство становится DR на G0/0",
-        "Любое OSPF-соседство на других интерфейсах отключается"
+        "The LAN may be advertised but no adjacency forms on G0/0",
+        "OSPF removes the prefix and the connected route disappears",
+        "The router becomes DR on G0/0",
+        "All OSPF adjacencies on the router are disabled"
       ],
       "correct": 0,
-      "explanation": "Пассивность прекращает обмен Hello на конкретном интерфейсе. Префикс подходящего LAN при этом можно анонсировать."
+      "explanation": "Passive mode stops Hello exchanges on the interface but does not prevent OSPF from advertising a matching connected prefix."
     },
     {
       "id": "ensa-route",
-      "prompt": "На R1 транзитный сосед достиг FULL. Чем подтвердить, что удалённый префикс 10.10.2.0/24 реально установлен?",
+      "prompt": "On R1, the transit neighbor reaches FULL. How can you confirm that 10.10.2.0/24 is installed in the routing table?",
       "choices": [
         "show clock detail",
         "show ip ssh",
@@ -47,35 +47,35 @@
         "show interfaces trunk"
       ],
       "correct": 2,
-      "explanation": "Соседство показывает состояние связи с роутером. Запись по префиксу проверяют запросом к таблице маршрутизации."
+      "explanation": "A neighbor state describes the connection between routers. Query the routing table for the specific destination."
     },
     {
       "id": "ensa-controls",
-      "prompt": "Какой набор мер лучше отвечает требованию ограничить доступ к консоли управления и разбирать изменения после инцидента?",
+      "prompt": "What best restricts management access and helps a team investigate configuration changes?",
       "choices": [
-        "Один общий пароль и выключенный syslog",
-        "Отдельная сеть управления, персональный доступ, минимальные права и сверка журналов",
-        "Только увеличение скорости uplink",
-        "Открытый Telnet со всех сегментов и ежемесячный бэкап"
+        "One shared password and disabled syslog",
+        "A separate management network, individual accounts, least privilege, and audit logs",
+        "A faster uplink alone",
+        "Telnet from every segment and a monthly backup"
       ],
       "correct": 1,
-      "explanation": "Сегментация и персональные права ограничивают доступ, а журнал связывает действия с временем и учётной записью."
+      "explanation": "Segmentation and individual privileges constrain access. Audit logs help associate actions with a time and an account."
     },
     {
       "id": "ensa-order",
-      "prompt": "Правило 10 запрещает любой IP к серверу. Правило 20 разрешает HTTPS к тому же серверу. Что произойдёт с подходящим HTTPS-пакетом?",
+      "prompt": "Entry 10 denies all IP to a server. Entry 20 permits HTTPS to the same server. What happens to a matching HTTPS packet?",
       "choices": [
-        "Правило 20 выигрывает, так как оно точнее",
-        "Маршрутизатор одновременно применит обе команды",
-        "Поведение определяет только NAT",
-        "Первым сработает запрет"
+        "Entry 20 wins because it is more specific",
+        "The router applies both entries at the same time",
+        "Only NAT determines the result",
+        "The deny matches first"
       ],
       "correct": 3,
-      "explanation": "ACL применяет первое совпадение. Порядок важнее того, что более позднее правило точнее."
+      "explanation": "An ACL stops at the first matching rule. A more specific entry later in the list does not override an earlier match."
     },
     {
       "id": "ensa-wildcard",
-      "prompt": "Какой wildcard соответствует совпадению с первыми 26 битами IPv4-адреса?",
+      "prompt": "Which wildcard mask matches the first 26 bits of an IPv4 address?",
       "choices": [
         "0.0.0.63",
         "255.255.255.192",
@@ -83,83 +83,83 @@
         "0.0.0.31"
       ],
       "correct": 0,
-      "explanation": "У /26 остаётся 6 низких битов. 2 в степени 6 минус 1 равно 63."
+      "explanation": "A /26 leaves six low-order bits to ignore. Their maximum value is 2 to the sixth power minus 1, which is 63."
     },
     {
       "id": "ensa-direction",
-      "prompt": "Пакеты из клиентского LAN входят в R1 через G0/0. Как применить список именно при входе на этот интерфейс?",
+      "prompt": "Client LAN packets enter R1 through G0/0. How do you apply an ACL on entry to that interface?",
       "choices": [
         "ip access-list extended CLIENT-HTTPS in",
-        "ip access-group CLIENT-HTTPS out на G0/0",
-        "ip access-group CLIENT-HTTPS in на G0/0",
-        "ip nat inside на G0/0"
+        "ip access-group CLIENT-HTTPS out on G0/0",
+        "ip access-group CLIENT-HTTPS in on G0/0",
+        "ip nat inside on G0/0"
       ],
       "correct": 2,
-      "explanation": "Команда ip access-group прикрепляет ACL к интерфейсу. Направление in соответствует входу пакетов на нём."
+      "explanation": "The ip access-group command binds the ACL to an interface. The in direction applies as packets enter it."
     },
     {
       "id": "ensa-nat",
-      "prompt": "Два клиента обмениваются трафиком через PAT overload на внешнем интерфейсе. Какое наблюдение нормально?",
+      "prompt": "Two clients use PAT overload through the same outside interface. Which observation is normal?",
       "choices": [
-        "Inside local у обоих обязательно одинаков",
-        "Один inside global и различимые отображения потоков",
-        "Трафик обязательно шифруется",
-        "Понадобятся два внешних IPv4-адреса"
+        "Their inside local addresses must be identical",
+        "They share an inside global address but have distinguishable translations",
+        "All their traffic is encrypted",
+        "Two external IPv4 addresses are required"
       ],
       "correct": 1,
-      "explanation": "PAT позволяет нескольким внутренним потокам использовать один внешний IPv4-адрес, различая переводы."
+      "explanation": "PAT lets several inside flows share an IPv4 address and distinguishes their translations."
     },
     {
       "id": "ensa-wan",
-      "prompt": "Два WAN-канала двух операторов проложены по одному кабельному лотку. Какой риск остаётся?",
+      "prompt": "Two WAN circuits from different providers use the same physical conduit. What risk remains?",
       "choices": [
-        "Операторы не могут поддерживать IPv4",
-        "Пропадёт необходимость SLA",
-        "Все IPv4-адреса станут статическими",
-        "Повреждение общей трассы может отключить оба канала"
+        "The providers can no longer support IPv4",
+        "There is no need for an SLA",
+        "All IPv4 addresses become static",
+        "Damage to the shared conduit can take both circuits down"
       ],
       "correct": 3,
-      "explanation": "Логически отдельные каналы не независимы физически, если используют один маршрут или общий узел."
+      "explanation": "Logically separate links are not physically independent when they share a route or component."
     },
     {
       "id": "ensa-ipsec",
-      "prompt": "IKEv2 SA видна, но при тестовом потоке счётчики IPsec не растут. Какое утверждение верно?",
+      "prompt": "An IKEv2 SA exists, but IPsec counters do not increase during your application test. What is true?",
       "choices": [
-        "Установленная IKEv2 SA не доказывает, что полезный поток идёт через туннель",
-        "Наличие IKEv2 SA гарантирует шифрование любого потока",
-        "В системе отключён DHCP",
-        "Шифрование возможно только при нулевой задержке"
+        "An IKEv2 SA does not prove the application flow uses the tunnel",
+        "An IKEv2 SA guarantees encryption of every flow",
+        "DHCP must be disabled",
+        "Encryption requires zero latency"
       ],
       "correct": 0,
-      "explanation": "Согласование и обработка полезного трафика проверяются отдельно. Начни с маршрута и корректного сопоставления защищаемых сетей."
+      "explanation": "Verify negotiation and packet processing separately. Check routes and whether the protected prefixes match the flow."
     },
     {
       "id": "ensa-qos",
-      "prompt": "Что делает shaping при превышении заданной скорости, пока есть место в очереди?",
+      "prompt": "What does shaping do when traffic exceeds the configured rate and buffer space remains?",
       "choices": [
-        "Всегда сразу удаляет лишние пакеты",
-        "Добавляет VLAN к каждому пакету",
-        "Задерживает пакеты, чтобы сгладить выходной поток",
-        "Повышает физическую скорость интерфейса"
+        "It immediately discards every excess packet",
+        "It adds a VLAN tag to each packet",
+        "It delays packets to smooth transmission",
+        "It increases the physical link speed"
       ],
       "correct": 2,
-      "explanation": "Shaping использует очередь. Простой policer обычно отбрасывает или перемаркирует пакеты сверх профиля."
+      "explanation": "Shaping queues packets. A policer typically drops or remarks traffic beyond a configured rate."
     },
     {
       "id": "ensa-syslog",
-      "prompt": "Перед сопоставлением событий из двух syslog-клиентов какой параметр важен?",
+      "prompt": "What is important before comparing timestamps from two syslog sources?",
       "choices": [
-        "Одинаковые имена VLAN",
-        "Синхронизация часов и понятный часовой пояс",
-        "Два одинаковых адреса источника",
-        "Выключенное журналирование"
+        "Matching VLAN names",
+        "Synchronized clocks and a known time zone",
+        "Identical source addresses",
+        "Disabled logging"
       ],
       "correct": 1,
-      "explanation": "Синхронизация времени позволяет корректно установить порядок событий. Совпадение времени остаётся лишь частью доказательства."
+      "explanation": "Time synchronization helps establish event order. Matching times alone do not prove causation."
     },
     {
       "id": "ensa-design",
-      "prompt": "Нужно 30 клиентских адресов и один адрес шлюза. Какой из вариантов является минимальным обычным IPv4-префиксом для этой LAN?",
+      "prompt": "A LAN requires 30 client addresses plus a gateway. What is the smallest conventional IPv4 prefix that fits?",
       "choices": [
         "/28",
         "/30",
@@ -167,55 +167,55 @@
         "/26"
       ],
       "correct": 3,
-      "explanation": "В /27 30 обычных адресов после исключения сети и broadcast. Для 31 адреса требуется /26, который даёт 62 обычных адреса."
+      "explanation": "A /27 has 30 conventional host addresses after excluding network and broadcast. A /26 provides 62 and accommodates 31."
     },
     {
       "id": "ensa-troubleshoot",
-      "prompt": "По IP приложение доступно, но по имени не открывается из того же клиента. Какая проверка наиболее адресная?",
+      "prompt": "An application works by IP from a client but not by hostname. What should you check first?",
       "choices": [
-        "Проверить настройку DNS и ответ резолвера для имени",
-        "Добавить второй WAN-канал",
-        "Очистить любую таблицу маршрутизации",
-        "Перезапустить все коммутаторы"
+        "The client's DNS configuration and its resolver's answer for that name",
+        "Whether to add a second WAN circuit",
+        "How to clear the entire routing table",
+        "Whether to restart every switch"
       ],
       "correct": 0,
-      "explanation": "Доступность по IP с того же клиента сужает проблему. Следующий шаг - проверить разрешение имени и возвращаемый адрес."
+      "explanation": "The successful IP connection narrows the issue. Check name resolution and the address it returns."
     },
     {
       "id": "ensa-vrf",
-      "prompt": "Как разделить таблицы маршрутизации для двух логических сетей на одном устройстве?",
+      "prompt": "How can two logical networks maintain separate routing tables on one device?",
       "choices": [
-        "Назначить одинаковый VLAN всему трафику",
-        "Применить очередь Low Latency Queue",
-        "Использовать отдельные VRF",
-        "Включить только CDP на каждом порту"
+        "Use the same VLAN for all traffic",
+        "Apply a low-latency queue",
+        "Use separate VRFs",
+        "Enable CDP on every port"
       ],
       "correct": 2,
-      "explanation": "VRF создаёт логически отдельные таблицы маршрутизации. VLAN сам по себе сегментирует уровень 2."
+      "explanation": "VRFs provide separate routing tables. VLANs segment Layer 2 but do not by themselves provide independent IP routing tables."
     },
     {
       "id": "ensa-api",
-      "prompt": "Что лучше характеризует YANG?",
+      "prompt": "What best describes YANG?",
       "choices": [
-        "Название формата JPEG",
-        "Язык моделей данных, используемый в том числе с NETCONF и RESTCONF",
-        "Механизм выбора DR",
-        "Команда для форматирования строки Python"
+        "An image format",
+        "A data modeling language used with NETCONF and RESTCONF",
+        "A method for electing a designated router",
+        "A Python string-formatting command"
       ],
       "correct": 1,
-      "explanation": "YANG описывает структуру данных. JSON и XML могут представлять данные, NETCONF и RESTCONF дают способ доступа."
+      "explanation": "YANG defines data structure. JSON and XML can represent the data. NETCONF and RESTCONF provide access."
     },
     {
       "id": "ensa-automation",
-      "prompt": "Локальный снимок содержит A с admin up и oper down, B с admin down и oper down, C с admin up и oper up. Что выводит правило audit.py из модуля?",
+      "prompt": "A local snapshot contains A with admin up and oper down, B with admin down and oper down, and C with admin up and oper up. Which interfaces does the lesson's audit.py rule print?",
       "choices": [
-        "Все три порта",
-        "B и C",
-        "Ни одного порта",
-        "Только A"
+        "All three interfaces",
+        "B and C",
+        "None",
+        "Only A"
       ],
       "correct": 3,
-      "explanation": "Правило выбирает административно включённые порты, чьё оперативное состояние отличается от up."
+      "explanation": "The rule selects interfaces that are administratively up but not operationally up."
     }
   ]
 }

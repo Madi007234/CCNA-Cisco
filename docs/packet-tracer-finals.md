@@ -1,130 +1,130 @@
-# Практика и итоговое задание в Cisco Packet Tracer
+# Cisco Packet Tracer practice and final assessment
 
-Обе схемы собираются с нуля. Здесь нет готовых файлов `.pkt` или `.pka`, скрытого оценивания и связи с другими топологиями. Сохрани свою работу обычным файлом Packet Tracer. Имена устройств и диапазоны адресов ниже используются только в учебной сети.
+Build both topologies from scratch and save your work as a regular Packet Tracer file. No starter `.pkt` or `.pka` files or hidden grading are provided. The device names and address ranges below are for the lab only.
 
-## Практика: Library Link
+## Practice: Library Link
 
-В библиотеке есть сотрудники и гостевые терминалы. Их сети должны быть изолированы на уровне VLAN, но обеим нужен доступ к учебному серверу в соседнем корпусе. Задача: собрать сеть, настроить маршрутизацию и доказать, что трафик проходит в обе стороны.
+Library staff and guest kiosks are on separate VLANs, but both need access to a training server in another building. Build the network, configure routing, and verify that traffic can travel in both directions.
 
-### Устройства и кабели
+### Devices and cabling
 
-Два маршрутизатора Cisco 1941, один коммутатор Catalyst 2960, два PC-PT и один Server-PT.
+Use two Cisco 1941 routers, one Catalyst 2960 switch, two PC-PT hosts, and one Server-PT host.
 
-| Откуда | Куда | Назначение |
+| From | To | Purpose |
 | --- | --- | --- |
-| STAFF-PC Fa0 | LIB-SW Fa0/1 | Порт доступа VLAN 11 |
-| KIOSK-PC Fa0 | LIB-SW Fa0/2 | Порт доступа VLAN 22 |
-| LIB-SW Gi0/1 | LIB-RTR Gi0/0 | Транк VLAN 11 и 22 |
-| LIB-RTR Gi0/1 | SRV-RTR Gi0/0 | Маршрутизируемый линк |
-| SRV-RTR Gi0/1 | LIB-SERVER Fa0 | Сеть сервера |
+| STAFF-PC Fa0 | LIB-SW Fa0/1 | VLAN 11 access port |
+| KIOSK-PC Fa0 | LIB-SW Fa0/2 | VLAN 22 access port |
+| LIB-SW Gi0/1 | LIB-RTR Gi0/0 | Trunk for VLANs 11 and 22 |
+| LIB-RTR Gi0/1 | SRV-RTR Gi0/0 | Routed link |
+| SRV-RTR Gi0/1 | LIB-SERVER Fa0 | Server subnet |
 
-### План адресов
+### Address plan
 
-| Сегмент | Подсеть | Адреса |
+| Segment | Subnet | Addresses |
 | --- | --- | --- |
-| Сотрудники | 10.44.11.0/24 | Шлюз 10.44.11.1, STAFF-PC 10.44.11.10 |
-| Киоски | 10.44.22.0/24 | Шлюз 10.44.22.1, KIOSK-PC 10.44.22.10 |
-| Линк между роутерами | 10.44.255.0/30 | LIB-RTR 10.44.255.1, SRV-RTR 10.44.255.2 |
-| Сервер | 10.44.99.0/24 | Шлюз 10.44.99.1, LIB-SERVER 10.44.99.10 |
+| Staff | 10.44.11.0/24 | Gateway 10.44.11.1, STAFF-PC 10.44.11.10 |
+| Kiosks | 10.44.22.0/24 | Gateway 10.44.22.1, KIOSK-PC 10.44.22.10 |
+| Router-to-router link | 10.44.255.0/30 | LIB-RTR 10.44.255.1, SRV-RTR 10.44.255.2 |
+| Server | 10.44.99.0/24 | Gateway 10.44.99.1, LIB-SERVER 10.44.99.10 |
 
-### Что настроить и проверить
+### Configure and verify
 
-1. Создай VLAN 11 и 22, назначь порты доступа и разреши в транке только эти VLAN.
-2. Сделай по одному подинтерфейсу на LIB-RTR для каждой VLAN. Для доменных имён и DNS ничего не требуется.
-3. Добавь на LIB-RTR статический маршрут к сети сервера, а на SRV-RTR обратные маршруты к обеим VLAN. Используй next-hop на линке между роутерами.
-4. Проверь шлюзы, пинг сервера с каждого PC и пинг каждого PC с сервера. Проверь вывод `show vlan brief`, `show interfaces trunk`, `show ip interface brief` и `show ip route` на подходящих устройствах.
-5. Для тренировки диагностики временно убери один обратный маршрут на SRV-RTR. Проверь, что связь с соответствующим шлюзом сохраняется, а связь с сервером для этой VLAN пропадает. Верни маршрут и проверь оба PC повторно.
+1. Create VLANs 11 and 22, assign the access ports, and allow only those two VLANs on the trunk.
+2. Configure one subinterface on LIB-RTR for each VLAN. No domain name or DNS configuration is needed.
+3. Add a static route to the server subnet on LIB-RTR and return routes to both VLANs on SRV-RTR. Use the adjacent router's transit address as the next hop.
+4. Ping each PC's gateway, ping the server from both PCs, and ping both PCs from the server. Check `show vlan brief`, `show interfaces trunk`, `show ip interface brief`, and `show ip route` on the relevant devices.
+5. To practice troubleshooting, temporarily remove one return route from SRV-RTR. Verify that the PC in that VLAN can still reach its gateway but can no longer reach the server. Restore the route and retest both PCs.
 
-| Симптом | С чего начать проверку |
+| Symptom | First things to check |
 | --- | --- |
-| Не отвечает шлюз только у одного PC | Порт доступа, тег VLAN на подинтерфейсе, адрес и маска PC |
-| Не отвечает ни один шлюз | Статус физического порта LIB-RTR Gi0/0 и список VLAN в транке |
-| Шлюз отвечает, сервер недоступен только из одной VLAN | Обратный маршрут на SRV-RTR и маска назначения |
-| Не отвечает сам соседний роутер | Адреса и маски транзитного линка, состояние интерфейсов |
+| Only one PC cannot reach its gateway | Access port, subinterface VLAN tag, PC address and mask |
+| Neither gateway responds | Status of LIB-RTR Gi0/0 and the trunk's allowed VLAN list |
+| The gateway responds, but only one VLAN cannot reach the server | Return route and destination mask on SRV-RTR |
+| The adjacent router does not respond | Transit link addresses, masks, and interface status |
 
-### Рубрика практики
+### Practice rubric
 
-| Что проверяется | Баллы |
+| Criterion | Points |
 | --- | ---: |
-| Устройства, имена, кабели и состояние линков | 10 |
-| VLAN, порты доступа и ограниченный транк | 20 |
-| IPv4-адреса и корректные теги подинтерфейсов | 20 |
-| Три статических маршрута и правильные next-hop | 25 |
-| Проверки в обе стороны и восстановление после отключения маршрута | 25 |
-| **Итого** | **100** |
+| Devices, names, cabling, and link status | 10 |
+| VLANs, access ports, and restricted trunk | 20 |
+| IPv4 addresses and correct subinterface tags | 20 |
+| Three static routes and correct next hops | 25 |
+| Bidirectional checks and recovery after removing a route | 25 |
+| **Total** | **100** |
 
-Перед практикой разберись с [VLAN и транком](../labs/vlan-etherchannel/README.md) и [маршрутами](../labs/ospf-static-default/README.md).
+Before you start, review the [VLAN and trunk lab](../labs/vlan-etherchannel/README.md) and the [routing lab](../labs/ospf-static-default/README.md).
 
-## Итоговое задание: Campus Access
+## Final assessment: Campus Access
 
-Учебный центр соединяет два коммутатора агрегированным линком. Сотрудники и гости получают IPv4-адреса по DHCP. Служебная сеть видна через OSPF. Гости могут проверить доступность сервера по ICMP, но не могут открыть его HTTP-страницу. Сотрудники сохраняют HTTP-доступ.
+A training center connects two switches using an aggregated link. Staff and guest PCs obtain IPv4 addresses through DHCP, and the routers exchange routes to the service network through OSPF. Guests can ping the server but cannot open its HTTP page. Staff retain HTTP access.
 
-### Устройства и кабели
+### Devices and cabling
 
-Два Cisco 1941, два Catalyst 2960, два PC-PT и один Server-PT.
+Use two Cisco 1941 routers, two Catalyst 2960 switches, two PC-PT hosts, and one Server-PT host.
 
-| Откуда | Куда | Назначение |
+| From | To | Purpose |
 | --- | --- | --- |
-| STAFF-PC Fa0 | SW-A Fa0/2 | Порт доступа VLAN 15 |
-| GUEST-PC Fa0 | SW-B Fa0/2 | Порт доступа VLAN 25 |
-| SW-A Fa0/23 | SW-B Fa0/23 | Первый участник LACP |
-| SW-A Fa0/24 | SW-B Fa0/24 | Второй участник LACP |
-| SW-A Gi0/1 | GW-RTR Gi0/0 | Транк VLAN 15 и 25 |
-| GW-RTR Gi0/1 | EDGE-RTR Gi0/0 | Линк OSPF area 0 |
-| EDGE-RTR Gi0/1 | WEB-SRV Fa0 | Серверная сеть |
+| STAFF-PC Fa0 | SW-A Fa0/2 | VLAN 15 access port |
+| GUEST-PC Fa0 | SW-B Fa0/2 | VLAN 25 access port |
+| SW-A Fa0/23 | SW-B Fa0/23 | First LACP member |
+| SW-A Fa0/24 | SW-B Fa0/24 | Second LACP member |
+| SW-A Gi0/1 | GW-RTR Gi0/0 | Trunk for VLANs 15 and 25 |
+| GW-RTR Gi0/1 | EDGE-RTR Gi0/0 | OSPF area 0 link |
+| EDGE-RTR Gi0/1 | WEB-SRV Fa0 | Server subnet |
 
-### План адресов
+### Address plan
 
-| Сегмент | IPv4 | IPv6 |
+| Segment | IPv4 | IPv6 |
 | --- | --- | --- |
-| VLAN 15, STAFF | 10.55.15.0/24, шлюз 10.55.15.1, PC по DHCP | Шлюз 2001:db8:55:15::1/64, PC 2001:db8:55:15::10/64 |
-| VLAN 25, GUEST | 10.55.25.0/24, шлюз 10.55.25.1, PC по DHCP | Шлюз 2001:db8:55:25::1/64, PC 2001:db8:55:25::10/64 |
-| Транзит | 10.55.254.0/30, GW-RTR .1, EDGE-RTR .2 | Не используется |
-| Сервер | 10.55.90.0/24, шлюз 10.55.90.1, WEB-SRV 10.55.90.10 | Не используется |
+| VLAN 15, STAFF | 10.55.15.0/24, gateway 10.55.15.1, PC via DHCP | Gateway 2001:db8:55:15::1/64, PC 2001:db8:55:15::10/64 |
+| VLAN 25, GUEST | 10.55.25.0/24, gateway 10.55.25.1, PC via DHCP | Gateway 2001:db8:55:25::1/64, PC 2001:db8:55:25::10/64 |
+| Transit | 10.55.254.0/30, GW-RTR .1, EDGE-RTR .2 | Not used |
+| Server | 10.55.90.0/24, gateway 10.55.90.1, WEB-SRV 10.55.90.10 | Not used |
 
-### Что настроить
+### Configure the network
 
-1. Создай обе VLAN на обоих коммутаторах. Собери LACP Port-channel 1 из двух линков с одинаковыми настройками. Разреши VLAN 15 и 25 на обоих транках.
-2. Настрой два подинтерфейса на GW-RTR. Добавь два пула DHCP с адресом шлюза для своей сети. Исключи из выдачи адреса от `.1` до `.20` в каждом пуле. Настрой IPv6 на подинтерфейсах и PC вручную. Включи IPv6 forwarding на GW-RTR.
-3. Настрой OSPFv2 process 1 в area 0 между GW-RTR и EDGE-RTR. Объяви сети VLAN и сервера. Не отправляй OSPF hello в сторону PC и сервера, используй passive interfaces. Дефолтный маршрут и Интернет не нужны.
-4. Включи HTTP на WEB-SRV. Создай именованный расширенный IPv4 ACL, который запрещает гостям только TCP/80 к WEB-SRV, а затем разрешает остальной IPv4-трафик. Примени его в направлении `out` на EDGE-RTR Gi0/1. Это учебное правило для HTTP в этой IPv4-схеме, а не политика для всего трафика или IPv6.
-5. Сохрани свою схему как `Campus-Access.pkt`. Для сдачи приложи краткую таблицу проверок: источник, действие, ожидаемый результат, фактический результат.
+1. Create both VLANs on both switches. Build LACP Port-channel 1 from two links with matching settings. Allow VLANs 15 and 25 on both trunks.
+2. Configure two subinterfaces on GW-RTR. Create two DHCP pools, each with its own gateway. Exclude addresses `.1` through `.20` from each pool. Configure IPv6 manually on the subinterfaces and PCs. Enable IPv6 forwarding on GW-RTR.
+3. Configure OSPFv2 process 1 in area 0 between GW-RTR and EDGE-RTR. Advertise both VLAN subnets and the server subnet. Make the PC-facing and server-facing interfaces passive so they do not send OSPF hellos. No default route or Internet connection is needed.
+4. Enable HTTP on WEB-SRV. Create a named extended IPv4 ACL that denies only guest TCP/80 traffic to WEB-SRV, then permits all other IPv4 traffic. Apply it in the `out` direction on EDGE-RTR Gi0/1. This is an HTTP rule for the lab's IPv4 topology, not a policy for all traffic or for IPv6.
+5. Save the topology as `Campus-Access.pkt`. Submit a short test table with the source, action, expected result, and actual result for each check.
 
-### Матрица проверок
+### Verification matrix
 
-| Проверка | Что должно получиться |
+| Check | Expected result |
 | --- | --- |
-| `show etherchannel summary` на SW-A и SW-B | Один рабочий L2 Port-channel, оба участника в агрегате |
-| `show interfaces trunk` на SW-A | VLAN 15 и 25 разрешены на Port-channel и линке к GW-RTR |
-| `show ip dhcp binding` на GW-RTR | Есть аренда для каждого PC, адреса не входят в исключённый диапазон |
-| `show ip ospf neighbor` на обоих роутерах | Одно соседство в состоянии FULL |
-| `show ip route` на обоих роутерах | GW-RTR знает сеть сервера, EDGE-RTR знает обе пользовательские сети |
-| Пинг WEB-SRV с STAFF-PC и GUEST-PC по IPv4 | Оба пинга успешны |
-| Открыть `http://10.55.90.10` с двух PC | STAFF-PC видит страницу, GUEST-PC не может её открыть |
-| Пинг с STAFF-PC до GUEST-PC по IPv6 | Успешен, трафик маршрутизируется через GW-RTR |
-| Временно отключить один линк LACP и проверить пинг с GUEST-PC до WEB-SRV | Связь сохраняется после сходимости, затем линк возвращён |
+| `show etherchannel summary` on SW-A and SW-B | One operational Layer 2 Port-channel with both links bundled |
+| `show interfaces trunk` on SW-A | VLANs 15 and 25 are allowed on the Port-channel and on the link to GW-RTR |
+| `show ip dhcp binding` on GW-RTR | Each PC has a lease outside the excluded range |
+| `show ip ospf neighbor` on both routers | One adjacency in FULL state |
+| `show ip route` on both routers | GW-RTR knows the server subnet, and EDGE-RTR knows both user subnets |
+| Ping WEB-SRV over IPv4 from STAFF-PC and GUEST-PC | Both pings succeed |
+| Open `http://10.55.90.10` from both PCs | STAFF-PC can load the page, but GUEST-PC cannot |
+| Ping GUEST-PC over IPv6 from STAFF-PC | The ping succeeds through GW-RTR |
+| Temporarily disconnect one LACP member and ping WEB-SRV from GUEST-PC | The ping succeeds after convergence. Reconnect the member when finished |
 
-### Как искать причину неисправности
+### Troubleshooting
 
-- Получил IPv4-адрес не из своего пула: сначала проверь порт доступа, номер VLAN и тег подинтерфейса.
-- Сосед OSPF не появляется: проверь состояние транзитных портов, маски `/30`, area и passive-флаг на транзитном интерфейсе.
-- Пинг работает, HTTP не открывается даже у STAFF-PC: проверь HTTP service на WEB-SRV и наличие разрешения остального трафика после запрета в ACL.
-- Гость открывает сервер: проверь порядок ACL, направление применения и совпадение с адресом TCP/80 назначения.
-- IPv4 работает, IPv6 между PC нет: проверь префиксы, IPv6-шлюзы и включённую IPv6-маршрутизацию на GW-RTR.
-- Отключение одного участника ломает связь: второй участник мог не собраться в LACP. Сравни настройки физических портов и Port-channel на обеих сторонах.
+- **A PC receives an IPv4 address from the wrong pool:** Check its access port, VLAN assignment, and the router's subinterface tag.
+- **The OSPF neighbor does not appear:** Check the transit interfaces, `/30` masks, area number, and whether a transit interface was made passive.
+- **Ping works, but even STAFF-PC cannot load HTTP:** Check that HTTP is enabled on WEB-SRV and that the ACL permits the remaining IPv4 traffic after the deny rule.
+- **GUEST-PC can load HTTP:** Check the ACL order, application direction, and destination match for TCP port 80.
+- **IPv4 works, but the PCs cannot reach each other over IPv6:** Check prefixes, gateways, and IPv6 forwarding on GW-RTR.
+- **Disconnecting one member breaks connectivity:** The other link may not have joined the LACP bundle. Compare the settings on the physical ports and Port-channel at both ends.
 
-### Рубрика итогового задания
+### Final assessment rubric
 
-| Что проверяется | Баллы |
+| Criterion | Points |
 | --- | ---: |
-| Корректная топология, имена и включённые интерфейсы | 10 |
-| Порты доступа, транки и рабочий двухлинковый LACP | 15 |
-| IPv4 и IPv6 настройки подинтерфейсов и шлюзов | 15 |
-| Два рабочих пула DHCP и корректные исключения | 15 |
-| Соседство OSPF, объявления, passive interfaces и маршруты | 15 |
-| ACL применён в правильном месте и соблюдает правило HTTP | 10 |
-| Функциональная матрица, включая неуспешный гостевой HTTP и деградацию LACP | 10 |
-| Файл `.pkt` открывается, а таблица проверок содержит реальные результаты | 10 |
-| **Итого** | **100** |
+| Correct topology, device names, and active interfaces | 10 |
+| Access ports, trunks, and a working two-link LACP bundle | 15 |
+| IPv4 and IPv6 subinterface and gateway settings | 15 |
+| Two working DHCP pools with correct exclusions | 15 |
+| OSPF adjacency, advertisements, passive interfaces, and routes | 15 |
+| ACL in the correct location and direction, with the specified HTTP behavior | 10 |
+| Verification matrix, including denied guest HTTP and operation with one LACP member down | 10 |
+| The `.pkt` opens and the verification table records actual results | 10 |
+| **Total** | **100** |
 
-См. [капстоун с DHCP и маршрутизацией](../labs/campus-capstone/README.md), [IPv4 ACL](../labs/ipv4-acl/README.md) и [двойной стек](../labs/router-dual-stack/README.md). Если в выбранной модели Packet Tracer интерфейсы имеют другие имена, отрази это в таблице кабелей. Автопроверка текстовых конфигураций в репозитории не оценивает эти задания в формате `.pkt`. Итоговые баллы выставляются по наблюдаемому результату в симуляторе.
+See the [DHCP and routing capstone](../labs/campus-capstone/README.md), the [IPv4 ACL lab](../labs/ipv4-acl/README.md), and the [dual-stack lab](../labs/router-dual-stack/README.md). If your Packet Tracer model uses different interface names, record the actual ports in your cabling table. The repository's text configuration checker does not grade these `.pkt` assignments. Assess the results you observe in the simulator.

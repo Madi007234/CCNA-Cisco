@@ -1,33 +1,33 @@
 {
-  "title": "QoS, управление и диагностика",
+  "title": "QoS, management, and troubleshooting",
   "questions": [
     {
       "id": "ensa-qos",
-      "prompt": "Что делает shaping при превышении заданной скорости, пока есть место в очереди?",
+      "prompt": "What does shaping do when traffic exceeds the configured rate and buffer space remains?",
       "choices": [
-        "Всегда сразу удаляет лишние пакеты",
-        "Добавляет VLAN к каждому пакету",
-        "Задерживает пакеты, чтобы сгладить выходной поток",
-        "Повышает физическую скорость интерфейса"
+        "It immediately discards every excess packet",
+        "It adds a VLAN tag to each packet",
+        "It delays packets to smooth transmission",
+        "It increases the physical link speed"
       ],
       "correct": 2,
-      "explanation": "Shaping использует очередь. Простой policer обычно отбрасывает или перемаркирует пакеты сверх профиля."
+      "explanation": "Shaping queues packets. A policer typically drops or remarks traffic beyond a configured rate."
     },
     {
       "id": "ensa-syslog",
-      "prompt": "Перед сопоставлением событий из двух syslog-клиентов какой параметр важен?",
+      "prompt": "What is important before comparing timestamps from two syslog sources?",
       "choices": [
-        "Одинаковые имена VLAN",
-        "Синхронизация часов и понятный часовой пояс",
-        "Два одинаковых адреса источника",
-        "Выключенное журналирование"
+        "Matching VLAN names",
+        "Synchronized clocks and a known time zone",
+        "Identical source addresses",
+        "Disabled logging"
       ],
       "correct": 1,
-      "explanation": "Синхронизация времени позволяет корректно установить порядок событий. Совпадение времени остаётся лишь частью доказательства."
+      "explanation": "Time synchronization helps establish event order. Matching times alone do not prove causation."
     },
     {
       "id": "ensa-design",
-      "prompt": "Нужно 30 клиентских адресов и один адрес шлюза. Какой из вариантов является минимальным обычным IPv4-префиксом для этой LAN?",
+      "prompt": "A LAN requires 30 client addresses plus a gateway. What is the smallest conventional IPv4 prefix that fits?",
       "choices": [
         "/28",
         "/30",
@@ -35,19 +35,19 @@
         "/26"
       ],
       "correct": 3,
-      "explanation": "В /27 30 обычных адресов после исключения сети и broadcast. Для 31 адреса требуется /26, который даёт 62 обычных адреса."
+      "explanation": "A /27 has 30 conventional host addresses after excluding network and broadcast. A /26 provides 62 and accommodates 31."
     },
     {
       "id": "ensa-troubleshoot",
-      "prompt": "По IP приложение доступно, но по имени не открывается из того же клиента. Какая проверка наиболее адресная?",
+      "prompt": "An application works by IP from a client but not by hostname. What should you check first?",
       "choices": [
-        "Проверить настройку DNS и ответ резолвера для имени",
-        "Добавить второй WAN-канал",
-        "Очистить любую таблицу маршрутизации",
-        "Перезапустить все коммутаторы"
+        "The client's DNS configuration and its resolver's answer for that name",
+        "Whether to add a second WAN circuit",
+        "How to clear the entire routing table",
+        "Whether to restart every switch"
       ],
       "correct": 0,
-      "explanation": "Доступность по IP с того же клиента сужает проблему. Следующий шаг - проверить разрешение имени и возвращаемый адрес."
+      "explanation": "The successful IP connection narrows the issue. Check name resolution and the address it returns."
     }
   ]
 }

@@ -1,105 +1,105 @@
 {
-  "title": "Дополнительная практика CCNA",
+  "title": "Extended CCNA practice",
   "questions": [
     {
       "id": "EXT-01",
-      "prompt": "На двух коммутаторах ПК подключены к access-портам VLAN 10. Между коммутаторами один trunk, на котором разрешены VLAN 20 и 99. Что изменить для связи внутри VLAN 10?",
+      "prompt": "Two PCs are connected to access ports in VLAN 10 on different switches. The only trunk between the switches allows VLANs 20 and 99. What change lets the PCs communicate within VLAN 10?",
       "choices": [
-        "Заменить адреса ПК на адреса разных подсетей",
-        "Добавить VLAN 10 в allowed VLAN на обоих концах trunk",
-        "Назначить VLAN 10 как management VLAN на каждом ПК",
-        "Отключить LACP на access-портах"
+        "Move the PCs into separate IP subnets",
+        "Add VLAN 10 to the allowed VLAN list on both ends of the trunk",
+        "Make VLAN 10 the management VLAN on each PC",
+        "Disable LACP on the access ports"
       ],
       "correct": 1,
-      "explanation": "Trunk должен переносить VLAN 10 на обоих концах. Маршрутизатор не нужен для двух ПК в одном VLAN и одной IP-подсети."
+      "explanation": "The trunk must carry VLAN 10 at both ends. Two PCs in the same VLAN and IP subnet do not need a router to communicate."
     },
     {
       "id": "EXT-02",
-      "prompt": "Оба конца исправной физической линии настроены LACP passive. Какие режимы дадут начать переговоры без перехода на статический EtherChannel?",
+      "prompt": "Both ends of a working physical link are configured as LACP passive. Which pair of modes starts negotiation without switching to static EtherChannel?",
       "choices": [
-        "Passive и passive",
-        "On и passive",
-        "On и on",
-        "Active и passive"
+        "Passive and passive",
+        "On and passive",
+        "On and on",
+        "Active and passive"
       ],
       "correct": 3,
-      "explanation": "Active инициирует обмен LACP. Passive отвечает на него. Статический mode on не использует LACP."
+      "explanation": "Active initiates LACP exchanges. Passive responds. Static mode on does not use LACP."
     },
     {
       "id": "EXT-03",
-      "prompt": "Rapid PVST+ уже выбрал корень. На единственном не-корневом коммутаторе одна линия стала root port, вторая независимая линия к тому же корню стала alternate. Какова роль alternate?",
+      "prompt": "Rapid PVST+ has selected a root bridge. On the only non-root switch, one link is the root port and another independent link to the same root is alternate. What does the alternate port do?",
       "choices": [
-        "Резервный путь к корню, обычно в состоянии discarding",
-        "Путь для пересылки одновременно с root port в той же VLAN",
-        "Назначение нового root bridge для всех VLAN",
-        "Порт, который не может передавать BPDU"
+        "Provides a backup path to the root, normally in the discarding state",
+        "Forwards for the same VLAN at the same time as the root port",
+        "Chooses a different root bridge for every VLAN",
+        "Cannot transmit BPDUs"
       ],
       "correct": 0,
-      "explanation": "Alternate дает резерв к корню без немедленной пересылки кадров. Это сохраняет отсутствие L2-петли."
+      "explanation": "An alternate port provides a backup root path without forwarding immediately. This prevents the redundant Layer 2 path from creating a loop."
     },
     {
       "id": "EXT-04",
-      "prompt": "Учебный DHCP-сервер подключен к Fa0/24. Клиенты на Fa0/1-Fa0/23. Как назначить trust при DHCP snooping в этом стенде?",
+      "prompt": "The authorized DHCP server connects to Fa0/24. Clients connect to Fa0/1 through Fa0/23. Which interface should be trusted for DHCP snooping?",
       "choices": [
-        "Доверять всем клиентским портам",
-        "Доверять только порту, через который может входить легитимный ответ сервера",
-        "Доверять только порту с самым большим номером VLAN",
-        "Включить trust на всех портах после выдачи одной аренды"
+        "All client-facing ports",
+        "Only the port on which valid server replies can arrive",
+        "Only the port in the highest-numbered VLAN",
+        "All ports after the first lease is assigned"
       ],
       "correct": 1,
-      "explanation": "На этом стенде легитимные ответы входят через Fa0/24. Остальные порты остаются untrusted."
+      "explanation": "Only Fa0/24 receives authorized server replies in this lab. The other ports remain untrusted."
     },
     {
       "id": "EXT-05",
-      "prompt": "В 802.1X ноутбук запрашивает подключение, коммутатор контролирует порт, отдельная машина проверяет учетные данные. Какая связка корректна?",
+      "prompt": "In 802.1X, a laptop requests access, a switch controls the port and a separate server verifies credentials. Which mapping is correct?",
       "choices": [
-        "Ноутбук - authenticator, коммутатор - supplicant, сервер - DHCP",
-        "Ноутбук - RADIUS, коммутатор - authenticator, сервер - supplicant",
-        "Ноутбук - supplicant, коммутатор - authenticator, сервер - RADIUS",
-        "Ноутбук - supplicant, коммутатор - DNS, сервер - authenticator"
+        "Laptop is the authenticator, switch is the supplicant, server runs DHCP",
+        "Laptop is the RADIUS server, switch is the authenticator, server is the supplicant",
+        "Laptop is the supplicant, switch is the authenticator, server runs RADIUS",
+        "Laptop is the supplicant, switch runs DNS, server is the authenticator"
       ],
       "correct": 2,
-      "explanation": "Supplicant запрашивает доступ, authenticator управляет портом, а сервер RADIUS участвует в проверке политики и учетных данных."
+      "explanation": "The supplicant requests access, the authenticator controls the port, and the RADIUS server evaluates the credentials and policy."
     },
     {
       "id": "EXT-06",
-      "prompt": "Два маршрутизатора имеют связь на смежном Ethernet. На R1 этот интерфейс исключен из passive-interface default, на R2 он остается passive. Почему соседство OSPF не появляется?",
+      "prompt": "Two routers can reach each other on a directly connected Ethernet link. The R1 interface is not passive in OSPF, but the R2 interface is still passive. Why does no OSPF adjacency form?",
       "choices": [
-        "Одинаковый номер процесса OSPF запрещен",
-        "IPv4 маска /30 не поддерживает OSPF",
-        "Router ID обязан совпадать у соседей",
-        "Passive-интерфейс R2 не начинает и не поддерживает обмен Hello для соседства"
+        "OSPF process numbers cannot be the same",
+        "An IPv4 /30 does not support OSPF",
+        "OSPF router IDs must match",
+        "The passive R2 interface does not participate in the Hello exchange needed for adjacency"
       ],
       "correct": 3,
-      "explanation": "Пассивный интерфейс может объявляться в OSPF, но не формирует соседство на этой линии. Уберите passive на транзитном порту R2."
+      "explanation": "The passive interface's network can still be advertised, but the interface does not form neighbors. Remove passive mode from the R2 transit interface."
     },
     {
       "id": "EXT-07",
-      "prompt": "HSRP на R1 и R2 настроен с виртуальным IP 10.60.10.1. PC должен продолжить доступ через резервный шлюз после отказа R1. Какой параметр задать клиенту?",
+      "prompt": "R1 and R2 use HSRP virtual IP 10.60.10.1. After R1 fails, which client setting allows the PC to continue using the standby router?",
       "choices": [
-        "Шлюзом установить 10.60.10.1",
-        "Шлюзом установить физический адрес R1",
-        "Шлюзом установить физический адрес R2 и отключить ARP",
-        "Шлюзом установить адрес самого PC"
+        "Set the default gateway to 10.60.10.1",
+        "Set the default gateway to the physical R1 address",
+        "Set the default gateway to the physical R2 address and disable ARP",
+        "Set the default gateway to the PC's own address"
       ],
       "correct": 0,
-      "explanation": "Клиент использует общий виртуальный IP, поэтому ему не требуется менять настройку при переходе роли Active."
+      "explanation": "The client uses the shared virtual IP. Its configuration does not change when the Active role moves."
     },
     {
       "id": "EXT-08",
-      "prompt": "IPv4 ACL сверху вниз содержит deny ip any host 10.50.20.20, затем permit tcp host 10.50.10.10 host 10.50.20.20 eq 80. Что произойдет с TCP/80 от указанного клиента?",
+      "prompt": "An IPv4 ACL lists deny ip any host 10.50.20.20 before permit tcp host 10.50.10.10 host 10.50.20.20 eq 80. What happens to a TCP port 80 packet from the specified client?",
       "choices": [
-        "Пакет пройдет, потому что второе правило конкретнее",
-        "Пакет пройдет, потому что permit всегда важнее deny",
-        "Пакет будет отброшен первым совпавшим правилом",
-        "Пакет пройдет, если ACL имеет имя"
+        "It passes because the second rule is more specific",
+        "It passes because permit rules always take priority over deny rules",
+        "The first matching rule drops it",
+        "It passes if the ACL has a name"
       ],
       "correct": 2,
-      "explanation": "ACL не ищет самое конкретное правило. Она прекращает проверку после первого совпадения."
+      "explanation": "An ACL evaluates entries in order and acts on the first match. It does not seek the most specific rule."
     },
     {
       "id": "EXT-09",
-      "prompt": "Нужно сгладить исходящие всплески трафика, удерживая часть пакетов в очереди вместо немедленного отбрасывания превышения. Какое понятие подходит?",
+      "prompt": "You want to smooth bursts of outgoing traffic by queueing excess packets instead of dropping them immediately. Which technique fits?",
       "choices": [
         "Policing",
         "Shaping",
@@ -107,11 +107,11 @@
         "Router ID"
       ],
       "correct": 1,
-      "explanation": "Shaping буферизует трафик, чтобы сгладить скорость. Policing измеряет поток и может отбрасывать или перемаркировать превышение."
+      "explanation": "Shaping uses a buffer to smooth the transmission rate. Policing meters traffic and can drop or remark excess traffic."
     },
     {
       "id": "EXT-10",
-      "prompt": "Два учебных устройства на serial соединении используют PPP, адреса уже заданы. Какой компонент PPP согласует параметры канала, прежде чем IPv4 настраивается через IPCP?",
+      "prompt": "Two lab routers use PPP on a serial connection. Which PPP component negotiates link parameters before IPCP configures IPv4?",
       "choices": [
         "NHRP",
         "STP",
@@ -119,55 +119,55 @@
         "LCP"
       ],
       "correct": 3,
-      "explanation": "LCP открывает и настраивает канал PPP. IPCP относится к сетевому уровню IPv4 поверх PPP."
+      "explanation": "LCP establishes and sets up the PPP link. IPCP handles IPv4 over PPP."
     },
     {
       "id": "EXT-11",
-      "prompt": "Филиалы соединены GRE через Интернет. Требуется конфиденциальность трафика между ними. Какой вывод верен?",
+      "prompt": "Two branches use GRE over the Internet. They require confidentiality for inter-site traffic. What is true?",
       "choices": [
-        "Нужно отдельно использовать механизм защиты, например IPsec, так как GRE сам по себе не шифрует",
-        "Достаточно скрыть IP туннеля",
-        "GRE уже шифрует весь трафик, прошедший через туннель",
-        "Достаточно включить исполняемый режим CLI на обоих роутерах"
+        "Use protection such as IPsec because GRE does not encrypt by itself",
+        "It is enough to hide the tunnel IP",
+        "GRE already encrypts all packets inside the tunnel",
+        "Enable privileged EXEC mode on both routers"
       ],
       "correct": 0,
-      "explanation": "GRE инкапсулирует пакеты. Конфиденциальность дает отдельная защита, например корректно настроенный IPsec."
+      "explanation": "GRE encapsulates packets. Confidentiality needs a separate mechanism, for example properly configured IPsec."
     },
     {
       "id": "EXT-12",
-      "prompt": "IPv6-клиент получил stateful DHCPv6 адрес, но в LAN нет Router Advertisement. Какое утверждение корректно для стандартного выбора default router через Neighbor Discovery?",
+      "prompt": "An IPv6 client gets a stateful DHCPv6 address, but the LAN has no Router Advertisements. What is true about standard default-router discovery?",
       "choices": [
-        "DHCPv6 автоматически заменяет RA для выбора default router",
-        "Маршрутизатор по умолчанию обычно обнаруживается через RA, поэтому отдельно проверьте его наличие",
-        "Default router всегда является первым глобальным адресом в префиксе",
-        "Клиент выводит default router из своего modified EUI-64"
+        "DHCPv6 automatically replaces RAs for default-router discovery",
+        "Neighbor Discovery normally obtains the default router from an RA, so check for RAs separately",
+        "The default router is always the first global address in the prefix",
+        "The client derives the default router from modified EUI-64"
       ],
       "correct": 1,
-      "explanation": "DHCPv6 может выдать адрес, но обычное обнаружение default router через Neighbor Discovery зависит от RA."
+      "explanation": "DHCPv6 can assign an address, but normal Neighbor Discovery still uses RAs to discover a default router."
     },
     {
       "id": "EXT-13",
-      "prompt": "Маршрутизатор IPv6 получил транзитный пакет, который больше MTU выходного канала. Каково стандартное поведение?",
+      "prompt": "An IPv6 router receives a transit packet larger than the next link's MTU. What is the standard behavior?",
       "choices": [
-        "Фрагментировать пакет на этом маршрутизаторе",
-        "Увеличить MTU канала на время пересылки",
-        "Отбросить пакет и отправить ICMPv6 Packet Too Big источнику",
-        "Переслать слишком большой пакет и проигнорировать MTU"
+        "Fragment the packet on that router",
+        "Increase the link MTU while forwarding it",
+        "Drop the packet and send ICMPv6 Packet Too Big to the source",
+        "Forward the large packet without checking the MTU"
       ],
       "correct": 2,
-      "explanation": "Транзитные IPv6-маршрутизаторы не фрагментируют пакеты. Packet Too Big дает источнику информацию для выбора размера."
+      "explanation": "Transit IPv6 routers do not fragment packets. Packet Too Big tells the source to account for the smaller path MTU."
     },
     {
       "id": "EXT-14",
-      "prompt": "Как безопасно использовать рекомендованный автоматизацией next hop для решения учебного инцидента?",
+      "prompt": "How should you use an automated recommendation about the correct next hop in a lab incident?",
       "choices": [
-        "Сразу применить исправление ко всем устройствам",
-        "Игнорировать фактические маршруты и смотреть только на логическую диаграмму",
-        "Заменить вывод show автоматически сгенерированной сводкой",
-        "Сначала сверить next hop с show ip route, затем проверить связь и записать результат"
+        "Apply it immediately to every device",
+        "Ignore routing tables and rely only on the logical diagram",
+        "Replace the device output with a generated summary",
+        "Check the next hop with show ip route, then test connectivity and record the result"
       ],
       "correct": 3,
-      "explanation": "Проверка по таблице маршрутизации и наблюдаемой связности дает доказательство. Рекомендация инструмента сама по себе доказательством не является."
+      "explanation": "The routing table and observed connectivity provide evidence. The automated recommendation is not evidence on its own."
     }
   ]
 }

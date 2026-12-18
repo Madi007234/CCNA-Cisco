@@ -1,27 +1,27 @@
 # 08 VPN and IPsec Concepts
 
-**Результат:** различить транспорт, туннель и политику шифрования, объяснить что проверять при отказе.
+**Outcome:** distinguish the transport, tunnel, and encryption policy, then identify the checks that help isolate a failure.
 
-### Слои решения
+### VPN building blocks
 
-VPN соединяет узлы через логический канал. Site-to-site обычно связывает две сети через шлюзы, remote access соединяет конкретного пользователя с ресурсами организации. IPsec защищает IP-трафик. ESP может обеспечивать конфиденциальность и контроль целостности с согласованными алгоритмами. AH не шифрует содержимое. IKE согласовывает параметры и создаёт ассоциации безопасности. В tunnel mode защищён целый исходный IP-пакет внутри нового IP-пакета. В transport mode исходный IP-заголовок остаётся виден.
+A VPN connects devices through a logical channel. Site-to-site VPNs typically connect two networks through gateways. Remote-access VPNs connect individual users to resources. IPsec protects IP traffic. ESP can provide encryption and integrity with the negotiated algorithms. AH does not encrypt the contents. IKE negotiates parameters and establishes security associations (SAs). Tunnel mode encapsulates an entire original IP packet inside a new packet. In transport mode, the original IP header remains visible.
 
-Не путай согласование с передачей данных: установленные IKE SA ещё не доказывают, что полезный поток шифруется.
+An established IKE SA does not prove the application flow is encrypted. Negotiation and application traffic are verified separately.
 
-### Разбор
+### Worked example
 
-Два филиала используют разные частные префиксы, а между шлюзами доступен транспорт. Составь список потоков, которые должны проходить через VPN. Например, 10.10.1.0/24 к 10.10.2.0/24. Отдельно запиши требования к учётным данным, времени и обновлению ключей. Ключи не добавляют в учебные скриншоты и публичный Git.
+Two branches use different private networks. The transport between their gateways already works. List the flows the VPN should carry, such as 10.10.1.0/24 to 10.10.2.0/24. Separately document authentication, time, and key management requirements. Never include private keys in screenshots or a public repository.
 
-| Команда IOS XE | Что смотреть |
+| IOS XE command | What to examine |
 |---|---|
-| `show crypto ikev2 sa` | Состояние согласования IKEv2 и ожидаемые стороны |
-| `show crypto ipsec sa` | Нужные ассоциации, рост counters для encaps и decaps |
-| `show ip route` | Достижимость транспорта и защищаемых сетей |
+| `show crypto ikev2 sa` | IKEv2 state and the expected peers |
+| `show crypto ipsec sa` | Expected associations and encapsulation and decapsulation counters |
+| `show ip route` | Reachability of transport and protected networks |
 
-Команды и вывод зависят от платформы и поддержки образа. Packet Tracer может не реализовывать требуемый профиль IPsec. Концептуальный разбор не требует настройки туннеля на рабочем устройстве.
+The exact commands depend on image and feature support. Packet Tracer may not support the required IPsec profile. Do not configure a production tunnel for this exercise.
 
-### Практика
+### Practice
 
-На подготовленном стенде попроси преподавателя дать обезличенные счётчики до и после разрешённого тестового запроса. Проверь рост в нужных направлениях. Если IKE есть, но полезный трафик не меняет счётчики, начни с маршрута и правильно выбранных защищаемых префиксов.
+On a prepared lab, request sanitized counters before and after a normal, approved application request. Compare both directions. If IKE is up but the application does not increase IPsec counters, start with the route and whether the configured protected networks match the flow.
 
-**Самопроверка:** шифрование не решает конфликт одинаковых адресных планов и не создаёт маршрут само по себе.
+**Self-check:** Encryption does not resolve overlapping address space or create a route by itself.

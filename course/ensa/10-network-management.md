@@ -1,16 +1,16 @@
 # 10 Network Management
 
-**Результат:** составить базовый набор наблюдения для устройства и сопоставить события по времени.
+**Outcome:** assemble a basic monitoring plan and compare events from multiple devices on a common time basis.
 
-### Инструменты
+### Management tools
 
-NTP согласует время, syslog собирает события, SNMP получает показатели по объектам и может передавать уведомления. SNMPv3 поддерживает аутентификацию и, в режиме authPriv, шифрование. Traps и периодические опросы дополняют друг друга. CDP и LLDP дают сведения о соседях уровня 2, но выдаваемая информация зависит от поддержки устройства и настроек интерфейса. Если обнаружение соседей не нужно на недоверенном линке, отключай его в соответствии с политикой.
+NTP synchronizes clocks. Syslog records events. SNMP monitors objects and can send notifications. SNMPv3 supports authentication and, with authPriv, encryption. Periodic polling and notifications complement each other. CDP and LLDP report Layer 2 neighbors. Information depends on the device and interface settings. Disable discovery on untrusted links when it is not required and policy allows it.
 
-### Разбор
+### Worked example
 
-Журнал коммутатора сообщает изменение линка в 10:03, а журнал сервера - потерю связи в 10:07. Сравнение невозможно, пока не определены часовые пояса и состояние NTP обоих узлов. Даже при выровненном времени совпадение событий указывает гипотезу, а не доказывает причину.
+A switch logs a link change at 10:03. A server reports losing connectivity at 10:07. Before comparing timestamps, verify each device's time zone and synchronization state. Even if the clocks are aligned, matching events suggest a hypothesis rather than proving cause.
 
-На отдельном стенде с подготовленным NTP-источником и коллектором можно задать следующее. Адреса замени на адреса учебных узлов.
+On a separate lab with a prepared NTP source and log collector, the following commands provide a starting point. Use your assigned lab addresses.
 
 ```ios
 configure terminal
@@ -25,8 +25,8 @@ show cdp neighbors
 show lldp neighbors
 ```
 
-### Практика
+### Practice
 
-Запиши для трёх устройств имя, роль, адрес управления, место наблюдения, владельца и исходное состояние NTP. В тренажёре создай согласованное событие на свободном интерфейсе и сравни время источника с временем журнала коллектора. Не добавляй пользовательские журналы или реальные адреса управления в открытый пример.
+For three devices, record hostname, role, management address, monitoring system, owner, and NTP health. Generate an agreed event on an unused interface in the simulator. Compare the source timestamp with the collector record. Keep real addresses and user logs out of the public report.
 
-**Самопроверка:** ответ SNMP показывает измеренное состояние объекта и не заменяет исторический журнал. CDP и LLDP не показывают путь через маршрутизаторы.
+**Self-check:** An SNMP response describes the measured object state and does not replace a historical event log. CDP and LLDP do not report an end-to-end routed path.

@@ -1,21 +1,21 @@
 # 04 ACL Concepts
 
-**Результат:** предсказать решение ACL для конкретного пакета и объяснить направление применения.
+**Outcome:** predict what an ACL does to a specific packet and explain the direction in which the ACL applies.
 
-### Основные правила
+### Core rules
 
-ACL - упорядоченный список совпадений. Срабатывает первая подходящая строка. Если строка не подходит, обработка продолжается. Если не подошла ни одна, действует неявный deny. Стандартная IPv4 ACL обычно сопоставляет исходный адрес. Расширенная может сопоставлять протокол, источник, назначение и, для TCP или UDP, порты. ACL маршрутизатора сама по себе не становится межсетевым экраном с контролем состояния.
+An ACL is an ordered list of matching rules. Processing stops at the first match. If no rule matches, the implicit deny applies. A standard IPv4 ACL matches the source address. An extended ACL can also match the protocol, destination, and, for TCP or UDP, ports. A router ACL alone is not a stateful firewall.
 
-Wildcard `0.0.0.255` означает, что первые три октета должны совпасть, последний сравнивать не надо. Например, `10.20.30.0 0.0.0.255` соответствует 10.20.30.0/24. `host 10.20.30.15` сопоставляет ровно один адрес.
+A wildcard of `0.0.0.255` means the first three octets must match and the final octet is ignored. For example, `10.20.30.0 0.0.0.255` matches 10.20.30.0/24. `host 10.20.30.15` matches exactly one IP address.
 
-### Разбор
+### Worked example
 
-Порядок учебного списка: сначала разрешить TCP из 10.20.30.0/24 в 192.0.2.10 на 443, затем запретить любой IP из этой сети в 192.0.2.0/24, затем разрешить прочий IP. HTTPS на 192.0.2.10 совпадает со строкой 1. HTTPS на 192.0.2.11 попадает под строку 2. Пакет из 10.20.30.0/24 к иному префиксу попадает под строку 3.
+Consider three entries in order: permit TCP from 10.20.30.0/24 to 192.0.2.10 on port 443, deny any IP from that network to 192.0.2.0/24, then permit other IP traffic. HTTPS to 192.0.2.10 matches entry 1. HTTPS to 192.0.2.11 matches entry 2. Traffic to an unrelated prefix matches entry 3.
 
-Входящее направление `in` означает, что пакет входит в интерфейс со стороны его сегмента. `out` проверяет пакет при выходе через данный интерфейс. Два направления нельзя подменять словами «к серверу» без указания интерфейса.
+An inbound ACL checks a packet as it enters the selected interface. An outbound ACL checks it as it leaves. Describing a packet as "going to the server" does not identify its direction unless you also name the interface.
 
-### Практика
+### Practice
 
-Составь таблицу из пяти строк «источник, назначение, протокол, порт, ожидаемое правило». Добавь тест DNS и тест TCP 80. Подпиши интерфейс и направление применения.
+Create a five-row test matrix with source, destination, protocol, port, and expected matching entry. Include DNS and TCP port 80. Identify the interface and direction for the ACL.
 
-**Самопроверка:** TCP 80 к 192.0.2.10 заблокирован строкой 2. Если поставить общий deny перед разрешением 443, разрешение никогда не сработает для подходящего пакета.
+**Self-check:** TCP port 80 to 192.0.2.10 is blocked by entry 2. If you move the address-range deny above the HTTPS permit, it matches the HTTPS packet first.

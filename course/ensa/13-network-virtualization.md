@@ -1,23 +1,23 @@
 # 13 Network Virtualization
 
-**Результат:** отличать виртуальный вычислительный ресурс, логическую маршрутизацию и сети overlay.
+**Outcome:** distinguish virtual compute, logical routing, and overlay networking.
 
-### Уровни
+### Layers and roles
 
-Гипервизор выделяет виртуальным машинам CPU, память и NIC. Контейнеры обычно совместно используют ядро хоста, хотя имеют изоляцию ресурсов и процессов. Виртуальный коммутатор соединяет виртуальные NIC с другими локальными портами и uplink. VRF разделяет таблицы маршрутизации в одном устройстве. Overlay строит логическую сеть поверх транспорта underlay. VLAN и VRF решают разные задачи, первая выделяет L2-сегмент, вторая разделяет L3-таблицы.
+A hypervisor provides virtual machines with CPU, memory, and network interfaces. Containers usually share the host kernel while isolating processes and resources. A virtual switch connects virtual NICs to other local interfaces and uplinks. A VRF provides a separate routing table on a device. An overlay builds a logical network on top of an underlay transport. VLAN and VRF solve different problems: VLAN separates Layer 2 domains, while VRF separates Layer 3 tables.
 
-### Разбор
+### Worked example
 
-Две учебные группы используют адреса 10.20.30.0/24. В одном экземпляре маршрутизации такую адресацию нельзя одновременно интерпретировать как два разных независимых направления без дополнительного разделения. Две VRF поддерживают отдельные таблицы, поэтому маршруту в каждой можно сопоставить отдельный next hop. Между VRF нет автоматической маршрутизации, обмен требует явной политики. Это не отменяет фильтрацию доступа и аудит.
+Two lab groups use 10.20.30.0/24. A shared routing table cannot treat the same prefix as independently belonging to two groups without more context. Two VRFs maintain separate tables and can map the same prefix to different next hops. Traffic does not automatically route between VRFs. Any exchange requires an explicit routing policy and still needs access controls and auditability.
 
-Underlay доставляет наружные пакеты между узлами инкапсуляции. Overlay даёт логические сегменты. Дополнительные заголовки занимают место, поэтому MTU underlay имеет значение для корректной доставки больших пакетов.
+The underlay forwards outer packets between encapsulation points. The overlay provides the logical networks. Encapsulation adds headers, so the underlay MTU matters.
 
-### Проверка
+### Verify
 
-На образе IOS XE с VRF сравни `show vrf` и `show ip route vrf STUDY-A`. На некоторых образах используют `show ip vrf`. Эти команды требуют предварительно созданной учебной VRF и могут отсутствовать в Packet Tracer. Если функции нет, изобрази две таблицы на бумаге и пройди поиск маршрута вручную.
+On an IOS XE image that supports VRFs, compare `show vrf` and `show ip route vrf STUDY-A`. Some images use `show ip vrf`. These checks require a prepared lab VRF and may not be available in Packet Tracer. If so, draw two tables and look up the destination by hand.
 
-### Практика
+### Practice
 
-Заполни для одинакового префикса две таблицы с разными next hop. Опиши, какой идентификатор должен быть известен до поиска маршрута и как проверить, что утечка маршрутов не настроена.
+Write down two route entries for the same prefix with different next hops. Identify the context needed before lookup and describe how you would check that route leaking is not configured.
 
-**Самопроверка:** успешная проверка underlay подтверждает транспортную видимость, но не гарантирует правильное сопоставление overlay-сегмента.
+**Self-check:** A healthy underlay confirms transport connectivity. It does not prove that the correct overlay segment is selected.

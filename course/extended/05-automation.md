@@ -1,10 +1,10 @@
-# 05. Автоматизация, API и SDN
+# 05. Automation, APIs and SDN
 
-## Практика без сети и учетных данных
+## Offline practice without credentials
 
-Сверьте ожидаемую и фактическую конфигурацию портов. Фактические данные ниже - учебная выписка. Это не прямой вывод IOS и не внешний API.
+Compare intended and observed port settings. The observed values below are sample data, not raw IOS output or an API response.
 
-Файл ports.json:
+ports.json:
 
 ~~~json
 {
@@ -13,7 +13,7 @@
 }
 ~~~
 
-Файл check_ports.py:
+check_ports.py:
 
 ~~~python
 import json
@@ -38,15 +38,15 @@ for port, expected in sorted(data["expected"].items()):
 sys.exit(1 if issues else 0)
 ~~~
 
-Запустите python check_ports.py ports.json в каталоге с двумя файлами. В macOS или Linux команда часто называется python3. В Windows код завершения можно увидеть через $LASTEXITCODE в PowerShell, в POSIX-оболочке через echo $?. Начальный результат: Fa0/10 OK, Fa0/11 CHECK из-за VLAN 10 вместо 20, код 1. Если в observed поменять VLAN Fa0/11 на 20, оба порта OK, код 0. Удалите запись Fa0/11 из observed и убедитесь, что скрипт сообщает no record. Скрипт не применяет настройки.
+Run python check_ports.py ports.json from the directory containing both files. On macOS or Linux the command is often python3. To see the exit code, use $LASTEXITCODE in PowerShell or echo $? in a POSIX shell. Initially, Fa0/10 is OK and Fa0/11 is CHECK because it is in VLAN 10 instead of VLAN 20. The exit code is 1. Change the observed VLAN for Fa0/11 to 20 and rerun. Both ports should be OK and the exit code should be 0. Finally, remove observed Fa0/11 and make sure the script says no record. This script never applies a configuration.
 
-## Свяжите отчет со своей топологией
+## Connect the report to a lab
 
-1. Снимите show interfaces status в стенде и сопоставьте строки с портами. Для недостающих данных запишите «не наблюдалось», а не false.
-2. Сделайте expected из своего плана VLAN. Используйте JSON-числа для VLAN и логические true/false для состояния.
-3. Дайте напарнику тот же снимок и свой отчет. Он должен воспроизвести тот же результат без доступа к устройству.
+1. Record show interfaces status and match each row to its interface. If information was not recorded, leave the observation absent instead of turning it into false.
+2. Create expected from your VLAN plan. Use JSON numbers for VLANs and true or false for port state.
+3. Give a partner the snapshot and report. They should be able to reproduce your findings without connecting to a device.
 
-Опционально на разрешенном устройстве с доступом по SSH проведите сбор только для чтения. Для Ansible задайте свой inventory с группой lab_ios, платформой cisco.ios.ios и подключением ansible.netcommon.network_cli. Используйте хранилище секретов или ручной ввод, не кладите пароль в Git:
+Optionally, collect read-only state from an authorized device over SSH. Set up an Ansible inventory with group lab_ios, platform cisco.ios.ios and connection ansible.netcommon.network_cli. Use a secrets store or prompt for credentials. Never commit passwords.
 
 ~~~yaml
 - name: Capture lab status
@@ -63,18 +63,18 @@ sys.exit(1 if issues else 0)
         var: result.stdout_lines
 ~~~
 
-На среде, где установлены коллекции cisco.ios и ansible.netcommon, выполните ansible-playbook -i inventory.yml status.yml. Показанная команда только читает. ANSI-вывод и поддерживаемые команды зависят от модели. Packet Tracer не гарантирует внешний SSH/API-доступ к симулированному IOS. Если Ansible не может достичь устройства, сдайте офлайн-вариант со снимком и не называйте его живой автоматизацией. Справочник: [модуль cisco.ios.ios_command](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_command_module.html).
+With cisco.ios and ansible.netcommon already installed, run ansible-playbook -i inventory.yml status.yml. This play reads device state only. The exact output and available commands vary by platform. Packet Tracer does not guarantee external SSH or API access to its simulated IOS. If Ansible cannot reach the device, submit the offline version with the snapshot and label it as such. See the [cisco.ios.ios_command documentation](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_command_module.html).
 
-## Модель SDN и API
+## Model SDN and APIs
 
-Underlay дает IP-достижимость между сетевыми узлами. Overlay строит логические сегменты поверх нее. Data plane передает уже классифицированные пакеты. Control plane определяет, как передавать. Контроллер может централизовать политику, но физические устройства по-прежнему обрабатывают трафик. Northbound API связывает приложения с контроллером, southbound интерфейс связывает контроллер с инфраструктурой.
+An underlay provides IP connectivity between infrastructure nodes. An overlay builds logical segments on top. The data plane forwards packets. The control plane decides where to send them. A controller can centralize policy while switches and routers continue handling traffic. Northbound APIs connect applications to a controller. Southbound interfaces connect the controller to the infrastructure.
 
-Сравните три операции для учебной API-модели:
+Compare these operations in a fictional lab API:
 
-| Запрос | Ожидаемое назначение | Что важно проверить |
+| Request | Purpose | What to verify |
 | --- | --- | --- |
-| GET /inventory | Прочитать инвентарь | Код ответа, контекст авторизации и формат JSON |
-| POST /jobs | Создать задание | Точные входные данные, код ответа и ID задания |
-| PATCH /ports/Fa0%2F10 | Изменить часть записи модельного API | Нужны разрешение, проверка состояния и обратимость изменения |
+| GET /inventory | Read an inventory | Response code, authorization context and JSON shape |
+| POST /jobs | Create a job | Input, response code and returned job ID |
+| PATCH /ports/Fa0%2F10 | Change part of a model port record | Authorization, current state and a rollback path |
 
-Пути вымышленные. Не пробуйте их против чужих сервисов. При подготовке к v2.0 дополнительно отработайте проверку подсказок ИИ: используйте обезличенный снимок, задайте допустимые источники и требуйте команды проверки. Не отправляйте ключи, пароли и внутреннюю конфигурацию в неутвержденный сервис. Сравните предложенный next hop с собственным show ip route, а не только с ответом модели.
+These endpoints are fictional. Do not try them on services you do not control. When preparing for v2.0, practice assessing AI recommendations as well. Use a sanitized snapshot, name the sources the tool should use and ask for a way to verify the recommendation. Do not give an unapproved service credentials or an internal configuration. Compare its suggested next hop with show ip route rather than trusting the generated output.

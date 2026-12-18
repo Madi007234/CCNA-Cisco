@@ -1,82 +1,82 @@
 {
-  "title": "ITN: связь между сетями",
+  "title": "ITN: Communication Between Networks",
   "questions": [
     {
       "id": "itn-between-networks-01",
-      "prompt": "PC-A имеет 192.168.10.10/24 и шлюз 192.168.10.1. Какой IP записан в заголовке пакета, отправленного хосту 192.168.20.10?",
+      "prompt": "PC-A has 192.168.10.10/24 and gateway 192.168.10.1. What destination IP goes in its packet to 192.168.20.10?",
       "choices": [
         "192.168.10.1",
         "192.168.20.10",
         "192.168.10.10"
       ],
       "correct": 1,
-      "explanation": "IP назначения остаётся адресом удалённого хоста. Канальный адрес первого кадра принадлежит локальному шлюзу."
+      "explanation": "The packet keeps the remote host's destination IP. The first frame uses the local gateway's MAC address."
     },
     {
       "id": "itn-between-networks-02",
-      "prompt": "Какой вывод Cisco IOS помогает быстро проверить IPv4-адрес и состояние интерфейса?",
+      "prompt": "Which Cisco IOS command quickly shows an interface's IPv4 address and state?",
       "choices": [
         "show startup-config",
         "show ip interface brief",
         "show ip arp"
       ],
       "correct": 1,
-      "explanation": "Вывод показывает адрес, состояние интерфейса и line protocol."
+      "explanation": "It shows the IPv4 address, interface state, and line protocol."
     },
     {
       "id": "itn-between-networks-03",
-      "prompt": "Что означает 'administratively down' на интерфейсе R1?",
+      "prompt": "What does 'administratively down' mean on R1?",
       "choices": [
-        "Интерфейс отключён конфигурацией",
-        "В таблице нет DNS-записи",
-        "Внешний хост не отвечает на ping"
+        "The interface is disabled by configuration",
+        "A DNS record is missing",
+        "A remote host is not answering a ping"
       ],
       "correct": 0,
-      "explanation": "Это административное состояние, проверь shutdown или no shutdown."
+      "explanation": "Check the administrative setting of the local interface."
     },
     {
       "id": "itn-between-networks-04",
-      "prompt": "R1 имеет два активных интерфейса в 192.168.10.0/24 и 192.168.20.0/24. Какой новый статический маршрут нужен для этих адресов?",
+      "prompt": "R1 has two active interfaces on 192.168.10.0/24 and 192.168.20.0/24. What static route must be added to R1 for these LANs?",
       "choices": [
-        "На LAN 1",
-        "На обе LAN",
-        "Ни одного на R1"
+        "A route to LAN 1",
+        "A route to both LANs",
+        "None"
       ],
       "correct": 2,
-      "explanation": "Обе сети непосредственно подключены к R1, IOS получает их как connected routes."
+      "explanation": "Both networks appear as directly connected routes on R1."
     },
     {
       "id": "itn-between-networks-05",
-      "prompt": "Какой адрес подходит на роль шлюза для PC-B 192.168.20.10/24, если R1 G0/1 равен 192.168.20.1/24?",
+      "prompt": "Which address should PC-B at 192.168.20.10/24 use as its gateway if R1 G0/1 has 192.168.20.1/24?",
       "choices": [
         "192.168.20.0",
         "192.168.20.1",
         "192.168.10.1"
       ],
       "correct": 1,
-      "explanation": "Шлюз находится на локальном сегменте и является обычным адресом интерфейса маршрутизатора."
+      "explanation": "Choose the router's usable address on the same LAN as PC-B."
     },
     {
       "id": "itn-between-networks-06",
-      "prompt": "Какая команда сохраняет текущую конфигурацию на Cisco IOS для следующей загрузки?",
+      "prompt": "Which IOS command saves the running configuration for the next boot?",
       "choices": [
         "copy startup-config running-config",
         "show running-config",
         "copy running-config startup-config"
       ],
       "correct": 2,
-      "explanation": "Первая часть после copy обозначает откуда, вторая - куда сохранять."
+      "explanation": "The source comes first and the destination comes second in this copy command."
     },
     {
       "id": "itn-between-networks-07",
-      "prompt": "Какой порядок выбирает маршрутизатор, если для одного назначения подходят /24 и /27?",
+      "prompt": "For a destination that matches both /24 and /27 in the routing table, which prefix does the router select?",
       "choices": [
-        "Самый длинный подходящий префикс /27",
-        "Всегда более широкий /24",
-        "Маршрут с большим IPv4-адресом сети"
+        "The longest matching prefix, /27",
+        "Always the broader /24",
+        "The route with the numerically highest network address"
       ],
       "correct": 0,
-      "explanation": "При поиске назначения используется longest prefix match."
+      "explanation": "The router uses longest prefix match."
     }
   ]
 }

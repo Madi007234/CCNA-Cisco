@@ -1,42 +1,42 @@
 {
-  "title": "ITN: транспорт и приложения",
+  "title": "ITN: Transport and Applications",
   "questions": [
     {
       "id": "itn-applications-01",
-      "prompt": "Как выглядит обычный порядок начала TCP-сеанса?",
+      "prompt": "Which sequence normally starts a TCP connection?",
       "choices": [
         "ACK, SYN, SYN-ACK",
         "SYN, SYN-ACK, ACK",
         "SYN, ACK, FIN"
       ],
       "correct": 1,
-      "explanation": "Клиент начинает SYN, сервер подтверждает его и отправляет свой SYN, клиент подтверждает SYN сервера."
+      "explanation": "The client sends SYN, the server acknowledges it and sends its own SYN, and the client acknowledges the server's SYN."
     },
     {
       "id": "itn-applications-02",
-      "prompt": "Что из перечисленного является свойством TCP, но не UDP?",
+      "prompt": "Which is a TCP feature that UDP does not provide on its own?",
       "choices": [
-        "Адресация программ портами",
-        "Поток байтов с надёжной доставкой по порядку",
-        "Использование поверх IP"
+        "Ports for applications",
+        "A reliable, ordered byte stream",
+        "Operation over IP"
       ],
       "correct": 1,
-      "explanation": "UDP тоже использует порты, но сам транспорт не предоставляет надёжный упорядоченный поток."
+      "explanation": "UDP uses ports but does not itself provide an ordered, reliable stream."
     },
     {
       "id": "itn-applications-03",
-      "prompt": "Клиент использует TCP source port 51000 и destination port 80. Какой destination port у TCP-ответа сервера?",
+      "prompt": "A TCP client uses source port 51000 and destination port 80. What destination port is used in the server's reply?",
       "choices": [
         "80",
         "443",
         "51000"
       ],
       "correct": 2,
-      "explanation": "В обратном направлении клиентский порт становится портом назначения."
+      "explanation": "The client's source port becomes the reply's destination port."
     },
     {
       "id": "itn-applications-04",
-      "prompt": "Какую DNS запись запрашивают для поиска IPv6 адреса?",
+      "prompt": "Which DNS record type maps a name to IPv6?",
       "choices": [
         "MX",
         "A",
@@ -44,40 +44,40 @@
         "PTR"
       ],
       "correct": 2,
-      "explanation": "AAAA хранит IPv6. Запись A относится к IPv4."
+      "explanation": "AAAA holds IPv6 addresses. A holds IPv4 addresses."
     },
     {
       "id": "itn-applications-05",
-      "prompt": "Что означает HTTP 404 в успешно полученном ответе?",
+      "prompt": "What does HTTP 404 in a received response mean?",
       "choices": [
-        "DNS не смог найти имя",
-        "Сервер не нашёл запрошенный ресурс в этом контексте",
-        "У клиента неверная IPv4-маска"
+        "DNS could not find the name",
+        "The server did not find the requested resource in that context",
+        "The client's IPv4 mask is invalid"
       ],
       "correct": 1,
-      "explanation": "Клиент получил ответ прикладного уровня, это не доказательство сбоя IP-связи."
+      "explanation": "The client got an application response. A 404 is not evidence of a broken IP path."
     },
     {
       "id": "itn-applications-06",
-      "prompt": "Какой порядок обычно проходит клиент при первоначальной аренде DHCPv4?",
+      "prompt": "Which sequence normally gives a new DHCPv4 client its first lease?",
       "choices": [
         "Discover, Offer, Request, ACK",
         "Discover, Request, ACK, Offer",
         "Offer, ACK, Discover, Request"
       ],
       "correct": 0,
-      "explanation": "Клиент ищет серверы, получает предложение, выбирает его и получает подтверждение."
+      "explanation": "The client discovers servers, gets an offer, requests a lease, and receives acknowledgment."
     },
     {
       "id": "itn-applications-07",
-      "prompt": "Зачем нужен TCP receiver window?",
+      "prompt": "What is the purpose of the TCP receiver window?",
       "choices": [
-        "Ограничить нагрузку на приёмник",
-        "Назначить DNS-сервер",
-        "Заменить маршрутизацию трафика"
+        "Avoid overwhelming the receiver",
+        "Assign a DNS server",
+        "Replace IP routing"
       ],
       "correct": 0,
-      "explanation": "Flow control помогает отправителю учитывать доступное место у получателя."
+      "explanation": "Flow control lets the sender account for receiver capacity."
     }
   ]
 }

@@ -15,28 +15,28 @@ def print_report(result: dict) -> None:
     for device in result["devices"]:
         print(f'  {device["device"]}: {device["earned"]}/{device["possible"]}')
         if device["missing"]:
-            print("    Файл устройства отсутствует.")
+            print("    Device configuration file is missing.")
         for check in device["checks"]:
             mark = "OK" if check["passed"] else "FIX"
             msg = "" if check["passed"] else " - " + check["hint"]
             print(f'    [{mark}] {check["id"]}{msg}')
         for note in device["notes"]:
-            print(f'    Строка {note["line"]}: {note["message"]}')
+            print(f'    Line {note["line"]}: {note["message"]}')
 
 def run_console(labname: str, device: str, output: Path) -> int:
     rubric = load_lab(ROOT, labname)
     device = safe_key(device)
     if device not in rubric["devices"]:
-        raise ValueError("Устройство не найдено в задании.")
+        raise ValueError("This lab does not contain that device.")
     if output.is_symlink():
-        raise ValueError("Папка вывода не должна быть ссылкой.")
+        raise ValueError("The output directory must not be a symbolic link.")
     outpath = output / f"{device}.cfg"
     starter = ROOT / "labs" / labname / "starter" / f"{device}.cfg"
     cfg = parse(read_text(outpath if outpath.is_file() else starter))
     if cfg.issues:
-        print(f"Неподдерживаемых строк в исходной конфигурации: {len(cfg.issues)}.")
+        print(f"Unsupported lines in the starting configuration: {len(cfg.issues)}.")
     cfg.level, cfg.mode = ">", "global"
-    print(f'{rubric["title"]} / {device}. :grade - баллы, :save - сохранить, :quit - выйти.')
+    print(f'{rubric["title"]} / {device}. :grade to score, :save to save, :quit to exit.')
     while True:
         try:
             command = input(cfg.prompt + " ")
@@ -50,10 +50,10 @@ def run_console(labname: str, device: str, output: Path) -> int:
             print_report({"title":rubric["title"],"earned":result["earned"],"possible":result["possible"],"devices":[result]})
         elif command.strip() == ":save":
             if outpath.is_symlink():
-                raise ValueError("Файл вывода не должен быть ссылкой.")
+                raise ValueError("The output file must not be a symbolic link.")
             output.mkdir(parents=True, exist_ok=True)
             outpath.write_text(cfg.render(),encoding="utf-8")
-            print(f"Сохранено: {outpath}")
+            print(f"Saved: {outpath}")
         elif command.strip():
             reply = cfg.line(command)
             if reply:
@@ -65,7 +65,7 @@ def quiz(name: str, answer_file: Path | None) -> int:
     answers = read_json(answer_file) if answer_file else None
     bad = set(answers or {}) - {q["id"] for q in questions}
     if bad:
-        raise ValueError("В файле ответов есть неизвестные вопросы.")
+        raise ValueError("The answer file contains unknown question IDs.")
     total=0
     for q in questions:
         if answers is None:
@@ -73,30 +73,30 @@ def quiz(name: str, answer_file: Path | None) -> int:
             for n, choice in enumerate(q["choices"], 1):
                 print(f"  {n}. {choice}")
             try:
-                answer=int(input("Вариант: "))
+                answer=int(input("Choice: "))
             except ValueError:
                 answer=None
         else:
             answer=answers.get(q["id"])
         ok=type(answer) is int and answer==q["correct"]+1
         total+=int(ok)
-        print(f'{q["id"]}: {"верно" if ok else "неверно"}. {q["explanation"]}')
+        print(f'{q["id"]}: {"correct" if ok else "incorrect"}. {q["explanation"]}')
     print(f'{data["title"]}: {total}/{len(questions)}')
     return int(total!=len(questions))
 
 def main(argv: list[str] | None = None) -> int:
-    parser=argparse.ArgumentParser(prog="python -m ccna",description="Cisco IOS: тренажёр, автопроверка и тесты.")
+    parser=argparse.ArgumentParser(prog="python -m ccna",description="Cisco IOS practice console, configuration grading, and quizzes.")
     commands=parser.add_subparsers(dest="action",required=True)
-    commands.add_parser("list",help="показать задания и тесты")
-    g=commands.add_parser("grade",help="проверить *.cfg")
+    commands.add_parser("list",help="list labs and quizzes")
+    g=commands.add_parser("grade",help="grade *.cfg files")
     g.add_argument("lab")
     g.add_argument("folder",type=Path)
-    g.add_argument("--json",type=Path,help="новый файл отчёта JSON")
-    console=commands.add_parser("console",help="вводить команды")
+    g.add_argument("--json",type=Path,help="new JSON report file")
+    console=commands.add_parser("console",help="enter IOS commands")
     console.add_argument("lab")
     console.add_argument("device")
     console.add_argument("--output",type=Path,default=Path("submissions"))
-    q=commands.add_parser("quiz",help="пройти самостоятельный тест")
+    q=commands.add_parser("quiz",help="take a practice quiz")
     q.add_argument("name")
     q.add_argument("--answers",type=Path)
     args=parser.parse_args(argv)
@@ -119,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
                 stream.write("\n")
         return int(result["earned"]!=result["possible"])
     except (ValueError, OSError, EOFError) as exc:
-        print(f"Ошибка: {exc}",file=sys.stderr)
+        print(f"Error: {exc}",file=sys.stderr)
         return 2
 
 if __name__=="__main__":

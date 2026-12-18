@@ -1,44 +1,44 @@
 # 13. ICMP
 
-**Цель:** использовать ping и traceroute для проверки пути и не путать их результаты с проверкой конкретного приложения.
+**Goal:** Use ping and traceroute to check an IP path without treating them as application tests.
 
-## Для чего нужен ICMP
+## What ICMP tells you
 
-ICMP сообщает о состоянии доставки и ошибках сетевого уровня. `ping` отправляет Echo Request и ждёт Echo Reply. Успешный ответ подтверждает обмен ICMP с указанным адресом в этот момент. Он не подтверждает, что открыт TCP/443 или работает DNS.
+ICMP reports delivery conditions and network-layer errors. A ping sends an Echo Request and waits for an Echo Reply. A successful ping confirms that ICMP traffic made the round trip at that moment. It does not prove that HTTPS or DNS is working.
 
-| Сообщение | Что показывает |
+| Message | What it tells you |
 | --- | --- |
-| Echo Reply | Средство проверки получило ответ на запрос |
-| Destination Unreachable | Хост или узел на пути сообщает о невозможности доставки с конкретной причиной |
-| Time Exceeded | TTL в IPv4 или Hop Limit в IPv6 исчерпан, типичный ответ промежуточного маршрутизатора в traceroute |
-| Packet Too Big | В ICMPv6 сообщает отправителю, что размер пакета не помещается в допустимый MTU пути |
+| Echo Reply | The destination answered the echo request |
+| Destination Unreachable | A host or router could not deliver the packet and reports a reason |
+| Time Exceeded | TTL or Hop Limit expired, a common reply from an intermediate router in traceroute |
+| Packet Too Big | ICMPv6 reports that the packet exceeds the path's permitted MTU at that hop |
 
-IPv6 использует ICMPv6 и для Neighbor Discovery. Бездумно блокировать весь ICMPv6 нельзя, это ломает штатные функции IPv6.
+IPv6 also depends on ICMPv6 for Neighbor Discovery. Blocking all ICMPv6 can break normal IPv6 traffic.
 
-## Почему traceroute показывает hops
+## Why traceroute shows hops
 
-Утилита посылает серии probes с TTL или Hop Limit 1, 2, 3 и так далее. Промежуточный маршрутизатор уменьшает счётчик. Когда он достигает нуля, транзитный пакет отбрасывается, а утилита может получить Time Exceeded и вывести адрес ответившего узла. Windows `tracert` обычно использует ICMP Echo, другие реализации могут использовать UDP, ICMP или TCP. Звёздочка означает отсутствие ответа на конкретную probe, а не обязательно обрыв маршрута.
+The tool sends probes with TTL or Hop Limit values of 1, 2, 3, and so on. A router decreases that value. If it expires in transit, the router discards the probe and may return Time Exceeded. The tool can then show the replying hop. Windows `tracert` normally uses ICMP Echo. Other versions can use UDP, ICMP, or TCP. An asterisk means no reply to that probe, not necessarily a break in the forwarding path.
 
-## Практика: учебный пример
+## Practice with a two-router lab
 
-В схеме PC-A - R1 - R2 - PC-B сначала проверь собственные настройки адреса и состояние интерфейса. Затем:
+In PC-A - R1 - R2 - PC-B, confirm interface state and addressing first.
 
-1. На PC-A выполни `ping 192.168.10.1`, если это его шлюз.
-2. Проверь адрес PC-B, например `ping 192.168.20.10`. На Windows попробуй `tracert 192.168.20.10`, на маршрутизаторе Cisco - `traceroute 192.168.20.10`.
-3. Если по IP всё работает, попробуй имя. Когда по IP ответ есть, а по имени нет, отдельно проверь DNS.
-4. В учебной копии схемы временно убери обратный маршрут на R2 и отметь результат. Запрос может дойти, а ответ не вернётся. Верни маршрут после опыта.
+1. From PC-A, run `ping 192.168.10.1` if .1 is its gateway.
+2. Run `ping 192.168.20.10` for PC-B. Use Windows `tracert 192.168.20.10` or Cisco IOS `traceroute 192.168.20.10`.
+3. If the address works, try a hostname. If the address works but the name does not, check DNS separately.
+4. In a copy of the lab, temporarily remove the return route on R2 and note the effect. The request can arrive while the reply cannot return. Restore the route afterward.
 
-## Диагностика
+## Troubleshooting
 
-- Ping до шлюза не отвечает: начни с кабеля, интерфейса, маски и VLAN. Убедись, что проверочный ICMP в этой учебной сети не блокируется.
-- Шлюз отвечает, удалённый адрес нет: проверь маршруты в обе стороны.
-- Ping проходит, сайт не открывается: проверь имя, TCP-порт, TLS или приложение. Не используй ping как замену тесту сервиса.
-- Traceroute показал '*' на одном hop, но позже дошёл до конца: промежуточный узел мог не ответить на probe, продолжая пересылку.
+- **Gateway ping fails:** Check the cable, interface, mask, VLAN, and local ICMP policy.
+- **Gateway replies, remote host does not:** Verify the routes in both directions.
+- **Ping succeeds but the site does not open:** Check DNS, the TCP port, TLS, or the service itself.
+- **A hop shows '*' but later hops reply:** That router may forward packets without answering the probe.
 
-## Самопроверка
+## Self-check
 
-1. На каком уровне работает ICMP? **На Network Layer.**
-2. Какое сообщение ждёт traceroute от промежуточного маршрутизатора при исчерпании TTL? **Time Exceeded.**
-3. Доказывает ли отсутствие Echo Reply, что выключен хост? **Нет.** Запросы или ответы могут фильтроваться либо теряться.
+1. At which layer does ICMP operate? **The Network Layer.**
+2. What reply can show the next intermediate hop? **Time Exceeded when the probe's TTL or Hop Limit expires.**
+3. Does no Echo Reply mean the host is off? **No.** Traffic may be filtered, lost, or unable to return.
 
-Источники: [RFC 792](https://www.rfc-editor.org/rfc/rfc792), [RFC 4443](https://www.rfc-editor.org/rfc/rfc4443).
+Sources: [RFC 792](https://www.rfc-editor.org/rfc/rfc792), [RFC 4443](https://www.rfc-editor.org/rfc/rfc4443).

@@ -1,33 +1,33 @@
 {
-  "title": "ITN: итоговый тренировочный тест",
+  "title": "ITN practice final",
   "questions": [
     {
       "id": "itnf-01",
-      "prompt": "Хост 192.168.70.30/27 отправляет пакет на 192.168.70.33. Для чьего IPv4 запрашивается MAC?",
+      "prompt": "Host 192.168.70.30/27 sends a packet to 192.168.70.33. Whose MAC address does it resolve?",
       "choices": [
-        "Для адреса назначения",
-        "Для адреса своего шлюза",
-        "Для DNS-сервера",
-        "Для broadcast чужой подсети"
+        "The destination host",
+        "Its default gateway",
+        "The DNS server",
+        "The remote subnet's broadcast address"
       ],
       "correct": 1,
-      "explanation": "Адрес .33 находится за пределами локальной сети .0/27, поэтому хост сначала ищет MAC следующего hop."
+      "explanation": ".33 is outside the local .0/27 network, so the sender resolves its next hop."
     },
     {
       "id": "itnf-02",
-      "prompt": "Какая настройка нужна хосту, чтобы обратиться к соседу в своей VLAN по IPv4?",
+      "prompt": "What does a host need to reach an IPv4 neighbor in the same VLAN?",
       "choices": [
-        "Совместимый IPv4-адрес и маска",
-        "Маршрут OSPF",
-        "Настройка NAT",
-        "DNS-запись для этого хоста"
+        "A compatible IPv4 address and mask",
+        "An OSPF route",
+        "A NAT rule",
+        "A DNS record for the host"
       ],
       "correct": 0,
-      "explanation": "Для передачи внутри локальной подсети не нужен маршрутизатор, а MAC находят через ARP."
+      "explanation": "Same-subnet delivery does not need a router. The sender uses ARP on the local link."
     },
     {
       "id": "itnf-03",
-      "prompt": "Какой диапазон обычных адресов узлов у сети 192.0.2.144/28?",
+      "prompt": "What is the ordinary usable host range for 192.0.2.144/28?",
       "choices": [
         ".144-.159",
         ".145-.158",
@@ -35,11 +35,11 @@
         ".145-.160"
       ],
       "correct": 1,
-      "explanation": "Блок /28 содержит 16 адресов. .144 обозначает сеть, .159 является broadcast."
+      "explanation": "A /28 contains 16 addresses. .144 is the network address and .159 is broadcast."
     },
     {
       "id": "itnf-04",
-      "prompt": "Чем хост IPv6 проверяет уникальность назначаемого адреса на локальном канале?",
+      "prompt": "What does an IPv6 host use to check that a proposed address is unique on the local link?",
       "choices": [
         "ARP Reply",
         "DHCP Discover",
@@ -47,47 +47,47 @@
         "OSPF Hello"
       ],
       "correct": 2,
-      "explanation": "DAD использует механизм Neighbor Discovery, а не ARP."
+      "explanation": "DAD is part of IPv6 Neighbor Discovery. IPv6 does not use ARP."
     },
     {
       "id": "itnf-05",
-      "prompt": "Что делает switch при получении кадра с неизвестным unicast MAC в обычной VLAN?",
+      "prompt": "What does a switch do with an unknown unicast destination in a normal VLAN?",
       "choices": [
-        "Рассылает по подходящим портам той же VLAN кроме входного",
-        "Рассылает во все VLAN",
-        "Заменяет MAC назначения на свой",
-        "Добавляет MAC назначения в таблицу как локальный"
+        "Floods to eligible ports in that VLAN except ingress",
+        "Floods to all VLANs",
+        "Replaces the destination MAC with its own",
+        "Learns the unknown destination MAC on ingress"
       ],
       "correct": 0,
-      "explanation": "Коммутатор обучается по MAC источника, а неизвестный unicast распространяет внутри VLAN."
+      "explanation": "A switch learns source MACs and floods an unknown destination only within the VLAN."
     },
     {
       "id": "itnf-06",
-      "prompt": "К какому уровню относятся MAC-адрес и FCS в Ethernet?",
+      "prompt": "Which OSI layer handles the MAC address and Ethernet FCS?",
       "choices": [
-        "Физический",
-        "Канальный",
-        "Транспортный",
-        "Прикладной"
+        "Physical",
+        "Data link",
+        "Transport",
+        "Application"
       ],
       "correct": 1,
-      "explanation": "Канальный уровень работает с кадрами Ethernet и проверкой FCS."
+      "explanation": "Ethernet frames and their integrity checks belong to the data link layer."
     },
     {
       "id": "itnf-07",
-      "prompt": "Связь работала, но интерфейс показывает administratively down. С чего начать?",
+      "prompt": "An interface that used to work is now administratively down. What should you check first?",
       "choices": [
-        "Проверить наличие shutdown в конфигурации этого порта",
-        "Очистить DNS-кеш",
-        "Поменять MTU на всех ПК",
-        "Проверить таблицу ARP другой VLAN"
+        "Whether shutdown is configured on that port",
+        "The DNS cache",
+        "The MTU of every PC",
+        "The ARP table of a different VLAN"
       ],
       "correct": 0,
-      "explanation": "Administratively down указывает на административное отключение порта."
+      "explanation": "Administratively down indicates that the interface is disabled in configuration."
     },
     {
       "id": "itnf-08",
-      "prompt": "Какой протокол обычно передаёт подтверждения, упорядочивает байты и повторяет потерянные сегменты?",
+      "prompt": "Which protocol acknowledges data, orders bytes, and retransmits missing segments?",
       "choices": [
         "UDP",
         "IP",
@@ -95,35 +95,35 @@
         "ARP"
       ],
       "correct": 2,
-      "explanation": "TCP обеспечивает надёжный поток байтов поверх IP."
+      "explanation": "TCP provides a reliable byte stream over IP."
     },
     {
       "id": "itnf-09",
-      "prompt": "Что проверять первым, если HTTPS по имени не работает, а тот же сервис по эквивалентному адресу с правильным именем хоста отвечает?",
+      "prompt": "An HTTPS name fails to resolve, but the service responds when you supply the correct IP and preserve the host name. What should you check first?",
       "choices": [
-        "Разрешение имени и ответ DNS",
-        "Переключить SSH на Telnet",
-        "Заменить медь оптоволокном",
-        "Сбросить все VLAN"
+        "Name resolution and the DNS response",
+        "Changing SSH to Telnet",
+        "Replacing the copper cable",
+        "Resetting all VLANs"
       ],
       "correct": 0,
-      "explanation": "Отличие между путями указывает на разрешение имени."
+      "explanation": "The service works once the lookup is bypassed, so start with DNS."
     },
     {
       "id": "itnf-10",
-      "prompt": "Какое сообщение получает источник IPv4, когда маршрут истёк по TTL?",
+      "prompt": "Which message may a router send when an IPv4 packet's TTL reaches zero?",
       "choices": [
         "ARP Request",
         "ICMP Time Exceeded",
-        "TCP RST во всех случаях",
+        "TCP RST in all cases",
         "DHCP ACK"
       ],
       "correct": 1,
-      "explanation": "Маршрутизатор может отправить ICMP Time Exceeded после уменьшения TTL до нуля."
+      "explanation": "When forwarding would exhaust the TTL, a router can return ICMP Time Exceeded."
     },
     {
       "id": "itnf-11",
-      "prompt": "Как сохранить рабочую конфигурацию IOS между перезагрузками?",
+      "prompt": "How do you save the current IOS configuration so it survives a restart?",
       "choices": [
         "show startup-config",
         "copy startup-config running-config",
@@ -131,19 +131,19 @@
         "copy running-config startup-config"
       ],
       "correct": 3,
-      "explanation": "Команда копирует текущую конфигурацию в startup-config."
+      "explanation": "The command writes the current running configuration to the startup configuration."
     },
     {
       "id": "itnf-12",
-      "prompt": "Какой вариант подходит для доступа к управлению в учебной сети?",
+      "prompt": "Which option is appropriate for remote management of a lab device?",
       "choices": [
-        "Telnet на всех VTY",
-        "SSH только из разрешённой сети управления",
-        "Общий пароль на всех стендах",
-        "Доступ к управлению из любой пользовательской VLAN"
+        "Telnet on all VTY lines",
+        "SSH from an approved management network",
+        "A shared password for every lab group",
+        "Management from every client VLAN"
       ],
       "correct": 1,
-      "explanation": "SSH шифрует управление, а ограничение источника уменьшает число доступных точек входа."
+      "explanation": "SSH provides encryption, and an approved source network narrows access."
     }
   ]
 }

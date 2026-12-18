@@ -1,10 +1,10 @@
 # 06 NAT for IPv4
 
-**Результат:** различить статический NAT, динамический NAT и PAT, настроить PAT на учебном WAN.
+**Outcome:** distinguish static NAT, dynamic NAT, and PAT, and configure PAT on a lab WAN.
 
-### Сценарий
+### Scenario
 
-R1 имеет G0/0 `10.10.10.1/24` и G0/1 `198.51.100.2/30`. Имитация провайдера имеет `198.51.100.1/30` и маршрут к тестовому серверу `203.0.113.10`. Клиент `10.10.10.20/24` использует шлюз 10.10.10.1. Сначала назначь адреса и подними интерфейсы. Эти внешние адреса относятся к документированным диапазонам, работай с ними в изолированной схеме.
+R1 has G0/0 `10.10.10.1/24` and G0/1 `198.51.100.2/30`. The simulated ISP has `198.51.100.1/30` and a route to test server `203.0.113.10`. Client `10.10.10.20/24` uses gateway 10.10.10.1. Configure and enable the interfaces first. Keep these documentation-range external addresses inside the isolated lab.
 
 ```ios
 configure terminal
@@ -20,14 +20,14 @@ ip route 0.0.0.0 0.0.0.0 198.51.100.1
 end
 ```
 
-Статический NAT закрепляет одно отображение. Динамический берёт адрес из пула. PAT перегружает один внешний IPv4-адрес несколькими потоками с различением по портам или идентификаторам протокола. ACL 7 здесь выбирает источники для трансляции, она не прикреплена к интерфейсу как фильтр.
+Static NAT creates a fixed mapping. Dynamic NAT allocates an address from a pool. PAT lets multiple flows share an outside-facing IPv4 address and distinguishes translations using port numbers or protocol identifiers. ACL 7 selects addresses to translate here. It is not attached as a packet filter.
 
-### Проверка
+### Verify
 
-После обычного запроса с клиента к тестовому серверу проверь `show ip nat translations` и `show ip nat statistics`. Inside local должен отражать внутренний адрес клиента, inside global - переведённый 198.51.100.2. Если записи нет, проверь направление интерфейсов, совпадение ACL и маршрут. Ping с самого роутера не равнозначен транзитному потоку от клиента.
+Make a normal request from the client to the test server. Check `show ip nat translations` and `show ip nat statistics`. The inside local address should be the client's address and the inside global address should be 198.51.100.2. If no entry appears, check interface roles, the matching ACL, and routing. A ping sourced from R1 is not equivalent to a client packet passing through R1.
 
-### Практика
+### Practice
 
-Подключи второй клиент и инициируй два тестовых TCP-сеанса. Сравни внутренние адреса и разделение отображений.
+Add a second client and start two normal TCP sessions to the test server. Compare the inside local addresses and the way the translations are distinguished.
 
-**Самопроверка:** при работе overload оба клиента могут иметь один inside global. NAT сам по себе не шифрует и не заменяет правила доступа.
+**Self-check:** With overload, both clients can share one inside global address. NAT does not encrypt traffic or replace access controls.

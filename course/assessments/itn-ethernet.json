@@ -1,81 +1,81 @@
 {
-  "title": "ITN: Ethernet, switching и ARP",
+  "title": "ITN: Ethernet, Switching, and ARP",
   "questions": [
     {
       "id": "eth-01",
-      "prompt": "Кадр входит на Fa0/1 с source MAC A и destination MAC B. Какую пару Switch может выучить из этого кадра?",
+      "prompt": "A frame arrives on Fa0/1 with source MAC A and destination MAC B. Which pair can the switch learn from this frame?",
       "choices": [
         "A → Fa0/1",
         "B → Fa0/1",
-        "A → Fa0/2 без дополнительных данных",
-        "B → IP шлюза"
+        "A → Fa0/2 with no further evidence",
+        "B → default gateway IP"
       ],
       "correct": 0,
-      "explanation": "Switch учится по MAC источника входящего кадра и запоминает порт в соответствующей VLAN."
+      "explanation": "The switch learns from the source MAC address of an incoming frame and records the arrival port in the relevant VLAN."
     },
     {
       "id": "eth-02",
-      "prompt": "В таблице Switch нет destination MAC кадра. Что обычно происходит с таким unknown unicast?",
+      "prompt": "The switch has no table entry for a frame's destination MAC. How does the switch normally handle this unknown unicast?",
       "choices": [
-        "Кадр отправляется только на default gateway",
-        "MAC назначения автоматически меняется на ff:ff:ff:ff:ff:ff",
-        "Кадр пересылается на подходящие порты текущей VLAN, кроме входного",
-        "Кадр всегда уничтожается"
+        "It sends the frame only to the default gateway",
+        "It rewrites the destination MAC to ff:ff:ff:ff:ff:ff",
+        "It floods the frame through eligible ports in the VLAN except the arrival port",
+        "It always discards the frame"
       ],
       "correct": 2,
-      "explanation": "Flooding касается выбора выходных портов внутри VLAN. Исходный индивидуальный MAC назначения в кадре не заменяется широковещательным."
+      "explanation": "Flooding changes where copies are sent within the VLAN. It does not rewrite the original unicast destination to broadcast."
     },
     {
       "id": "eth-03",
-      "prompt": "Зачем Ethernet использует Frame Check Sequence?",
+      "prompt": "What is the purpose of the Ethernet Frame Check Sequence?",
       "choices": [
-        "Чтобы назначать IPv4-адрес каждого порта",
-        "Чтобы исправлять повреждённые биты и повторять передачу",
-        "Чтобы хранить список маршрутов",
-        "Чтобы обнаруживать повреждённые кадры"
+        "Assign an IPv4 address to each port",
+        "Correct damaged bits and retransmit the frame",
+        "Hold a list of routes",
+        "Detect corrupted frames"
       ],
       "correct": 3,
-      "explanation": "Приёмник сравнивает контрольную последовательность. FCS выявляет многие ошибки передачи, но не исправляет их и не гарантирует доставку."
+      "explanation": "The receiver verifies the check sequence. FCS detects many transmission errors, but does not correct bits or guarantee delivery."
     },
     {
       "id": "eth-04",
-      "prompt": "PC-A выполняет ARP Request для локального соседа, MAC которого пока неизвестен. Какой MAC назначения у этого Ethernet frame?",
+      "prompt": "PC-A sends an ARP Request for a local neighbor whose MAC address is not yet known. What is the destination MAC of this Ethernet frame?",
       "choices": [
         "00:00:00:00:00:00",
         "ff:ff:ff:ff:ff:ff",
-        "MAC маршрутизатора",
-        "Уникальный MAC соседа"
+        "The router's MAC",
+        "The neighbor's unicast MAC"
       ],
       "correct": 1,
-      "explanation": "ARP Request в такой ситуации отправляется как Ethernet broadcast. Уникальный MAC соседа станет известен после ответа."
+      "explanation": "This ARP Request uses an Ethernet broadcast. The neighbor's unicast MAC becomes known after a reply."
     },
     {
       "id": "eth-05",
-      "prompt": "Какое утверждение верно для IPv6, когда узел должен узнать канальный адрес соседа на локальной линии?",
+      "prompt": "How does an IPv6 node learn a neighbor's data-link address on its own link?",
       "choices": [
-        "Используется ICMPv6 Neighbor Discovery",
-        "Используется IPv4 ARP",
-        "Запрос всегда идёт через Router в другую сеть",
-        "Используется только DNS"
+        "It uses ICMPv6 Neighbor Discovery",
+        "It uses IPv4 ARP",
+        "It always sends the request through a router to another network",
+        "It uses only DNS"
       ],
       "correct": 0,
-      "explanation": "IPv6 использует Neighbor Solicitation и Neighbor Advertisement в ICMPv6. Это не ARP и не DNS."
+      "explanation": "IPv6 uses Neighbor Solicitation and Neighbor Advertisement messages in ICMPv6. This is neither ARP nor DNS."
     },
     {
       "id": "eth-06",
-      "prompt": "PC-B переехал с Fa0/2 на Fa0/4 в той же VLAN. Что помогает Switch обновить динамическую запись MAC PC-B?",
+      "prompt": "PC-B moves from Fa0/2 to Fa0/4 in the same VLAN. What helps the switch update its dynamic entry for PC-B?",
       "choices": [
-        "Тишина на обоих портах",
-        "Изменение адреса DNS у PC-A",
-        "Кадр с source MAC PC-B, пришедший на Fa0/4",
-        "Кадр с destination MAC PC-B, пришедший на Fa0/1"
+        "No traffic on either port",
+        "A DNS address change on PC-A",
+        "A frame with PC-B's source MAC arriving on Fa0/4",
+        "A frame with PC-B's destination MAC arriving on Fa0/1"
       ],
       "correct": 2,
-      "explanation": "Кадр от PC-B показывает Switch, что адрес источника теперь доступен через Fa0/4."
+      "explanation": "A frame from PC-B tells the switch that PC-B's source MAC is now reachable on Fa0/4."
     },
     {
       "id": "eth-07",
-      "prompt": "Какая команда прямо показывает динамически изученные MAC-адреса и соответствующие порты Switch?",
+      "prompt": "Which command directly lists dynamic MAC addresses and the switch ports on which they were learned?",
       "choices": [
         "show ip route",
         "show startup-config",
@@ -83,19 +83,19 @@
         "show mac address-table dynamic"
       ],
       "correct": 3,
-      "explanation": "MAC-таблица Switch связывает канальные адреса с портами и VLAN. ARP-таблица связывает IPv4 и MAC, но не заменяет MAC-таблицу."
+      "explanation": "The switch's MAC address table maps data-link addresses, VLANs, and ports. The ARP table maps IPv4 addresses to MAC addresses instead."
     },
     {
       "id": "eth-08",
-      "prompt": "Коммутатор знает, что MAC назначения находится за тем же портом, откуда поступил кадр. Что он обычно делает?",
+      "prompt": "The switch knows that a frame's destination MAC is reachable through the same port on which the frame arrived. What does the switch normally do?",
       "choices": [
-        "Пересылает кадр обратно на входной порт",
-        "Не пересылает кадр на этот же порт",
-        "Преобразует кадр в IP broadcast",
-        "Передаёт его только в соседнюю VLAN"
+        "It sends the frame back through the arrival port",
+        "It does not forward the frame through that port",
+        "It converts the frame to an IP broadcast",
+        "It sends the frame only to a neighboring VLAN"
       ],
       "correct": 1,
-      "explanation": "При filtering кадр не передаётся обратно в тот же порт. Устройства по ту сторону порта уже находятся в соответствующем сегменте."
+      "explanation": "The frame is filtered instead of being sent back through the arrival port. The destination is already on that segment."
     }
   ]
 }

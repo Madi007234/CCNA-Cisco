@@ -1,10 +1,10 @@
 # 05 ACLs for IPv4 Configuration
 
-**Результат:** настроить именованную расширенную IPv4 ACL и проверить разрешение по TCP, а не одним ping.
+**Outcome:** configure a named extended IPv4 ACL and verify it with a TCP application test rather than only ping.
 
-### Условие
+### Scenario
 
-Клиенты 10.20.30.0/24 входят в роутер через G0/0. Тестовый сервер 192.0.2.10 доступен через другой интерфейс. Разрешён только HTTPS из этой клиентской сети к этому серверу. Остальные назначения не меняются. Это учебная политика для указанного интерфейса, а не универсальная настройка границы сети.
+Clients in 10.20.30.0/24 enter the router through G0/0. Lab server 192.0.2.10 is reachable through another interface. This client subnet may use HTTPS to the server, but not other protocols. Reachability to other destinations is unchanged. This is a policy for one lab interface, not a general edge configuration.
 
 ```ios
 configure terminal
@@ -18,17 +18,17 @@ interface gigabitEthernet0/0
 end
 ```
 
-### Проверка и отмена
+### Verify and revert
 
-- `show ip interface gigabitEthernet0/0` показывает привязку CLIENT-HTTPS во входящем направлении.
-- `show ip access-lists CLIENT-HTTPS` показывает порядок и доступные на платформе счётчики.
-- С клиента выполни обычный HTTPS-запрос к тестовому серверу, затем тест HTTP к нему же. Сначала убедись, что оба сервиса работали до ACL, иначе отсутствие HTTP не доказывает фильтрацию.
-- Для отката на G0/0 выполни `no ip access-group CLIENT-HTTPS in`. Удалять сам список для отката необязательно.
+- `show ip interface gigabitEthernet0/0` lists CLIENT-HTTPS in the inbound direction.
+- `show ip access-lists CLIENT-HTTPS` shows the rule order and any counters available on the platform.
+- From a client, make a normal HTTPS request to the lab server, then try HTTP. Verify that both services worked before applying the ACL. Otherwise HTTP failure does not demonstrate filtering.
+- To undo the change, enter `no ip access-group CLIENT-HTTPS in` under G0/0. You do not need to delete the ACL itself.
 
-В опубликованном отчёте не показывай внутренние пароли, ключи и реальные адреса управления. Тестовые адреса здесь не предназначены для маршрутизации в интернет.
+Do not publish real management addresses, passwords, or keys. The server address in this exercise is from a documentation range.
 
-### Практика
+### Practice
 
-Добавь второму клиентскому префиксу такое же разрешение, но не меняй порядок совпадений для первого. Запиши план безопасного отката до настройки и сравни счётчики до и после теста.
+Allow the same access from a second client prefix without changing the first prefix's rule order. Write down how to revert the change and compare the relevant counters before and after your test.
 
-**Самопроверка:** ACL не «открывает» сервис, если сервер не слушает порт. Недоступность ping здесь ожидаема для тестового сервера, так как ICMP попадает под строку 20.
+**Self-check:** An ACL cannot create an application listener. Ping to this server from the client subnet fails because ICMP matches entry 20.

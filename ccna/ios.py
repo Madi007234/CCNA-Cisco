@@ -108,7 +108,7 @@ class Config:
 
     def line(self, raw: str, *, batch: bool = False) -> str:
         if any(ord(c) < 32 and c != "\t" or ord(c) == 127 for c in raw):
-            return "% Управляющий символ в команде."
+            return "% Control character in command."
         s = PROMPT.sub("", raw.strip())
         if not s:
             return ""
@@ -121,7 +121,7 @@ class Config:
             return ""
         if v in {"configure terminal", "conf t"}:
             if self.level == ">" and not batch:
-                return "% Сначала введи enable."
+                return "% Enter enable first."
             self.level, self.mode = "config", "global"
             return ""
         if v == "end":
@@ -135,21 +135,21 @@ class Config:
         if v in {"show running-config", "show run", "do show running-config", "do show run"}:
             return self.render()
         if v in {"write memory", "copy running-config startup-config"}:
-            return "В тренажёре используй :save, чтобы записать .cfg."
+            return "Use :save to write your .cfg in the practice console."
         if v.startswith(("show ", "do show ", "ping ", "traceroute ")):
-            return "% Эта проверка выполняется в Packet Tracer."
+            return "% Run this check in Packet Tracer."
         if v in {"?", "help"}:
-            return "enable, configure terminal, exit, end, show running-config. Команды вводи целиком."
+            return "enable, configure terminal, exit, end, show running-config. Enter complete commands."
         if SECRETS.search(v):
-            return "% Не вводи пароли и ключи в учебный файл."
+            return "% Do not enter passwords or keys in a practice file."
         if not batch and self.level != "config":
-            return "% Открой режим конфигурации: enable, затем configure terminal."
+            return "% Enter enable, then configure terminal."
         if MODE.fullmatch(v):
             self.level, self.mode = "config", v
             self.sections.setdefault(v, [])
             return ""
         if not allowed(self.mode, v):
-            return "% Команда неизвестна в этом режиме или не поддерживается тренажёром."
+            return "% Command is not supported in this configuration mode."
         self._update(v)
         return ""
 
@@ -196,7 +196,7 @@ class Config:
 
 def parse(text: str) -> Config:
     if len(text.encode("utf-8")) > MAX_BYTES:
-        raise ValueError("Файл больше 256 КиБ.")
+        raise ValueError("File exceeds 256 KiB.")
     config = Config()
     for number, raw in enumerate(text.splitlines(), 1):
         s = PROMPT.sub("", raw.strip())

@@ -1,16 +1,16 @@
 # 02. Basic Switch and End Device Configuration
 
-## Цели
+## Learning objectives
 
-- Отличать user EXEC, privileged EXEC, global configuration и interface configuration.
-- Настраивать IPv4-адрес управления Switch через SVI и проверять его доступность.
-- Сохранять конфигурацию и различать running-config и startup-config.
+- Distinguish user EXEC, privileged EXEC, global configuration, and interface configuration modes.
+- Configure an IPv4 management address on a switch SVI and test that address.
+- Save a configuration and explain the difference between running-config and startup-config.
 
-## Разбираем пример
+## Worked example
 
-Есть Switch 2960 с именем SW-LAB и ПК в сети 192.168.42.0/24. Switch может пересылать кадры без IP. IP на Switched Virtual Interface (SVI) нужен для управления самим Switch. Default Gateway нужен для ответа на запросы управления из другой подсети.
+A 2960 switch named SW-LAB and a PC share the network 192.168.42.0/24. The switch can forward frames without an IP address. An IP address on a Switched Virtual Interface (SVI) lets you manage the switch itself. A default gateway lets a Layer 2 switch send replies to management clients in other subnets.
 
-В примере VLAN 1 используется только для простой изолированной лаборатории. В реальной сети управление отделяют от пользовательского трафика по принятой политике.
+This isolated lab uses VLAN 1 to keep the example simple. On a real network, separate management traffic from user traffic according to your network policy.
 
 ```text
 Switch> enable
@@ -26,26 +26,26 @@ SW-LAB# show ip interface brief
 SW-LAB# copy running-config startup-config
 ```
 
-В примере строки показывают приглашения IOS, вводи только часть после `#` или `>`. При сохранении прими имя файла по умолчанию клавишей Enter, если IOS задаёт этот вопрос. Running-config действует сейчас, startup-config загружается при следующем запуске.
+The example shows the IOS prompts. Type only what follows `#` or `>`. When saving, press Enter to accept the default destination filename if IOS asks. The running configuration is active now. The startup configuration is what the switch loads on its next boot.
 
-## Практика
+## Hands-on practice
 
-1. Подключи PC-A к FastEthernet0/1 Switch. В интерфейсе ПК задай 192.168.42.10/24. Для локальной проверки шлюз необязателен.
-2. Настрой Switch по примеру. Добавь собственный `description Lab PC` на FastEthernet0/1 через режим interface configuration.
-3. Проверь `ping 192.168.42.2` с PC-A и запиши состояние VLAN 1.
-4. Выключи физический порт командой `shutdown`, сравни вывод, затем восстанови порт через `no shutdown`. Сохрани рабочую конфигурацию после восстановления.
-5. Выведи `show startup-config`. Найди имя Switch и IP SVI.
+1. Connect PC-A to FastEthernet0/1 on the switch. Give the PC address 192.168.42.10/24. You do not need a gateway for this local test.
+2. Configure the switch as shown. From interface configuration mode, add `description Lab PC` to FastEthernet0/1.
+3. Run `ping 192.168.42.2` from PC-A and record the state of VLAN 1.
+4. Use `shutdown` on the physical port and compare the output. Restore it with `no shutdown`. Save the working configuration after restoring the link.
+5. Run `show startup-config` and find the switch name and SVI address.
 
-## Проверка и поиск ошибок
+## Verify and troubleshoot
 
-- `show interfaces status` показывает состояние физических портов на поддерживаемой модели.
-- `show vlan brief` помогает проверить, в какой VLAN находится порт ПК.
-- В типичной конфигурации SVI будет `up/up`, если он административно включён и в соответствующем VLAN есть активный порт в состоянии пересылки.
-- `administratively down` указывает на административное отключение. `down/down` у физического порта часто означает отсутствие сигнала, но причину подтверждают кабелем, состоянием противоположного порта и всей конфигурацией.
-- Для связи внутри /24 ошибочный шлюз обычно не мешает. Ошибочный адрес SVI или короткая маска могут изменить, считает ли устройство назначение локальным.
+- On supported switch models, `show interfaces status` lists physical port states.
+- Use `show vlan brief` to check the VLAN assignment for PC-A's port.
+- In a typical setup, the SVI is `up/up` when it is administratively enabled and at least one active port in its VLAN is forwarding.
+- `administratively down` means the interface was shut down in configuration. A physical port that shows `down/down` often has no signal. Confirm the cable, the interface at the other end, and the rest of the configuration before deciding why.
+- A wrong default gateway normally does not stop communication within one /24. An incorrect SVI address or mask may change whether the PC treats the destination as local.
 
-## Самопроверка
+## Self-check
 
-1. Зачем Switch IP, если он пересылает Ethernet frames по MAC? Для управления самим устройством.
-2. Что покажет `show running-config` после несохранённого изменения? Новые параметры, которые применены сейчас.
-3. Что проверять перед изменением маски, если SVI `down/down`? Состояние VLAN, физического порта и принадлежность порта этой VLAN.
+1. Why give a switch an IP address when it forwards Ethernet frames using MAC addresses? The address lets you manage the switch itself.
+2. What does `show running-config` show after an unsaved change? The new settings that are active now.
+3. What should you check before changing the mask if the SVI is `down/down`? Check whether the VLAN and physical port are active, and whether the port belongs to that VLAN.

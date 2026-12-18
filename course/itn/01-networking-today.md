@@ -1,40 +1,40 @@
 # 01. Networking Today
 
-## Цели
+## Learning objectives
 
-- Различать конечные устройства (end devices), промежуточные устройства (intermediary devices) и среду передачи (media).
-- Объяснять, где заканчивается LAN и зачем сети нужен router.
-- Описывать надёжность, масштабируемость, качество обслуживания и безопасность сети через наблюдаемые признаки.
+- Identify end devices, intermediary devices, and network media.
+- Explain where a LAN ends and why a network needs a router.
+- Describe observable signs of fault tolerance, scalability, quality of service, and security.
 
-## Разбираем пример
+## Worked example
 
-Для медиастудии нужны два рабочих ПК, файловый сервер и доступ во внешнюю сеть. Подключим оба ПК и сервер к Switch. Switch пересылает Ethernet frames внутри локальной сети. Подключим Router к Switch и внешнему каналу. Router пересылает IP packets между разными сетями. Провод Ethernet переносит сигналы, а сервер является конечным устройством, даже если он обслуживает много клиентов.
+A media studio needs two workstations, a file server, and a connection to an external network. Connect the two PCs and the server to a switch. The switch forwards Ethernet frames within the LAN. Connect a router to the switch and to the external link. The router forwards IP packets between networks. The Ethernet cable carries signals. The file server is an end device, even though it serves many clients.
 
-| Компонент | Роль в задаче |
+| Component | Role in the example |
 | --- | --- |
-| PC-A, PC-B и файловый сервер | End devices, создают и принимают данные |
-| Switch-1 | Пересылает кадры внутри LAN |
-| Router-1 | Соединяет LAN с другой сетью |
-| Ethernet cable | Передаёт сигнал между соседними портами |
+| PC-A, PC-B, and the file server | End devices that create or receive data |
+| Switch-1 | Forwards Ethernet frames within the LAN |
+| Router-1 | Connects the LAN to another network |
+| Ethernet cable | Carries signals between neighboring ports |
 
-Физическая схема отвечает на вопрос «каким портом и кабелем подключено устройство». Логическая схема отвечает на вопрос «в какой сети оно находится и через что попадёт в другую сеть». В простой сети они напоминают друг друга, но это разные описания.
+A physical diagram answers, "Which ports and cables connect these devices?" A logical diagram answers, "Which network does each device belong to, and how does it reach another network?" In a small LAN the diagrams may look similar, but they describe different things.
 
-Четыре свойства удобно оценивать на том же примере. Fault tolerance означает, что отказ одного пути не обязательно обрывает связь, если есть правильно настроенный запасной путь. Scalability описывает способность добавлять пользователей без полной перестройки. Quality of Service (QoS) помогает определить приоритеты при перегрузке, но не увеличивает скорость линии. Security ограничивает доступ и защищает данные. Резервный кабель без продуманной топологии не равен надёжности, несколько параллельных путей на L2 без контроля петель могут нарушить работу сети.
+Consider four design properties in this studio. Fault tolerance means one failed path does not necessarily stop communication if a correctly configured backup path exists. Scalability describes how easily you can add users without rebuilding the network. Quality of service (QoS) prioritizes traffic during congestion, but does not make a link faster. Security limits access and protects data. An extra cable does not provide fault tolerance by itself. Parallel Layer 2 links without loop prevention can disrupt the network.
 
-## Практика
+## Hands-on practice
 
-1. В Cisco Packet Tracer размести два ПК, Switch 2960 и Router.
-2. Подключи оба ПК к Switch. Router поставь сбоку и подключи отдельным портом. Порт Router может остаться выключенным, на этом шаге он не нужен для связи ПК.
-3. Назначь PC-A адрес 192.168.31.11, PC-B адрес 192.168.31.12, обоим маску 255.255.255.0. Default Gateway пока оставь пустым.
-4. Нарисуй таблицу портов и подпиши, какие линии относятся к LAN. С PC-A запусти `ping 192.168.31.12`.
-5. Отсоедини кабель только от PC-B, повтори проверку и запиши, почему результат изменился.
+1. Add two PCs, a 2960 switch, and a router in Cisco Packet Tracer.
+2. Connect both PCs to the switch. Connect the router to a separate switch port. The router interface can stay shut down, since it is not needed for communication between the PCs.
+3. Give PC-A address 192.168.31.11 and PC-B address 192.168.31.12. Use mask 255.255.255.0 on both. Leave their Default Gateway fields blank for now.
+4. Draw a port map and label the LAN links. Run `ping 192.168.31.12` from PC-A.
+5. Unplug only PC-B's cable, repeat the test, and explain why the result changes.
 
-## Проверка и поиск ошибок
+## Verify and troubleshoot
 
-Если связи нет до отсоединения, сначала проверь индикаторы на интерфейсах и провод. После подключения подожди, пока порт Switch перейдёт в состояние пересылки. Затем проверь IP и маски обоих ПК. Первый запрос иногда не проходит, пока устройство определяет MAC-адрес назначения, повторный запуск помогает отличить это от постоянной ошибки.
+If the first test fails, check the link indicators and cable. After making a connection, give the switch port time to reach its forwarding state. Then check the addresses and masks on both PCs. The first ping may time out while a host learns the destination MAC address. Repeat the test before assuming a persistent fault.
 
-## Самопроверка
+## Self-check
 
-1. Нужен ли Router для обмена между двумя ПК из одной подсети на одном Switch? Нет, если их порты в одной логической сети.
-2. Поможет ли QoS, если кабель физически отключён? Нет, QoS управляет обработкой существующего трафика, а не восстанавливает линию.
-3. Что нужно изменить, если сервер переносится в отдельную IP-сеть? Добавить маршрутизацию между сетями и корректные шлюзы на конечных устройствах.
+1. Does traffic between two PCs in the same subnet on one switch need a router? No, as long as their ports are in the same logical network.
+2. Can QoS help when a cable is unplugged? No. It changes how existing traffic is handled, but cannot restore the link.
+3. What changes if you move the server to another IP network? Add routing between the networks and configure the correct default gateways on the end devices.

@@ -1,5 +1,5 @@
-# Ответы
+# Submissions
 
-Конфигурации одного локального задания: `submissions/<device>.cfg`. Для запуска GitHub Actions используй `submissions/student/<device>.cfg`. Названия файлов, включая регистр, должны совпадать с `lab.json`.
+For local grading, use `submissions/<device>.cfg`. For GitHub Actions, commit `submissions/student/<device>.cfg` and set the assignment ID in `submissions/lab.txt`. Filenames are case sensitive and must match the device IDs in `lab.json`.
 
-Не добавляй реальные пароли, ключи, рабочие конфигурации и личные данные.
+Do not include real passwords, keys, production configurations, or personal data.

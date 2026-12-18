@@ -1,28 +1,28 @@
 # 03 Network Security Concepts
 
-**Результат:** связать риск с защитной мерой и наблюдаемым признаком, не выполняя атак.
+**Outcome:** connect a network risk to a defensive control and a way to verify it without performing attacks.
 
-### Модель защиты
+### Protection model
 
-Конфиденциальность, целостность и доступность - разные цели. Актив имеет ценность, угроза может причинить вред, уязвимость создаёт слабость, а риск учитывает вероятность и последствия. Контроль может предотвращать событие, обнаруживать его или помогать восстановиться. Один механизм не заменяет остальные.
+Confidentiality, integrity, and availability are separate objectives. An asset has value, a threat can cause harm, and a vulnerability is a weakness. Risk considers the likelihood and impact of harm. Preventive, detective, and recovery controls serve different purposes.
 
-| Риск | Политика защиты | Как увидеть ожидаемое состояние |
+| Risk | Defensive control | Evidence |
 |---|---|---|
-| Несанкционированное администрирование | Отдельная сеть управления, SSH, AAA, минимальные права | Утверждённые администраторы видят только свои функции |
-| Ошибочное изменение | Ревью конфигурации, резервная копия, журнал изменений | Автор и время изменения прослеживаются |
-| Ненужный доступ между сегментами | Явный список необходимых потоков, блокировка остального | Разрешённые потоки тестируются, запрещённые не устанавливаются |
-| Потеря видимости | Синхронизация времени, централизованный syslog, алерты | События сопоставляются между устройствами |
+| Unauthorized administration | A separate management network, SSH, AAA, least privilege | Approved administrators can access only the functions they need |
+| Incorrect configuration changes | Configuration review, backups, change logs | The person and time associated with a change can be identified |
+| Unnecessary access between segments | Explicitly allow required flows and deny the rest | Approved flows work and unapproved flows cannot connect |
+| Missing operational visibility | Time synchronization, centralized syslog, alerts | Relevant events can be correlated across devices |
 
-### Разбор
+### Worked example
 
-Гостям нужен интернет, а сотрудникам - ещё корпоративный DNS и приложение. Не объединяй их в один доверенный VLAN. Для учебной схемы нарисуй границы и выпиши направление каждого разрешённого потока. Укажи отдельно доступ администратора к устройствам. Изменение политики согласуй до применения, а при тесте достаточно обычного запроса к заранее разрешённому сервису и контрольной проверки запрета.
+Guests need internet access. Staff also need the corporate DNS service and an application. Avoid placing both groups in one trusted VLAN. Sketch the trust boundaries, then list the source and destination of each required flow. Document administrative access separately. Approve the policy before applying it. In a lab, test normal access to the approved service and verify that the disallowed access is blocked.
 
-### Проверка
+### Verify
 
-На исходном лабораторном роутере сравни `show ip ssh`, `show logging` и `show ip interface brief` с утверждённым перечнем. Не включай подробный отладочный вывод на рабочем устройстве и не сохраняй журналы с персональными данными в публичных отчётах.
+On the lab router, compare `show ip ssh`, `show logging`, and `show ip interface brief` with the approved configuration. Avoid enabling verbose debugging on production devices. Do not publish logs containing personal data or credentials.
 
-### Практика
+### Practice
 
-На бумаге придумай три контроля для отдельного VLAN управления. Для каждого запиши ответственного, доказательство работы и способ восстановления после ошибки.
+Propose three controls for a management VLAN. For each one, name its owner, what evidence would demonstrate that it works, and how you would recover if the change caused a problem.
 
-**Самопроверка:** шифрование SSH защищает содержимое сеанса, но не заменяет идентификацию пользователя, ограничение сетевого доступа и журнал действий.
+**Self-check:** SSH protects session contents but does not replace authentication, network access restrictions, or an audit trail.

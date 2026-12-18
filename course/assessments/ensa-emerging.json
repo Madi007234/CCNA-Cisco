@@ -1,41 +1,41 @@
 {
-  "title": "Актуальные сетевые технологии",
+  "title": "Emerging network technologies",
   "questions": [
     {
       "id": "ensa-vrf",
-      "prompt": "Как разделить таблицы маршрутизации для двух логических сетей на одном устройстве?",
+      "prompt": "How can two logical networks maintain separate routing tables on one device?",
       "choices": [
-        "Назначить одинаковый VLAN всему трафику",
-        "Применить очередь Low Latency Queue",
-        "Использовать отдельные VRF",
-        "Включить только CDP на каждом порту"
+        "Use the same VLAN for all traffic",
+        "Apply a low-latency queue",
+        "Use separate VRFs",
+        "Enable CDP on every port"
       ],
       "correct": 2,
-      "explanation": "VRF создаёт логически отдельные таблицы маршрутизации. VLAN сам по себе сегментирует уровень 2."
+      "explanation": "VRFs provide separate routing tables. VLANs segment Layer 2 but do not by themselves provide independent IP routing tables."
     },
     {
       "id": "ensa-api",
-      "prompt": "Что лучше характеризует YANG?",
+      "prompt": "What best describes YANG?",
       "choices": [
-        "Название формата JPEG",
-        "Язык моделей данных, используемый в том числе с NETCONF и RESTCONF",
-        "Механизм выбора DR",
-        "Команда для форматирования строки Python"
+        "An image format",
+        "A data modeling language used with NETCONF and RESTCONF",
+        "A method for electing a designated router",
+        "A Python string-formatting command"
       ],
       "correct": 1,
-      "explanation": "YANG описывает структуру данных. JSON и XML могут представлять данные, NETCONF и RESTCONF дают способ доступа."
+      "explanation": "YANG defines data structure. JSON and XML can represent the data. NETCONF and RESTCONF provide access."
     },
     {
       "id": "ensa-automation",
-      "prompt": "Локальный снимок содержит A с admin up и oper down, B с admin down и oper down, C с admin up и oper up. Что выводит правило audit.py из модуля?",
+      "prompt": "A local snapshot contains A with admin up and oper down, B with admin down and oper down, and C with admin up and oper up. Which interfaces does the lesson's audit.py rule print?",
       "choices": [
-        "Все три порта",
-        "B и C",
-        "Ни одного порта",
-        "Только A"
+        "All three interfaces",
+        "B and C",
+        "None",
+        "Only A"
       ],
       "correct": 3,
-      "explanation": "Правило выбирает административно включённые порты, чьё оперативное состояние отличается от up."
+      "explanation": "The rule selects interfaces that are administratively up but not operationally up."
     }
   ]
 }

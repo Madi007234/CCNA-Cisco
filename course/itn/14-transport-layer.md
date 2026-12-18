@@ -1,49 +1,49 @@
 # 14. Transport Layer
 
-**Цель:** сопоставить TCP и UDP с задачей приложения и прочитать пару портов в учебной трассе.
+**Goal:** Match TCP and UDP to application needs and identify both ports in a trace.
 
-## Что связывает Transport Layer
+## Transport endpoints
 
-IP доставляет пакеты между адресами. Transport Layer различает отдельные разговоры между процессами. Например, два клиента могут одновременно использовать сервер 192.0.2.40:443. На стороне клиентов обычно используются разные ephemeral ports, а пара IP и портов определяет endpoints.
+IP delivers packets between addresses. The Transport Layer distinguishes traffic between processes. For example, two clients can use the same server at 192.0.2.40:443. Client applications usually have different ephemeral source ports.
 
-| Свойство | TCP | UDP |
+| Property | TCP | UDP |
 | --- | --- | --- |
-| Модель | Поток байтов между двумя endpoints | Отдельные datagrams |
-| Установка | Обычно SYN, SYN-ACK, ACK | Нет транспортного handshake |
-| Порядок и доставка | Sequence numbers, ACK, retransmission | Нет своей гарантии доставки или порядка |
-| Управление | Flow control и congestion control | Приложение организует необходимые механизмы самостоятельно |
-| Применение | Передача файлов, классический HTTPS поверх TCP | DNS-запросы и потоки реального времени часто используют UDP |
+| Data model | Byte stream between two endpoints | Separate datagrams |
+| Setup | Usually SYN, SYN-ACK, ACK | No transport handshake |
+| Delivery and order | Sequence numbers, ACKs, retransmission | No built-in guarantee of delivery or order |
+| Control | Flow control and congestion control | The application or protocol above UDP supplies what it needs |
+| Example | File transfer, HTTPS over TCP | Many DNS queries and real-time streams |
 
-Нельзя заключать, что UDP всегда быстрее или что приложения на UDP всегда ненадёжны. Например, QUIC добавляет над UDP свои средства надёжности и контроля перегрузки. TCP - поток, а не сервис границ сообщений.
+UDP is not always faster. A protocol can add reliability above UDP, as QUIC does. TCP is a stream and does not preserve application message boundaries.
 
-## Пример TCP-сеанса
+## Follow a TCP connection
 
-Клиент 192.0.2.10:51000 обращается к серверу 192.0.2.40:443.
+Client 192.0.2.10:51000 connects to server 192.0.2.40:443.
 
-1. Клиент отправляет SYN с начальным sequence number 100.
-2. Сервер отвечает SYN-ACK, а его ACK number равен 101. SYN занимает одну позицию в последовательности.
-3. Клиент подтверждает SYN сервера, после чего начинается обмен данными.
-4. ACK в обычной интерпретации показывает следующий ожидаемый байт. Если первый номер байта 101 и получено 100 последовательных байт, следующий ожидаемый номер - 201.
+1. The client sends SYN with initial sequence number 100.
+2. The server sends SYN-ACK with acknowledgment number 101, because SYN consumes one sequence number.
+3. The client acknowledges the server's SYN. Application traffic can now flow.
+4. An ACK normally specifies the next byte expected. If the receiver starts at byte 101 and gets 100 consecutive bytes, it next expects byte 201.
 
-Receiver window защищает приёмник от переполнения. Congestion control регулирует нагрузку на сеть. Эти механизмы решают разные задачи.
+The receiver window helps avoid overwhelming the receiver. Congestion control helps manage the load on the network. These solve different problems.
 
-## Практика в Packet Tracer
+## Packet Tracer practice
 
-1. Включи HTTP на учебном сервере. Открой его страницу с PC, используя IPv4 сервера, чтобы не смешивать тест с DNS.
-2. В Simulation Mode оставь TCP и HTTP. Найди первый TCP SYN и выпиши адреса источника, назначения, ephemeral source port и destination port 80.
-3. Найди ответ сервера. В обратном направлении роли портов и адресов меняются.
-4. Если доступен учебный DNS, отметь отдельно его запросы, не считая весь DNS всегда UDP: TCP тоже применяется.
+1. Enable HTTP on a lab server. Open its page from a PC using the IPv4 address so DNS does not affect the test.
+2. In Simulation Mode, show TCP and HTTP. Find the first SYN. Record its source and destination IPs, its ephemeral source port, and destination port 80.
+3. Find the reply and verify that the roles of the addresses and ports reverse.
+4. If a lab DNS server is available, examine its queries separately. A small query may use UDP, but DNS can use TCP too.
 
-## Проверка и диагностика
+## Troubleshooting
 
-- Пакеты SYN повторяются без ответа: проверь IP, выбранный порт, маршруты и фильтрацию. Одни повторные SYN не показывают точную причину.
-- Сервер ответил RST: узел может быть доступен, но порт не слушает либо соединение отвергнуто.
-- Handshake завершился, а страница не работает: проверь прикладной протокол, содержимое ответа и состояние сервиса.
+- **SYNs repeat without a reply:** Check the IP, port, routes, and filtering. Repetition alone does not identify the cause.
+- **A reset arrives:** The endpoint may be reachable, but the destination port is closed or the connection was rejected.
+- **The handshake completes but the page fails:** Check the application protocol and the server response.
 
-## Самопроверка
+## Self-check
 
-- Как найти приложение на сервере при отправке? **Использовать destination port и нужный транспортный протокол.**
-- Что делает TCP при потере данных без подтверждения? **Повторяет передачу по своим алгоритмам.**
-- Сохраняет ли TCP границы одного вызова записи приложения? **Нет, приложение само делит поток на сообщения.**
+- How does the sender specify the destination process? **By selecting the transport protocol and destination port.**
+- How does TCP handle missing acknowledgment of data? **It uses its retransmission mechanisms.**
+- Does TCP preserve the boundaries of application writes? **No.** The application frames messages in the byte stream.
 
-Источники: [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293), [RFC 768](https://www.rfc-editor.org/rfc/rfc768).
+Sources: [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293), [RFC 768](https://www.rfc-editor.org/rfc/rfc768).

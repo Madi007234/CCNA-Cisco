@@ -1,5 +1,9 @@
 name: Student configuration
 on:
+  push:
+    paths: ["submissions/student/**", "submissions/lab.txt"]
+  pull_request:
+    paths: ["submissions/student/**", "submissions/lab.txt"]
   workflow_dispatch:
     inputs:
       lab:
@@ -32,6 +36,9 @@ jobs:
       - name: Grade the submitted configurations
         shell: bash
         run: |
+          if [ -z "$LAB" ]; then
+            LAB=$(tr -d '\r\n' < submissions/lab.txt)
+          fi
           set +e
           python -m ccna grade "$LAB" submissions/student --json score.json > grade.txt 2>&1
           result=$?

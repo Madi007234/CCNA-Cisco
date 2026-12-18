@@ -1,29 +1,29 @@
-# Как выдавать задачи через GitHub
+# Use CCNA Cisco in GitHub Classroom
 
-1. Сделай копию репозитория или используй его как основу шаблона. Для учебной группы лучше выдавать отдельные закрытые репозитории.
-2. Подготовь задание и рубрику в `labs/<id>/`. Студент сохраняет конфигурации по именам устройств в `submissions/student/` и отправляет изменения.
-3. На вкладке **Actions → Student configuration** запусти проверку, выбери ID задания. Ветка запуска должна содержать файлы студента. Тот же код можно включить в персональный GitHub Classroom workflow.
-4. Проверь итог в Summary. Архив проверки включает JSON с баллами и подсказками. Недостающие команды возвращают код 1, неверный ввод или ошибка файла - код 2. Для ручной оценки попроси выводы show, ping или файл симулятора, не пароли.
+1. Fork this repository or use it as the starting point for a classroom template. Separate private student repositories are preferable for class submissions.
+2. The student puts device configurations into `submissions/student/` and writes the lab ID in `submissions/lab.txt`. A push or pull request that changes those files runs the grader.
+3. To run it manually, open **Actions → Student configuration**, select the lab ID, and use a branch that contains the student's files.
+4. Read the result in Summary or download the JSON score report. Missing required commands exit with code 1. Invalid inputs and unreadable files exit with code 2.
 
-Локально тот же запуск:
+The same check runs locally:
 
 ```sh
 python3 -m ccna grade router-dual-stack submissions/student --json result.json
 ```
 
-Авточекер учебный. Конфигурации сравниваются с требованиями к активным командам в конкретных режимах. Эквивалентные команды, которых нет в модели, могут потребовать ручной оценки. Рубрики и эталоны открыты для самопроверки, поэтому не считай балл защитой от списывания. Для итоговой оценки используй отдельные адресные планы, скрытые рубрики преподавателя и проверку работы сети. Не запускай конфигурации студентов на рабочем оборудовании.
+The public rubric and reference configurations are meant for self-study. They are not an anti-cheating measure. For a graded assessment, use a distinct address plan and a rubric controlled by the instructor. Verify actual connectivity in Packet Tracer or an isolated teaching lab. Do not run student configurations on production equipment or commit credentials.
 
-## Формат заданий
+## Lab format
 
-В `lab.json` таблица `devices` задаёт имена устройств. Для каждого устройства `checks` содержит список правил. Задача проверяет точное совпадение после нормализации пробелов, регистра и некоторых интерфейсных сокращений.
+Each `lab.json` lists devices and their checks. The checker normalizes whitespace, case, and common interface name forms. Unsupported but valid alternative configurations may need human review.
 
-| Ключ | Назначение |
+| Key | Meaning |
 | --- | --- |
-| `id` | Уникальный идентификатор проверки на устройстве |
-| `mode` | `global`, либо режим, например `interface GigabitEthernet0/0` |
-| `command` | Строка команды без приглашения CLI |
-| `points` | Вес от 1 до 100 |
-| `hint` | Подсказка при ошибке |
-| `before` | Необязательная команда, перед которой должна стоять текущая |
+| `id` | Check ID, unique within a device |
+| `mode` | `global` or a mode such as `interface GigabitEthernet0/0` |
+| `command` | Command without the IOS prompt |
+| `points` | Integer weight from 1 to 100 |
+| `hint` | Feedback for a missing or incorrect command |
+| `before` | Optional command that must follow this one in the same mode |
 
-Стартовые шаблоны лежат в `starter`, а проверенные текстовые ответы в `examples`. Безопасность сети оценивают в собственной изолированной лаборатории.
+Keep starter files in `starter` and reference configurations in `examples`. Each filename must match the device ID, including case.

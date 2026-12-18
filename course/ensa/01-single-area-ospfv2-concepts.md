@@ -1,24 +1,24 @@
 # 01 Single-Area OSPFv2 Concepts
 
-**Результат:** объяснить, как OSPFv2 выбирает маршрут, и отличить соседство от записи в таблице маршрутизации.
+**Outcome:** explain how OSPFv2 selects a route and distinguish a neighbor relationship from a routing table entry.
 
-### Как работает OSPF
+### How OSPF works
 
-OSPFv2 - протокол состояния каналов для IPv4. Маршрутизаторы обмениваются Hello, формируют нужные соседства и распространяют объявления LSA. Из базы LSDB каждый строит граф и запускает кратчайший путь SPF. В одной области маршрутизаторы согласуют LSDB для этой области, но каждый считает дерево от себя. На общей Ethernet-сети DR и BDR сокращают число полных соседств. Два DROTHER могут корректно оставаться в 2-WAY. На point-to-point выборов DR и BDR нет.
+OSPFv2 is a link-state routing protocol for IPv4. Routers exchange Hello messages, establish the required adjacencies, and advertise link-state information in LSAs. Each router builds a graph from its link-state database (LSDB) and uses SPF to calculate shortest paths. Routers in one area synchronize the area's LSDB, but each computes the tree from its own perspective. On a shared Ethernet segment, a designated router (DR) and backup designated router (BDR) limit how many full adjacencies are needed. Two DROTHER routers can correctly remain in 2-WAY. Point-to-point links do not elect a DR or BDR.
 
-### Разбор
+### Worked example
 
-Из R1 в R3 есть прямой линк с cost 30 и обход через R2 с cost 10 + 10. До R3 выигрывает обход с cost 20, если дальнейшая стоимость до целевого префикса одинакова. OSPF не выбирает путь только по количеству переходов. При равных итоговых стоимостях возможны несколько путей, если это допускает настройка устройства.
+R1 can reach R3 directly at cost 30 or via R2 over two links costing 10 each. The path through R2 wins at cost 20 if the remaining cost to the destination prefix is the same. OSPF does not select routes by hop count. If routes have equal total cost, the device can install multiple paths when its configuration permits.
 
-| Проверка | На что смотреть |
+| Command | What to look for |
 |---|---|
-| `show ip ospf neighbor` | Router ID, состояние, интерфейс |
-| `show ip ospf interface` | Область, тип сети, стоимость, Hello и Dead |
-| `show ip ospf database` | Наличие нужных LSA в LSDB |
-| `show ip route ospf` | Установленные маршруты и следующий переход |
+| `show ip ospf neighbor` | Router ID, state, and interface |
+| `show ip ospf interface` | Area, network type, cost, Hello interval, and Dead interval |
+| `show ip ospf database` | Expected LSAs in the LSDB |
+| `show ip route ospf` | Installed routes and next hops |
 
-### Практика
+### Practice
 
-Нарисуй треугольник R1, R2, R3. Поставь стоимости 30, 10 и 10. Рассчитай результат от R1 и повтори расчёт после увеличения второго звена обхода до 30. В реальной сети сверяй cost на конкретном интерфейсе и направление расчёта.
+Draw a triangle connecting R1, R2, and R3. Assign link costs of 30, 10, and 10. Calculate the preferred path from R1, then repeat after increasing the second link in the indirect path to 30. On a device, check the cost of the specific interface in the direction of travel.
 
-**Самопроверка:** после изменения обход стоит 40, поэтому выигрывает прямой путь со стоимостью 30. Состояние FULL показывает синхронизацию с конкретным соседом, а не наличие каждого удалённого маршрута.
+**Self-check:** The indirect path now costs 40, so the direct path at cost 30 wins. FULL means synchronization with that neighbor, not that every remote route is installed.

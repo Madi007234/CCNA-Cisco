@@ -1,43 +1,43 @@
 # 07. Ethernet Switching
 
-## Цели
+## Learning objectives
 
-- Различать MAC learning, forwarding, filtering и flooding.
-- Предсказывать поведение Switch при известном и неизвестном unicast.
-- Читать таблицу MAC на Cisco IOS и сопоставлять её с расположением устройств.
+- Distinguish MAC address learning, forwarding, filtering, and flooding.
+- Predict what a switch does with known and unknown unicast traffic.
+- Read a Cisco IOS MAC address table and identify the port where a device was learned.
 
-## Разбираем пример
+## Worked example
 
-PC-A подключён к Fa0/1, PC-B к Fa0/2, PC-C к Fa0/3. Все порты находятся в одной VLAN. Switch учится по **MAC источника** входящего кадра. Если в таблице уже есть адрес PC-B, Ethernet frame от PC-A к PC-B уходит только на Fa0/2. Если адрес PC-B неизвестен, Switch пересылает unknown unicast на другие подходящие порты той же VLAN, кроме входного.
+PC-A connects to Fa0/1, PC-B to Fa0/2, and PC-C to Fa0/3. All three ports belong to one VLAN. The switch learns from the **source MAC address** of an incoming frame. If the table already points to PC-B on Fa0/2, a frame from PC-A to PC-B leaves only through Fa0/2. If PC-B is unknown, the switch floods that unknown unicast through the other eligible ports in the VLAN.
 
-Flooding не превращает MAC назначения unknown unicast в broadcast. PC-C получает копию, но обычно игнорирует кадр, который не адресован его интерфейсу. Сам ARP Request обычно имеет broadcast destination MAC и поэтому тоже распространяется по VLAN. Когда PC-B отвечает, Switch может выучить, что MAC PC-B находится за Fa0/2.
+Flooding does not turn an unknown unicast address into a broadcast address. PC-C can receive a copy but normally ignores a frame not addressed to it. An ARP Request, in contrast, normally has a broadcast destination MAC and is also flooded within the VLAN. When PC-B replies, the switch can learn that PC-B's MAC address belongs on Fa0/2.
 
-| Тип назначения | Действие Switch в пределах VLAN |
+| Frame destination | Typical switch action within the VLAN |
 | --- | --- |
-| Известный unicast | Пересылает на найденный выходной порт |
-| Неизвестный unicast | Flooding через подходящие порты, кроме входного |
-| Broadcast | Flooding через подходящие порты, кроме входного |
-| Destination MAC соответствует входному порту | Не пересылает кадр на тот же порт |
+| Known unicast | Forward through the matching output port |
+| Unknown unicast | Flood to eligible ports other than the arrival port |
+| Broadcast | Flood to eligible ports other than the arrival port |
+| Known unicast on the arrival port | Filter the frame instead of sending it back |
 
-Динамические MAC-записи стареют. Старую запись может заменить кадр с тем же source MAC, пришедший на другой порт. MAC-таблица строится отдельно с учётом VLAN, один и тот же адрес из другой VLAN не является основанием пересылки в текущей.
+Dynamic MAC table entries age out. When a switch receives a frame with the same source MAC on a new port, it can update that entry. MAC table lookups also use the VLAN context. A match for the same address in another VLAN does not determine forwarding in the VLAN where this frame arrived.
 
-## Практика
+## Hands-on practice
 
-1. В Packet Tracer подключи три ПК к Fa0/1-Fa0/3. Задай адреса 192.168.47.10/24, 192.168.47.20/24 и 192.168.47.30/24.
-2. До ping запусти на Switch `show mac address-table dynamic`. Если записи уже появились, сохрани исходный вывод и сравни его с результатом после ping.
-3. С PC-A пропингуй PC-B. Снова выведи `show mac address-table dynamic`.
-4. Перенеси кабель PC-B с Fa0/2 на Fa0/4. Дождись готовности порта, отправь ping с PC-B на PC-A и сравни запись MAC PC-B.
-5. В Simulation отдели ARP broadcast от известного unicast ICMP. Подпиши, почему один кадр мог попасть на порт PC-C, а другой нет.
+1. In Packet Tracer, connect three PCs to Fa0/1-Fa0/3. Assign 192.168.47.10/24, 192.168.47.20/24, and 192.168.47.30/24.
+2. Run `show mac address-table dynamic` before sending a ping. If entries are already present, save the initial output for comparison.
+3. Ping PC-B from PC-A. Run `show mac address-table dynamic` again.
+4. Move PC-B's cable from Fa0/2 to Fa0/4. Wait for the port to forward, ping PC-A from PC-B, and compare the entry for PC-B.
+5. In Simulation, distinguish an ARP broadcast from a known unicast ICMP frame. Explain why one might be seen on PC-C's port while the other is not.
 
-## Проверка и поиск ошибок
+## Verify and troubleshoot
 
-- `show interfaces status` подтверждает, что линк работает.
-- `show vlan brief` показывает VLAN access-порта. Сравни VLAN двух ПК.
-- `show mac address-table dynamic` показывает, на каких портах были изучены адреса источников.
-- Пустая таблица до первого трафика не является неисправностью. Возможная задержка после переноса кабеля не означает, что Switch перестал учиться.
+- Use `show interfaces status` to see whether each physical link is up.
+- Use `show vlan brief` to compare the access VLANs of the PCs' ports.
+- Use `show mac address-table dynamic` to see where the switch learned source addresses.
+- An empty table before any traffic is not a fault. A brief pause after moving a cable is not evidence that MAC learning has failed.
 
-## Самопроверка
+## Self-check
 
-1. По какому адресу учится Switch? По source MAC входящего кадра.
-2. Что случится с unknown unicast? Копии уйдут на подходящие порты текущей VLAN, кроме входного.
-3. Почему пакет от PC-B помогает обновить запись PC-B после переноса? Switch увидит его source MAC на новом порту.
+1. Which MAC address does the switch use for learning? The source MAC of an incoming frame.
+2. What happens to an unknown unicast? The switch floods copies to eligible ports in its VLAN, except through the arrival port.
+3. Why does sending from PC-B help after moving it? The switch sees PC-B's source MAC on the new port.

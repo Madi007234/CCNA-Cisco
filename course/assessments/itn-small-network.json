@@ -1,82 +1,82 @@
 {
-  "title": "ITN: защита и небольшая сеть",
+  "title": "ITN: Security and Small Networks",
   "questions": [
     {
       "id": "itn-small-network-01",
-      "prompt": "Как сохранить доступ к R1 в лаборатории при настройке удалённого входа по SSH?",
+      "prompt": "How do you keep access to R1 while setting up SSH in the lab?",
       "choices": [
-        "Отключить консоль до проверки",
-        "Оставить консоль и проверить разрешённый SSH-вход до сохранения",
-        "Разрешить любые протоколы на всех VTY"
+        "Disconnect the console before testing",
+        "Keep the console and verify authorized SSH access before saving",
+        "Enable all protocols on all VTY lines"
       ],
       "correct": 1,
-      "explanation": "Консоль позволяет исправить ошибку удалённого доступа, не ослабляя правила VTY."
+      "explanation": "The console provides a recovery path if remote access fails, without weakening VTY settings."
     },
     {
       "id": "itn-small-network-02",
-      "prompt": "Что из AAA отвечает за определение доступных действий?",
+      "prompt": "Which part of AAA determines what a user is allowed to do?",
       "choices": [
         "Authentication",
         "Authorization",
         "Accounting"
       ],
       "correct": 1,
-      "explanation": "Authentication подтверждает личность, Authorization определяет права, Accounting фиксирует события."
+      "explanation": "Authentication verifies identity, Authorization determines access, and Accounting records activity."
     },
     {
       "id": "itn-small-network-03",
-      "prompt": "Какое требование защищает от несанкционированного изменения конфигурации?",
+      "prompt": "Which security goal is concerned with preventing unauthorized configuration changes?",
       "choices": [
         "Integrity",
         "Availability",
         "Multicast"
       ],
       "correct": 0,
-      "explanation": "Integrity относится к сохранению корректности данных и контролю изменений."
+      "explanation": "Integrity preserves correctness and controls changes."
     },
     {
       "id": "itn-small-network-04",
-      "prompt": "С Staff сервер открывается, из Lab не отвечает по IP. У сервера выключен default gateway, оба интерфейса R1 работают. Что исправить первым?",
+      "prompt": "Staff can reach Server, but Lab cannot reach it by IP. R1's interfaces work and Server has no default gateway. What should you fix first?",
       "choices": [
-        "Добавить серверу шлюз Staff",
-        "Изменить DNS на обеих ПК",
-        "Установить всем устройствам /16"
+        "Set Server's gateway to the Staff router interface",
+        "Change DNS on both PCs",
+        "Set all devices to /16"
       ],
       "correct": 0,
-      "explanation": "Серверу требуется обратный путь в удалённую Lab. Он выбирает ближайший шлюз Staff."
+      "explanation": "Server needs a return path to Lab through its local gateway."
     },
     {
       "id": "itn-small-network-05",
-      "prompt": "Staff требует 20 интерфейсов, Lab - 10. Какой выбор подходит адресному плану без пересечений?",
+      "prompt": "Staff needs 20 interfaces and Lab needs 10. Which plan fits without overlap?",
       "choices": [
-        "Staff .0/28 и Lab .32/28",
-        "Staff .0/27 и Lab .32/28",
-        "Staff .0/26 и Lab .32/28"
+        "Staff .0/28 and Lab .32/28",
+        "Staff .0/27 and Lab .32/28",
+        "Staff .0/26 and Lab .32/28"
       ],
       "correct": 1,
-      "explanation": "/27 и /28 предоставляют 30 и 14 хостовых адресов. .32 находится сразу после блока .0-.31."
+      "explanation": "These /27 and /28 blocks support 30 and 14 hosts. The Lab block begins after the Staff .0-.31 range."
     },
     {
       "id": "itn-small-network-06",
-      "prompt": "IP учебного HTTP-сервера открывается, имя нет на обеих PC. Что проверить первым?",
+      "prompt": "The HTTP server opens by IP on both PCs but not by name. What should you check first?",
       "choices": [
-        "Что DNS задан и A-запись указывает на нужный IPv4",
-        "Размер таблицы MAC",
-        "Тип кабеля между R1 и S1"
+        "The DNS server setting and A record for the correct IPv4 address",
+        "The size of the MAC table",
+        "The cable type between R1 and S1"
       ],
       "correct": 0,
-      "explanation": "Работа по IP отделяет путь и HTTP от разрешения имени. Начни проверку с DNS."
+      "explanation": "The address test separates path and HTTP behavior from name lookup. Start with DNS."
     },
     {
       "id": "itn-small-network-07",
-      "prompt": "Чем подтверждается, что к двум LAN успешно подключён R1?",
+      "prompt": "What output confirms that R1 sees both LAN prefixes as directly connected?",
       "choices": [
-        "Названием коммутаторов",
-        "Двумя connected routes при активных интерфейсах и правильных адресах",
-        "Одной записью DNS"
+        "The names of both switches",
+        "Two connected routes after the interfaces are correctly configured and active",
+        "One DNS record"
       ],
       "correct": 1,
-      "explanation": "Активный и адресованный интерфейс добавляет соответствующую запись connected."
+      "explanation": "An active, addressed interface adds a connected route for its network."
     }
   ]
 }

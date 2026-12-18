@@ -1,30 +1,30 @@
 # 12 Network Troubleshooting
 
-**Результат:** локализовать неисправность по наблюдаемым признакам, исправить одну подтверждённую причину и зафиксировать результат.
+**Outcome:** isolate a network fault using observations, correct one confirmed cause, and verify service afterward.
 
-### Метод
+### Method
 
-1. Определи симптом, масштаб, рабочий сценарий и недавние изменения.
-2. Собери исходное состояние в режиме чтения.
-3. Сформулируй проверяемую гипотезу.
-4. Выполни минимальное обратимое изменение на стенде или в согласованное окно.
-5. Проверь восстановление сервиса и отсутствие побочных изменений. Задокументируй.
+1. Define the symptom, affected scope, expected behavior, and recent changes.
+2. Collect the baseline using read-only checks.
+3. Form a testable hypothesis.
+4. Make the smallest reversible change in the lab or an approved maintenance window.
+5. Confirm that service is restored without unintended changes. Document the result.
 
-### Разбор
+### Worked example
 
-Рабочая станция получает адрес, но не видит сервер за маршрутизатором. Сначала сравни маску и шлюз станции с планом. Если шлюз отвечает, проверь достижимость следующего перехода, удалённый префикс и обратный маршрут. Если соединение по IP работает, а имя не разрешается, проверь DNS отдельно. Если работает ping, но недоступно приложение, проверь нужный TCP-порт, ACL и состояние сервиса.
+A workstation gets an address but cannot reach a server on a remote network. Compare its prefix length and gateway to the plan. If the gateway responds, check the next hop, destination prefix, and return route. If the IP works but the name does not, investigate DNS separately. If ping works but the application does not, check the specific TCP port, ACL, and application status.
 
-| Слой | Наблюдение |
+| Area | Checks |
 |---|---|
-| L1 | `show interfaces` - линк, errors, состояние порта |
-| L2 | `show vlan brief`, `show interfaces trunk` - членство и VLAN на транке |
-| L3 | `show ip interface brief`, `show ip route` - адреса и следующий переход |
-| Доступ | `show ip access-lists` - порядок строк и счётчики |
+| Layer 1 | `show interfaces` for link state and errors |
+| Layer 2 | `show vlan brief` and `show interfaces trunk` for VLAN membership and trunk carriage |
+| Layer 3 | `show ip interface brief` and `show ip route` for addressing and next hops |
+| Access | `show ip access-lists` for entries and counters |
 
-Не запускай массовые опросы или отладку на рабочей сети только ради лабораторной работы. При проверке маршрута используй разрешённые цели и обычные диагностические пробы.
+Use approved destinations and normal diagnostics. Avoid intensive polling or debugging on a production network for a classroom exercise.
 
-### Практика
+### Practice
 
-В подготовленной учебной топологии попроси коллегу изменить один параметр, например маску станции или список VLAN на одном транке. Не смотри на его экран. Веди журнал: наблюдение, гипотеза, одна проверка, вывод, исправление, повторная проверка.
+In the lab, ask a classmate to change one setting, such as a workstation mask or the VLAN list on one trunk. Without looking at their screen, log the observation, hypothesis, check, result, fix, and retest.
 
-**Самопроверка:** если несколько VLAN на том же транке работают, а одна нет, начни с членства порта и разрешённого списка VLAN, а не с перезапуска всей сети.
+**Self-check:** If several VLANs on the same trunk work and just one fails, start with access-port membership and the allowed VLAN list rather than restarting the network.

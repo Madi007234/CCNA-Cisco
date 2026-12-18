@@ -1,20 +1,20 @@
 # 14 Network Automation
 
-**Результат:** обработать структурированный снимок состояния, понимать роль API и проверять изменения без прямого доступа к чужой сети.
+**Outcome:** read a structured interface snapshot, distinguish models from protocols, and describe safe verification without contacting a live network device.
 
-### Термины
+### Terminology
 
-YANG описывает структуру данных. NETCONF и RESTCONF - протоколы для доступа к данным устройства. JSON и XML - форматы представления, а не протоколы транспорта. RESTCONF обычно работает по HTTPS и использует YANG-модели. GET читает данные, а создание или изменение выполняется другими методами при наличии прав. Не закладывай в отчёт пароли или токены. Не отключай проверку TLS ради удобства.
+YANG describes data structure. NETCONF and RESTCONF provide ways to access device data. JSON and XML are formats, not transport protocols. RESTCONF commonly uses HTTPS and YANG models. GET retrieves data. Creating or changing state uses other methods and requires appropriate permissions. Keep tokens and passwords out of reports, and do not turn off TLS verification just for convenience.
 
-### Локальный пример
+### Local example
 
-Сохрани `interfaces.json`:
+Save the following as `interfaces.json`:
 
 ```json
 {"interfaces":[{"name":"G0/0","admin":"up","oper":"up"},{"name":"G0/1","admin":"up","oper":"down"},{"name":"G0/2","admin":"down","oper":"down"}]}
 ```
 
-Сохрани `audit.py` в той же папке:
+Save `audit.py` in the same directory:
 
 ```python
 import json
@@ -27,10 +27,10 @@ for item in data["interfaces"]:
         print(f"Check {item['name']}: {item['oper']}")
 ```
 
-Запусти `python audit.py` или `py audit.py` в Windows. Ожидаемая единственная строка: `Check G0/1: down`. Схема JSON здесь учебная и не обещает совпадения с ответом конкретной платформы. Сравни результат с логикой `show ip interface brief` на своём стенде. Это чтение файла, устройство не изменяется.
+Run `python audit.py` or `py audit.py` on Windows. It should print exactly one line: `Check G0/1: down`. This fixture uses a teaching schema, not a claimed representation of every device API. Compare the rule with your interpretation of `show ip interface brief` on the lab device. The script reads a file and makes no device changes.
 
-### Практика
+### Practice
 
-Добавь в JSON выключенный порт и порт с проблемой. Проверь, что отчёт выделяет только административно включённый порт с плохим оперативным состоянием. После проверки добавь тест на пустой список интерфейсов. Опиши, какие данные потребовались бы для безопасного dry run изменения и как проверить состояние после применения.
+Add an administratively disabled port and a second enabled but failed port. Confirm that the output includes only enabled ports whose operational state is not up. Then test an empty list. Describe the evidence needed for a dry run and the checks you would perform after making an approved change.
 
-**Самопроверка:** идемпотентность означает, что повторное применение желаемого состояния не должно снова менять уже согласованную конфигурацию. Это свойство процедуры, а не гарантия любого вызова API.
+**Self-check:** Idempotence means that applying the same desired state again does not make another change once the system already matches it. Not every API operation is idempotent.

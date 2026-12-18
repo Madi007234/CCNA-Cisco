@@ -1,23 +1,23 @@
 # 12. IPv6 Addressing
 
-**Цель:** сокращать IPv6-адреса, различать global unicast и link-local, настраивать два /64 и проверять SLAAC.
+**Goal:** Shorten IPv6 notation, distinguish global unicast and link-local addresses, and configure two /64s with a SLAAC check.
 
-## Формат и области действия
+## Notation and scope
 
-IPv6 содержит 128 бит, записанных восемью группами по 16 бит. Адрес `2001:0db8:000a:0001:0000:0000:0000:0010` сокращается до `2001:db8:a:1::10`. Начальные нули группы убираются. `::` заменяет последовательность нулевых групп и может встречаться только один раз.
+IPv6 has 128 bits in eight 16-bit groups. Convert `2001:0db8:000a:0001:0000:0000:0000:0010` to `2001:db8:a:1::10`. Drop leading zeros in each group. Use `::` to replace a run of zero groups only once per address.
 
-| Тип | Пример | Где применяется |
+| Type | Example | Scope |
 | --- | --- | --- |
-| Global unicast | 2001:db8:10:1::10 | Аналог обычного адреса с маршрутизацией в примере. 2001:db8::/32 зарезервирован для документации |
-| Link-local | fe80::1 | На локальном канале, маршрутизатор не пересылает такой трафик между каналами |
-| Multicast | ff02::1 | Группа всех IPv6-узлов на канале |
-| Loopback | ::1 | Сам хост |
+| Global unicast format | 2001:db8:10:1::10 | Unicast format used in the lab. 2001:db8::/32 is for documentation, not public traffic |
+| Link-local | fe80::1 | Local link only, not forwarded from one link to another |
+| Multicast | ff02::1 | All IPv6 nodes on the link |
+| Loopback | ::1 | The host itself |
 
-Broadcast в IPv6 нет. Neighbor Discovery использует ICMPv6, в том числе multicast. Протокол ARP применяется к IPv4, а не к IPv6.
+IPv6 has no broadcast. Neighbor Discovery relies on ICMPv6 and uses multicast for several functions. IPv6 does not use IPv4's ARP.
 
-## Статические адреса и SLAAC
+## Configure R1
 
-На R1 используй отдельный /64 для каждого LAN. `ipv6 unicast-routing` включает пересылку IPv6 на маршрутизаторе. Для рабочего примера интерфейсы должны быть подключены и активны.
+Use a separate /64 per LAN. The `ipv6 unicast-routing` command enables IPv6 forwarding. Check the interface names on your IOS model.
 
 ```text
 configure terminal
@@ -36,21 +36,21 @@ show ipv6 interface brief
 show ipv6 route
 ```
 
-Одинаковый link-local на разных сегментах допустим, он должен быть уникальным на своём канале. При статической настройке хоста в LAN 1 используй `2001:db8:10:1::10/64` и шлюз `fe80::1`. Маршрутизатор указывает выходной интерфейс, когда link-local next hop может относиться к нескольким каналам.
+The same link-local can be used on two separate links, provided it is unique on each link. For a static host address in the first LAN, use `2001:db8:10:1::10/64` with gateway `fe80::1`. A router using a link-local next hop in a static route must identify the outgoing interface.
 
-Когда коммутатор и маршрутизатор готовы, включи Auto Config на хосте. Router Advertisement сообщает префикс и информацию о маршрутизаторе. Если RA разрешает автономную настройку префикса, хост формирует адрес. Это SLAAC. Использование DHCPv6 для других параметров не заменяет получение default route из RA.
+For SLAAC, enable Auto Config on a host. A Router Advertisement (RA) carries router information and may advertise the prefix. If the prefix is advertised for autonomous configuration, the host can form an address. DHCPv6 can provide other settings, but the host learns its default router from RA, not DHCPv6.
 
-## Практика и проверка
+## Practice and troubleshooting
 
-1. Сделай PC1 статическим в первом /64, PC2 в другом сегменте - через Auto Config. Проверь адрес PC2, он должен начинаться с `2001:db8:10:2:`. Окончание адреса зависит от механизма, выбранного хостом.
-2. С PC1 проверь `ping 2001:db8:10:1::1`, затем глобальный IPv6-адрес PC2.
-3. На R1 проверь `show ipv6 neighbors` после трафика. Найди соответствие между IPv6 соседей и их канальными адресами.
-4. Если PC2 получил только `fe80::`, проверь IPv6 на интерфейсе R1, его состояние, объявления RA и настройки Auto Config. Наличие link-local не означает, что есть маршрутизация за пределы LAN.
+1. Use a static IPv6 address for PC1 and Auto Config on PC2 in the second LAN. PC2 should get an address starting with `2001:db8:10:2:`. The host chooses the rest of the address.
+2. From PC1, ping `2001:db8:10:1::1`, then PC2's IPv6 address.
+3. After sending traffic, use `show ipv6 neighbors` on R1 to check IPv6-to-link-layer mappings.
+4. If PC2 has only a `fe80::` address, check IPv6 on R1, interface state, Router Advertisements, and Auto Config. Link-local alone does not imply routed connectivity.
 
-## Самопроверка
+## Self-check
 
-- Сколько /64 помещается в /60? **16**, так как добавляем 4 бита подсети.
-- Перешлёт ли R1 пакет с адресом назначения `fe80::20` в соседнюю LAN? **Нет.** Link-local работает только на своём канале.
-- В адресе `2001:db8::a::20` что неверно? **Два сокращения `::` делают восстановление исходных групп неоднозначным.**
+- How many /64s fit in a /60? **16**, because four bits are available for the subnet ID.
+- Does R1 forward traffic to `fe80::20` onto another link? **No**, link-local scope does not cross a router.
+- Why is `2001:db8::a::20` invalid? **Two uses of `::` make the missing groups ambiguous.**
 
-Источники: [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291), [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861), [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862).
+Sources: [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291), [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861), [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862).

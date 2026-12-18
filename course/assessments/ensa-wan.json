@@ -1,41 +1,41 @@
 {
-  "title": "WAN, NAT и VPN",
+  "title": "WAN, NAT, and VPN",
   "questions": [
     {
       "id": "ensa-nat",
-      "prompt": "Два клиента обмениваются трафиком через PAT overload на внешнем интерфейсе. Какое наблюдение нормально?",
+      "prompt": "Two clients use PAT overload through the same outside interface. Which observation is normal?",
       "choices": [
-        "Inside local у обоих обязательно одинаков",
-        "Один inside global и различимые отображения потоков",
-        "Трафик обязательно шифруется",
-        "Понадобятся два внешних IPv4-адреса"
+        "Their inside local addresses must be identical",
+        "They share an inside global address but have distinguishable translations",
+        "All their traffic is encrypted",
+        "Two external IPv4 addresses are required"
       ],
       "correct": 1,
-      "explanation": "PAT позволяет нескольким внутренним потокам использовать один внешний IPv4-адрес, различая переводы."
+      "explanation": "PAT lets several inside flows share an IPv4 address and distinguishes their translations."
     },
     {
       "id": "ensa-wan",
-      "prompt": "Два WAN-канала двух операторов проложены по одному кабельному лотку. Какой риск остаётся?",
+      "prompt": "Two WAN circuits from different providers use the same physical conduit. What risk remains?",
       "choices": [
-        "Операторы не могут поддерживать IPv4",
-        "Пропадёт необходимость SLA",
-        "Все IPv4-адреса станут статическими",
-        "Повреждение общей трассы может отключить оба канала"
+        "The providers can no longer support IPv4",
+        "There is no need for an SLA",
+        "All IPv4 addresses become static",
+        "Damage to the shared conduit can take both circuits down"
       ],
       "correct": 3,
-      "explanation": "Логически отдельные каналы не независимы физически, если используют один маршрут или общий узел."
+      "explanation": "Logically separate links are not physically independent when they share a route or component."
     },
     {
       "id": "ensa-ipsec",
-      "prompt": "IKEv2 SA видна, но при тестовом потоке счётчики IPsec не растут. Какое утверждение верно?",
+      "prompt": "An IKEv2 SA exists, but IPsec counters do not increase during your application test. What is true?",
       "choices": [
-        "Установленная IKEv2 SA не доказывает, что полезный поток идёт через туннель",
-        "Наличие IKEv2 SA гарантирует шифрование любого потока",
-        "В системе отключён DHCP",
-        "Шифрование возможно только при нулевой задержке"
+        "An IKEv2 SA does not prove the application flow uses the tunnel",
+        "An IKEv2 SA guarantees encryption of every flow",
+        "DHCP must be disabled",
+        "Encryption requires zero latency"
       ],
       "correct": 0,
-      "explanation": "Согласование и обработка полезного трафика проверяются отдельно. Начни с маршрута и корректного сопоставления защищаемых сетей."
+      "explanation": "Verify negotiation and packet processing separately. Check routes and whether the protected prefixes match the flow."
     }
   ]
 }

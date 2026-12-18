@@ -1,40 +1,40 @@
-# Дополнительные лаборатории CCNA
+# Extended CCNA labs
 
-Здесь можно собрать сети с нуля, проверить результат командами show и объяснить, почему он получился. Материалы исходят из учебных топологий, а не из реальных экзаменационных заданий.
+Build each network from scratch, check it with show commands, and explain what the results mean. These are original training exercises, not real exam questions.
 
-| Урок | Практика | Доказательство результата |
+| Lesson | Practice | Evidence to collect |
 | --- | --- | --- |
-| [Коммутация](01-switching.md) | VLAN, trunk, Rapid PVST+, LACP, DHCP snooping | VLAN и trunk в show, один отключенный член LACP не останавливает связь, DHCP выдает адрес |
-| [Маршрутизация](02-routing.md) | OSPFv2, HSRP, IPv4 ACL, классификация QoS | Сосед OSPF, маршрут, смена active HSRP, точные результаты двух запросов |
-| [WAN](03-wan.md) | HDLC и PPP, выбор Metro Ethernet, MPLS или VPN | Интерфейс up/up, проверка инкапсуляции, таблица проектных решений |
-| [IPv6](04-ipv6.md) | Neighbor Discovery, SLAAC, статический маршрут, OSPFv3 | Адреса и соседи, маршрут к удаленной сети, связь со вторым LAN |
-| [Автоматизация](05-automation.md) | Сверка JSON, Ansible для чтения, схема SDN | Отчет по ожидаемому и фактическому состоянию |
-| [Проверочные вопросы](../assessments/extended.json) | Ответьте без подсказок, затем проверьте объяснения | Вы можете объяснить каждый выбор своими словами |
+| [Switching](01-switching.md) | VLANs, trunks, Rapid PVST+, LACP, DHCP snooping | VLAN and trunk output, connectivity with one LACP member down, a DHCP lease |
+| [Routing](02-routing.md) | OSPFv2, HSRP, IPv4 ACLs, QoS classification | OSPF neighbor and route, HSRP role change, one allowed and one blocked request |
+| [WAN](03-wan.md) | HDLC and PPP, Metro Ethernet, MPLS and VPN tradeoffs | Interface status, encapsulation, and a written design decision |
+| [IPv6](04-ipv6.md) | Neighbor Discovery, SLAAC, static routes, OSPFv3 | Addresses, neighbors, a remote route and a successful LAN-to-LAN check |
+| [Automation](05-automation.md) | Compare JSON inventories, read device state with Ansible, explain SDN | A report comparing intended and observed state |
+| [Practice questions](../assessments/extended.json) | Answer first, then read each explanation | You can explain why your chosen answer is correct |
 
-## Что сверять с экзаменом
+## Which exam version applies?
 
-На дату подготовки в декабре 2026 года актуальна версия **200-301 v1.1**. По данным Cisco, ее можно сдавать по 2 февраля 2027 года включительно, а первый день **v2.0** - 3 февраля 2027 года. Если сдаете позже, сравните актуальный список целей с таблицей ниже.
+As of December 2026, CCNA 200-301 v1.1 is current. Cisco says v1.1 is available through February 2, 2027, and v2.0 starts on February 3, 2027. Before booking, check the objectives for your exam date.
 
-| Материал | По v1.1 | По v2.0 |
+| Topic | v1.1 | v2.0 |
 | --- | --- | --- |
-| VLAN, 802.1Q, LACP | Практическая настройка и проверка | Практическая настройка, включая SVI и диагностику |
-| Rapid PVST+ | Интерпретация ролей, состояний и защит | Настройка основных функций |
-| IPv4 и IPv6, статические маршруты | Настройка и проверка | Диагностика |
-| Single-area OSPF | Настройка OSPFv2 | Настройка OSPFv2 и OSPFv3 для IPv6 |
-| HSRP и VRRP | Назначение и принципы FHRP | Интерпретация состояния HSRP/VRRP |
-| DHCP, AAA, IPv4 ACL | DHCP client и relay, понятия AAA, настройка ACL и защиты L2 | Диагностика DHCPv4 client/server/relay, управление через AAA-клиент, настройка IPv4 ACL и защиты L2 |
-| QoS | Концепции обработки трафика на каждом переходе | Не отдельная цель в опубликованном списке |
-| IPsec, автоматизация | Концепции IPsec, SDN и REST, понимание инструментов управления | Концепции IPsec и подходов к управлению, выполнение команд через Ansible |
-| VTP, port-based 802.1X, EIGRP, eBGP, serial WAN, Frame Relay, GRE и DMVPN | Дополнительный материал. Не отдельные явно названные цели | Дополнительный материал. Не отдельные явно названные цели |
+| VLANs, 802.1Q, LACP | Configure and verify | Configure, including SVIs, and troubleshoot connectivity |
+| Rapid PVST+ | Interpret roles, states and protective features | Configure basic operations |
+| IPv4 and IPv6 static routing | Configure and verify | Troubleshoot |
+| Single-area OSPF | Configure OSPFv2 | Configure OSPFv2 and OSPFv3 for IPv6 |
+| HSRP and VRRP | Explain first-hop redundancy | Interpret HSRP and VRRP operational status |
+| DHCP, AAA, IPv4 ACLs | DHCP client and relay, AAA concepts, ACL and Layer 2 security configuration | Troubleshoot DHCPv4 client, server and relay, configure management AAA clients, IPv4 ACLs and Layer 2 security |
+| QoS | Explain per-hop treatment | Not a standalone objective in the published outline |
+| IPsec and automation | IPsec, SDN and REST concepts, recognize management tools | IPsec and management approaches, use Ansible to execute commands |
+| VTP, port-based 802.1X, EIGRP, eBGP, serial WAN, Frame Relay, GRE and DMVPN | Supplementary, not standalone objectives in the published outline | Supplementary, not standalone objectives in the published outline |
 
-Формулировка целей может меняться. Источники: [страница CCNA Cisco](https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html), [сроки перехода](https://blogs.cisco.com/learning/stay-on-track-get-certified-before-the-ccna-refresh), [цели v1.1](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf), [цели v2.0](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+Cisco may update the objectives. See the [CCNA certification page](https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html), [transition dates](https://blogs.cisco.com/learning/stay-on-track-get-certified-before-the-ccna-refresh), [v1.1 objectives](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf) and [v2.0 objectives](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
 
-## Как проводить практику
+## How to run each lab
 
-1. В Cisco Packet Tracer создайте отдельный учебный файл на урок. Ничего не подключайте к рабочей сети.
-2. Сверьте реальные названия интерфейсов в show ip interface brief или show interfaces status. Примеры используют распространенные имена, а не универсальные.
-3. Сохраните начальную копию топологии. После настройки выполните проверки и запишите версию симулятора, модель устройства и фактический вывод.
-4. Если команда не поддерживается, проверьте режим конфигурации и контекстную справку IOS. Если функции у модели нет, зафиксируйте ограничение. Для полного варианта можно использовать разрешенный образ в CML или учебное оборудование.
-5. Пометьте каждую проверку как PASS, FAIL или НЕ ПРОВЕРЕНО. Ожидаемый результат в пособии не является логом фактического запуска.
+1. Create a separate Packet Tracer file for each lab. Do not connect training equipment to a production network.
+2. Use show ip interface brief or show interfaces status to check actual interface names. The examples use common names, not universal ones.
+3. Save an initial copy. After configuration, run the verification steps and record the simulator version, device model and actual output.
+4. If a command is unavailable, check the configuration mode and IOS context help. If the model lacks the feature, record the limitation. An authorized CML image or training device can cover features your model does not support.
+5. Mark each check PASS, FAIL or NOT VERIFIED. An expected result in this guide is not proof that you observed it.
 
-Cisco подтверждает, что Packet Tracer реализует только часть функций и использует упрощенные модели: [официальный FAQ](https://prelogin-authoring.netacad.com/sites/default/files/cisco-packet-tracer-faq.pdf#page=5).
+Cisco explains that Packet Tracer implements a subset of device features and uses simplified models in the [official FAQ](https://prelogin-authoring.netacad.com/sites/default/files/cisco-packet-tracer-faq.pdf#page=5).

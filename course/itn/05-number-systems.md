@@ -1,14 +1,14 @@
 # 05. Number Systems
 
-## Цели
+## Learning objectives
 
-- Переводить октет между decimal и binary по весам разрядов.
-- Читать hexadecimal как группы по четыре бита.
-- Использовать двоичное AND, чтобы определить network address.
+- Convert a decimal octet to binary and back using place values.
+- Read hexadecimal digits as groups of four bits.
+- Use binary AND to compute an IPv4 network address.
 
-## Разбираем пример
+## Worked example
 
-В октете веса битов слева направо равны 128, 64, 32, 16, 8, 4, 2, 1. Число 178 складывается как 128 + 32 + 16 + 2, значит двоичная запись равна `10110010`. Делим её на две группы: `1011` = B, `0010` = 2. Полная шестнадцатеричная запись равна `B2`.
+An eight-bit octet has place values of 128, 64, 32, 16, 8, 4, 2, and 1 from left to right. The number 178 is 128 + 32 + 16 + 2, so its binary representation is `10110010`. Split it into two groups. `1011` is B and `0010` is 2, giving the hexadecimal value `B2`.
 
 | Decimal | Binary | Hexadecimal |
 | ---: | --- | --- |
@@ -17,25 +17,25 @@
 | 178 | 10110010 | B2 |
 | 255 | 11111111 | FF |
 
-Binary AND оставляет 1 только там, где оба бита равны 1. У адреса 192.168.74.178/27 маска 255.255.255.224. Последний октет маски `11100000`. Выполняем AND: `10110010 AND 11100000 = 10100000` = 160. Network address равен 192.168.74.160.
+Binary AND produces a 1 only when both input bits are 1. For 192.168.74.178/27, the mask is 255.255.255.224. The final octet of the mask is `11100000`. Apply AND: `10110010 AND 11100000 = 10100000`, which is 160. The network address is 192.168.74.160.
 
-Шаг /27 в последнем октете равен 32. До следующей сети, 192.168.74.192, последний адрес текущего блока равен 192.168.74.191. В обычной LAN /27 адреса хостов лежат в пределах .161-.190. Hexadecimal удобен не только для чисел, но и для чтения IPv6 и MAC. Например, `2001` представляется как `0010 0000 0000 0001`.
+A /27 block increments by 32 in the last octet. The next network starts at 192.168.74.192, so the last address in the current block is 192.168.74.191. In a typical /27 LAN, the usable host addresses are .161-.190. Hexadecimal is useful for reading IPv6 and MAC addresses. For example, `2001` is `0010 0000 0000 0001`.
 
-## Практика
+## Hands-on practice
 
-1. Без калькулятора переведи 91 и 214 из decimal в binary и hex.
-2. В сети 192.168.75.214/26 вычисли network address, broadcast address и диапазон хостов.
-3. Сделай обратную проверку: переведи полученный network address в binary и покажи, что все host bits равны нулю.
-4. Разбей MAC `02:00:00:00:00:5B` на октеты и выпиши в двоичном виде только первый и последний.
+1. Without a calculator, convert 91 and 214 from decimal to binary and hexadecimal.
+2. For 192.168.75.214/26, calculate the network address, broadcast address, and usable host range.
+3. Check your work by writing the result in binary and showing that the host bits of the network address are all zero.
+4. Break MAC address `02:00:00:00:00:5B` into octets and write only the first and last octets in binary.
 
-## Проверка и поиск ошибок
+## Verify and troubleshoot
 
-91 = `01011011` = `5B` и 214 = `11010110` = `D6`. У /26 последние два сетевых бита задают блок, последний октет маски равен 192. Адрес сети .192, широковещательный .255, хосты .193-.254. Первый октет указанного MAC равен `00000010`, последний `01011011`.
+91 is `01011011` or `5B`. 214 is `11010110` or `D6`. A /26 has two network bits in the last octet, and the final octet of the mask is 192. The network address ends in .192, the broadcast address in .255, and the host range is .193-.254. The first MAC octet is `00000010`, and the last is `01011011`.
 
-Частая ошибка - писать 10 как двоичное число без указания системы счисления или путать байт IPv4 с 16-битным блоком IPv6. Сохраняй ведущие нули, когда важна позиция бита. Для проверки IPv4 используй шаг подсети или двоичное AND и сопоставляй результаты.
+Do not confuse an IPv4 octet with a 16-bit IPv6 group. Write down which base you are using if a value such as `10` is ambiguous. Keep leading zeros when the position of a bit matters. For IPv4 subnetting, compare the block-size calculation with binary AND if you are unsure.
 
-## Самопроверка
+## Self-check
 
-1. Сколько бит имеет одна цифра hexadecimal? Четыре.
-2. Как выглядит октет 192 в binary? `11000000`.
-3. Можно ли использовать адрес broadcast обычной LAN как адрес ПК? Нет, он предназначен для широковещательных сообщений в этой IPv4-подсети.
+1. How many bits does one hexadecimal digit represent? Four.
+2. What is 192 in binary? `11000000`.
+3. Can you assign a conventional IPv4 LAN's broadcast address to a PC? No. It is reserved for broadcasts to that IPv4 subnet.

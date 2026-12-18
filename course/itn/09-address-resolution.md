@@ -1,39 +1,39 @@
 # 09. Address Resolution
 
-## Цели
+## Learning objectives
 
-- Различать ARP cache хоста и MAC address table Switch.
-- Объяснять выбор адреса для ARP в локальной и удалённой сети.
-- Сравнивать ARP в IPv4 и Neighbor Discovery (ND) в IPv6 на уровне назначения.
+- Distinguish a host's ARP cache from a switch's MAC address table.
+- Identify which address a host resolves for local and remote IPv4 destinations.
+- Compare the purposes of IPv4 ARP and IPv6 Neighbor Discovery (ND).
 
-## Разбираем пример
+## Worked example
 
-PC-A находится в 192.168.48.0/24 с адресом 192.168.48.10 и default gateway 192.168.48.1. Если назначение равно 192.168.48.20, PC-A ищет в ARP cache MAC этого хоста. При отсутствии записи отправляет ARP Request в Ethernet broadcast. Ответ обычно возвращается unicast на MAC отправителя запроса, после чего запись можно использовать для передачи IP packet.
+PC-A has address 192.168.48.10/24 and default gateway 192.168.48.1. If it needs to reach 192.168.48.20, PC-A checks its ARP cache for that host's MAC address. With no cache entry, it sends an ARP Request in an Ethernet broadcast frame. The reply normally returns by unicast to the requester, which can then use the result for the IP packet.
 
-Если конечный IPv4 равен 192.168.49.10, PC-A запрашивает MAC локального шлюза 192.168.48.1, а не удалённого ПК. ARP broadcast не пересылается Router как обычный маршрутизируемый пакет. На выходном интерфейсе Router может отдельно выполнить ARP для своего следующего узла.
+If the final IPv4 destination is 192.168.49.10, PC-A instead resolves the MAC address of its local gateway, 192.168.48.1. It does not ARP for the remote PC. A router does not forward this link-local ARP broadcast as ordinary routed traffic. The router may separately use ARP for its own next hop on the outgoing interface.
 
-| Таблица | Что хранится | Кто использует |
+| Table | Contents | Used by |
 | --- | --- | --- |
-| ARP cache | IPv4 address → MAC address | Хост или Router на локальном участке |
-| MAC address table | VLAN и MAC address → порт | Switch при пересылке frame |
-| IPv6 Neighbor Cache | IPv6 address → информация о соседе | IPv6-узел |
+| ARP cache | IPv4 address → MAC address | Host or router on a local link |
+| MAC address table | VLAN and MAC address → switch port | Switch forwarding a frame |
+| IPv6 Neighbor Cache | IPv6 address → neighbor information | IPv6 node |
 
-IPv6 не использует ARP. Для разрешения адреса соседа Neighbor Discovery применяет ICMPv6 Neighbor Solicitation и Neighbor Advertisement. Запрос NS для разрешения адреса обычно адресован solicited-node multicast, а не Ethernet broadcast. Механизм ND также решает другие задачи, поэтому сводить весь ND к аналогу ARP неточно.
+IPv6 does not use ARP. Neighbor Discovery uses ICMPv6 Neighbor Solicitation and Neighbor Advertisement to learn a neighbor's data-link address. A Neighbor Solicitation for address resolution is normally sent to a solicited-node multicast address, not an Ethernet broadcast. ND also serves other purposes, so it is not accurate to reduce the entire mechanism to an IPv6 equivalent of ARP.
 
-## Практика
+## Hands-on practice
 
-1. Возьми схему модуля 08, добавь PC-C в сеть PC-A с адресом 192.168.48.20/24. Подключи его к тому же Switch.
-2. На PC-A выполни `arp -a`, если команда поддерживается выбранной моделью ПК. В Simulation оставь ARP и ICMP.
-3. Выполни `ping 192.168.48.20`. Запиши, какой IP фигурирует как цель ARP и какой destination MAC у первого ARP Request.
-4. Выполни `ping 192.168.49.10`. Сравни IP назначения самого ICMP с IP, для которого PC-A узнаёт MAC.
-5. На Router выполни `show ip arp` или `show arp`. Объясни, почему Router может знать MAC удалённого для PC-A хоста, а PC-A всё равно отправляет кадры на шлюз.
+1. Start with the Module 08 diagram. Add PC-C on the same switch and network as PC-A, using 192.168.48.20/24.
+2. Run `arp -a` on PC-A if the chosen Packet Tracer PC supports it. In Simulation, show ARP and ICMP events.
+3. Run `ping 192.168.48.20`. Record the target IP of the ARP request and the destination MAC of its first frame.
+4. Run `ping 192.168.49.10`. Compare the destination IP of the ICMP packet with the IP for which PC-A learns a MAC.
+5. On the router, run `show ip arp` or `show arp`. Explain why the router may know PC-B's MAC even though PC-A sends its frames to the gateway.
 
-## Проверка и поиск ошибок
+## Verify and troubleshoot
 
-Если при первом включении существующей схемы ARP Request уже не виден, запись могла остаться в кэше. Добавь не использованного ранее соседа или наблюдай обмен после новой инициализации учебного устройства. Если локальный ping не работает, сравни IPv4 и маски и убедись, что ARP Reply возвращается на PC-A. Если локальный обмен есть, но удалённый не работает, проверь ARP для шлюза и маршруты Router. Наличие ARP-записи на PC-A не гарантирует наличие обратного маршрута на удалённой стороне.
+If an ARP Request does not appear on a diagram you already used, the host may have a cached mapping. Try a new neighbor or observe a fresh initialization in the lab. If a local ping fails, compare IP addresses and masks, then see whether PC-A receives the ARP Reply. If local traffic works but remote traffic does not, check the gateway's ARP entry and the router's routes. An ARP entry on PC-A does not guarantee that the other network has a return route.
 
-## Самопроверка
+## Self-check
 
-1. Чей MAC узнаёт PC-A для удалённой IPv4-сети? MAC следующего локального узла, обычно default gateway.
-2. Заменяют ли IPv6 Neighbor Solicitation и Advertisement всю маршрутизацию? Нет, они помогают работать с соседними узлами.
-3. Может ли Switch выучить source MAC из кадра с broadcast destination? Да, learning зависит от адреса источника.
+1. Whose MAC does PC-A resolve for a remote IPv4 network? That of the next hop on the local link, usually the default gateway.
+2. Do IPv6 Neighbor Solicitation and Advertisement replace routing? No. They help with communication between nodes on the same link.
+3. Can a switch learn a source MAC from a frame addressed to broadcast? Yes. Learning depends on the source address.

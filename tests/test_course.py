@@ -80,7 +80,7 @@ class CourseTest(unittest.TestCase):
             cfg=parse((Path(work)/"R1.cfg").read_text(encoding="utf-8"))
             self.assertTrue(cfg.has("interface Gi0/0","no shutdown"))
             self.assertIn("[FIX]",response.stdout)
-            self.assertIn("Сохранено",response.stdout)
+            self.assertIn("Saved",response.stdout)
 
     def test_acl_reversed_order_loses_marks(self):
         path=ROOT/"labs/ipv4-acl"

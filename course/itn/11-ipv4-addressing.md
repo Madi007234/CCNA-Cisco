@@ -1,14 +1,14 @@
 # 11. IPv4 Addressing
 
-**Цель:** читать IPv4-префиксы, находить границы подсетей и составлять адресный план с VLSM.
+**Goal:** Read IPv4 prefixes, find subnet boundaries, and create a VLSM address plan.
 
-## Как читать префикс
+## Read the prefix
 
-IPv4 содержит 32 бита. Запись /26 означает, что 26 бит отданы сети и 6 остались для адресов в ней. Такая подсеть содержит 64 адреса. В обычной /26 адреса сети и directed broadcast не выдают хостам.
+IPv4 has 32 bits. A /26 leaves six host bits, so each subnet holds 64 addresses. On an ordinary /26 LAN, reserve the network and directed broadcast addresses.
 
-Для 192.168.44.77/26 маска равна 255.255.255.192. Размер блока равен 256 - 192 = 64. Октет 77 попадает в интервал 64-127. Получаем сеть 192.168.44.64, broadcast 192.168.44.127, диапазон хостов .65-.126.
+For 192.168.44.77/26, the mask is 255.255.255.192. The block size is 256 - 192 = 64. The final octet 77 falls in the 64-127 block. The network address is 192.168.44.64, broadcast is 192.168.44.127, and hosts can use .65-.126.
 
-| Префикс | Маска | Адресов в блоке | Хостов в обычной LAN |
+| Prefix | Mask | Total addresses | Usable addresses on an ordinary LAN |
 | --- | --- | ---: | ---: |
 | /24 | 255.255.255.0 | 256 | 254 |
 | /25 | 255.255.255.128 | 128 | 126 |
@@ -16,37 +16,37 @@ IPv4 содержит 32 бита. Запись /26 означает, что 26 
 | /27 | 255.255.255.224 | 32 | 30 |
 | /28 | 255.255.255.240 | 16 | 14 |
 
-Для point-to-point /31 действует отдельное правило, а /32 описывает одиночный адрес. Не переноси правило вычитания двух на эти префиксы.
+Point-to-point /31 links are a separate case, and a /32 identifies one address. The ordinary LAN rule of subtracting two does not apply to those prefixes.
 
-## VLSM на примере
+## VLSM worked example
 
-Нужно разрезать 192.168.50.0/24 для 50, 24 и 10 интерфейсов. Количество интерфейсов уже включает шлюзы. Начинаем с крупнейшего сегмента.
+Divide 192.168.50.0/24 for 50, 24, and 10 interfaces, already including gateways. Allocate the largest block first.
 
-| Сегмент | Нужно | Сеть | Пример шлюза | Последний хост | Broadcast |
+| LAN | Required | Network | Example gateway | Last usable | Broadcast |
 | --- | ---: | --- | --- | --- | --- |
 | A | 50 | 192.168.50.0/26 | .1 | .62 | .63 |
 | B | 24 | 192.168.50.64/27 | .65 | .94 | .95 |
 | C | 10 | 192.168.50.96/28 | .97 | .110 | .111 |
 
-Не начинай новую подсеть с произвольного свободного адреса. Например, .70 не находится на границе /27.
+Use an aligned network boundary, not just the next address you notice is free. For example, .70 is not a /27 network boundary.
 
-## Unicast, broadcast, multicast
+## Unicast, broadcast, and multicast
 
-Unicast адресован одному получателю. Broadcast относится к IPv4 и доставляется участникам соответствующего broadcast domain, если это разрешено политикой. Multicast предназначен для получателей, участвующих в группе. Частные диапазоны RFC 1918 - 10.0.0.0/8, 172.16.0.0/12 и 192.168.0.0/16. Частный адрес не становится публично маршрутизируемым сам по себе. Loopback 127.0.0.0/8 предназначен для локальной машины.
+Unicast targets one destination. IPv4 broadcast targets the relevant broadcast domain, subject to forwarding policy. Multicast targets members of a group. The RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. Private addresses are not globally routed as public addresses. The 127.0.0.0/8 range is reserved for loopback.
 
-## Логика хоста и практика
+## Practice and troubleshooting
 
-1. В учебной LAN дай PC1 адрес .66/27 и PC2 - .70/27 из 192.168.50.0/24. Оба находятся в .64/27, поэтому для обмена между ними шлюз не нужен.
-2. Добавь шлюз .65/27 и второй сегмент с адресом PC3 .100/28 и шлюзом .97/28.
-3. Проверь `ipconfig` на PC1 и `show ip interface brief` на R1. Сначала проверь соединение внутри каждого сегмента, потом связь между ними.
-4. Временно подмени на PC1 /27 на /24. Он посчитает .100 локальным и попробует разрешить его MAC на своём сегменте, вместо обработки как удалённого назначения. В исправной схеме без Proxy ARP этот запрос останется без ответа. Восстанови /27.
+1. On one LAN, assign PC1 .66/27 and PC2 .70/27, both from 192.168.50.0/24. They are in .64/27 and can exchange traffic without a gateway.
+2. Add router interface .65/27 and a second LAN with PC3 .100/28 and gateway .97/28.
+3. Check `ipconfig` on PC1 and `show ip interface brief` on R1. Test within each segment, then between them.
+4. Temporarily change PC1 to /24. It treats .100 as on-link and tries ARP locally instead of forwarding the IP packet to its gateway. In this lab with no Proxy ARP, the request gets no reply. Restore /27.
 
-## Диагностика и самопроверка
+When addresses look similar, apply each machine's mask before concluding they share a subnet. A successful local ping does not prove that the gateway is correct.
 
-При двух похожих адресах сравни результат назначения и маски на обоих хостах. Проверка одного пинга в своей LAN не подтверждает, что шлюз настроен правильно.
+## Self-check
 
-- Сеть и broadcast для 192.168.50.106/28? **.96 и .111.**
-- Хватит ли /28 на 15 интерфейсов в обычной LAN? **Нет.** В ней 14 usable адресов, нужен /27 или крупнее.
-- Что выбирает хост для удалённой сети? **MAC ближайшего шлюза, сохраняя IP удалённого назначения в пакете.**
+- Network and broadcast for 192.168.50.106/28? **.96 and .111.**
+- Is /28 enough for 15 interfaces on an ordinary LAN? **No.** It provides 14 usable addresses.
+- How does a host address its first frame to an off-link destination? **It uses the gateway's MAC but keeps the remote destination IP in the packet.**
 
-Источник: [RFC 1918, частные диапазоны](https://www.rfc-editor.org/rfc/rfc1918).
+Source: [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918).

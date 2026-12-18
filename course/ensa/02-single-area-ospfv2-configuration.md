@@ -1,17 +1,17 @@
 # 02 Single-Area OSPFv2 Configuration
 
-**Результат:** собрать соседство и обмен маршрутами в area 0 между двумя маршрутизаторами.
+**Outcome:** establish an area 0 adjacency and exchange IPv4 routes between two routers.
 
-### Схема
+### Topology
 
-| Узел | G0/0, LAN | G0/1, транзит |
+| Device | G0/0, LAN | G0/1, transit |
 |---|---|---|
 | R1 | 10.10.1.1/24 | 10.0.12.1/30 |
 | R2 | 10.10.2.1/24 | 10.0.12.2/30 |
 
-Назначь эти адреса и введи `no shutdown` на обоих интерфейсах каждого роутера. Имена интерфейсов зависят от модели. Router ID уникален, а process ID локален и может различаться между роутерами.
+Assign the addresses and enter `no shutdown` on both interfaces of each router. Interface names vary by model. Router IDs must be unique in this lab. The process ID is local and does not need to match between routers.
 
-### Конфигурация R1
+### Configure R1
 
 ```ios
 configure terminal
@@ -24,19 +24,19 @@ router ospf 10
 end
 ```
 
-На R2 используй Router ID `2.2.2.2`, тот же транзитный префикс и LAN `10.10.2.0 0.0.0.255`. Пассивный LAN всё равно объявляется, но не образует соседство. Для альтернативной конфигурации IOS поддерживает команду `ip ospf 10 area 0` на интерфейсе. Не дублируй способы без причины.
+On R2, use Router ID `2.2.2.2`, the same transit prefix, and LAN `10.10.2.0 0.0.0.255`. The passive LAN is still advertised but does not form an adjacency. As an alternative, IOS supports `ip ospf 10 area 0` under the interface. Use one method consistently.
 
-### Проверка
+### Verify
 
-1. `show ip interface brief` показывает up/up для активных интерфейсов.
-2. `show ip ospf neighbor` показывает один FULL на транзите.
-3. На R1 `show ip route 10.10.2.0` указывает следующий переход 10.0.12.2 и источник OSPF.
-4. На R1 проверь `ping 10.10.2.1 source 10.10.1.1`. Если сокращённая форма не поддерживается, используй расширенный ping и укажи исходный адрес.
+1. `show ip interface brief` reports up/up for active interfaces.
+2. `show ip ospf neighbor` reports one FULL adjacency on the transit link.
+3. On R1, `show ip route 10.10.2.0` identifies OSPF and next hop 10.0.12.2.
+4. On R1, try `ping 10.10.2.1 source 10.10.1.1`. If your image does not accept this form, use extended ping and enter the source address when prompted.
 
-### Практика
+### Practice
 
-Только в тренажёре временно сделай транзит R2 пассивным. Сравни состояние до изменения и после истечения Dead interval, затем верни настройку. Запиши, что изменилось в соседстве и маршрутах.
+In your simulator only, temporarily make R2's transit interface passive. Compare the state before the change and after the Dead interval expires. Restore the configuration, then describe what changed in the neighbor table and routing table.
 
-**Самопроверка:** первым исчезает или перестаёт обновляться соседство. Подключённые сети остаются, а изученный через это соседство LAN удаляется после пересчёта, если нет альтернативы.
+**Self-check:** The adjacency stops refreshing or disappears. Connected routes remain. The LAN route learned from that adjacency is removed after recalculation if no alternate path exists.
 
-[Справка Cisco IOS OSPF](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-i1.html)
+[Cisco IOS OSPF command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-i1.html)

@@ -1,45 +1,45 @@
 {
-  "title": "OSPF: понятия и настройка",
+  "title": "OSPF concepts and configuration",
   "questions": [
     {
       "id": "ensa-cost",
-      "prompt": "Одинаковая стоимость от R3 до цели. Из R1 прямо в R3 стоимость 30, через R2 звенья 10 и 10. Какой путь предпочтёт OSPF?",
+      "prompt": "The cost from R3 to the destination is the same for both paths. R1 can reach R3 directly at cost 30 or through R2 over links costing 10 and 10. Which path does OSPF prefer?",
       "choices": [
-        "Прямой, потому что меньше переходов",
-        "Через R2, потому что 20 меньше 30",
-        "Оба, потому что cost любой сети одинаков",
-        "Ни один до установки статического маршрута"
+        "The direct path because it has fewer hops",
+        "Through R2 because 20 is less than 30",
+        "Both paths because all link costs are equal",
+        "Neither until a static route is added"
       ],
       "correct": 1,
-      "explanation": "OSPF сравнивает итоговую стоимость. Сумма двух звеньев обхода равна 20."
+      "explanation": "OSPF compares the total path cost. The two links through R2 sum to 20."
     },
     {
       "id": "ensa-two-way",
-      "prompt": "На Ethernet два DROTHER видят друг друга как 2-WAY, а с DR имеют FULL. Как трактовать это наблюдение?",
+      "prompt": "On Ethernet, two DROTHER routers report 2-WAY with each other and FULL with the DR. What does this show?",
       "choices": [
-        "Всегда неверная маска подсети",
-        "На сегменте нет DR",
-        "Обязательно конфликт Router ID",
-        "Для двух DROTHER это может быть нормой"
+        "The subnet mask must be wrong",
+        "The segment does not have a DR",
+        "The router IDs necessarily conflict",
+        "This can be normal for two DROTHER routers"
       ],
       "correct": 3,
-      "explanation": "Два DROTHER не обязаны устанавливать полное соседство друг с другом. FULL ожидается с DR и BDR на таком сегменте."
+      "explanation": "DROTHER routers need not establish a full adjacency with each other. They establish FULL adjacencies with the DR and BDR."
     },
     {
       "id": "ensa-passive",
-      "prompt": "LAN G0/0 соответствует строке network для OSPF area 0 и объявлен passive-interface. Что ожидается?",
+      "prompt": "LAN interface G0/0 matches an OSPF network statement for area 0 and is configured as passive. What should happen?",
       "choices": [
-        "LAN может объявляться, но соседство на G0/0 не формируется",
-        "Префикс исключается из OSPF и удаляется из connected",
-        "Устройство становится DR на G0/0",
-        "Любое OSPF-соседство на других интерфейсах отключается"
+        "The LAN may be advertised but no adjacency forms on G0/0",
+        "OSPF removes the prefix and the connected route disappears",
+        "The router becomes DR on G0/0",
+        "All OSPF adjacencies on the router are disabled"
       ],
       "correct": 0,
-      "explanation": "Пассивность прекращает обмен Hello на конкретном интерфейсе. Префикс подходящего LAN при этом можно анонсировать."
+      "explanation": "Passive mode stops Hello exchanges on the interface but does not prevent OSPF from advertising a matching connected prefix."
     },
     {
       "id": "ensa-route",
-      "prompt": "На R1 транзитный сосед достиг FULL. Чем подтвердить, что удалённый префикс 10.10.2.0/24 реально установлен?",
+      "prompt": "On R1, the transit neighbor reaches FULL. How can you confirm that 10.10.2.0/24 is installed in the routing table?",
       "choices": [
         "show clock detail",
         "show ip ssh",
@@ -47,7 +47,7 @@
         "show interfaces trunk"
       ],
       "correct": 2,
-      "explanation": "Соседство показывает состояние связи с роутером. Запись по префиксу проверяют запросом к таблице маршрутизации."
+      "explanation": "A neighbor state describes the connection between routers. Query the routing table for the specific destination."
     }
   ]
 }

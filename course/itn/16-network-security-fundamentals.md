@@ -1,29 +1,29 @@
 # 16. Network Security Fundamentals
 
-**Цель:** понять роль базовых защитных мер и безопасно настроить доступ к учебному Cisco IOS.
+**Goal:** Understand baseline safeguards and configure administrative access on a lab Cisco IOS router.
 
-## Что пытаемся сохранить
+## What to protect
 
-Confidentiality означает, что данные доступны только тем, кому разрешено. Integrity означает, что изменения контролируются. Availability означает, что сервис доступен в нужное время. Угроза - возможная причина ущерба, уязвимость - слабое место, риск учитывает вероятность и последствия в конкретных условиях.
+Confidentiality limits access to authorized people or systems. Integrity protects against unauthorized change. Availability means services can be used as needed. A threat is a possible cause of harm, a vulnerability is a weakness, and risk accounts for likelihood and impact in context.
 
-| Ситуация | Что поможет | Как проверить |
+| Situation | Safeguard | Verification |
 | --- | --- | --- |
-| Избыточные права | Least privilege, индивидуальные учётные записи | У пользователя есть доступ только к нужным операциям |
-| Неконтролируемые изменения | Резервная копия, журналирование, базовая конфигурация | Есть проверенная копия и понятный порядок восстановления |
-| Открытое управление | SSH и ограничение доступа из management network | Разрешённый учебный клиент подключается по SSH |
-| Лишний сетевой сервис | Отключение неиспользуемого сервиса после проверки | Нужные функции остаются доступны, лишний сервис отключён |
+| Excessive permissions | Least privilege and individual accounts | An account can perform only the necessary tasks |
+| Uncontrolled changes | Backups, logging, and a known configuration | A checked copy and recovery procedure are available |
+| Exposed management | SSH and restricted management-network access | The authorized lab client can connect over SSH |
+| Unnecessary services | Disable unused services after a review | Required functions work and unneeded services are off |
 
-Defense in depth означает несколько независимых слоёв. SSH защищает канал, но не заменяет ограничения сетевого доступа и управление учётными записями. AAA означает Authentication, Authorization, Accounting. Authentication отвечает на вопрос «кто», Authorization - «что разрешено», Accounting - «что зафиксировано».
+Defense in depth uses multiple safeguards. SSH protects the communication channel, not account privileges or access policy. AAA stands for Authentication, Authorization, and Accounting. Authentication identifies a user, Authorization determines permissions, and Accounting records activity.
 
-## Учебный доступ по SSH
+## Configure lab SSH
 
-Работай только со своим лабораторным маршрутизатором. Оставь консольное подключение, пока проверяешь SSH. У маршрутизатора уже должен быть доступный IP на management-сегменте. Имена, домен и пароль из примера меняются под лабораторию. Вместо текста в угловых скобках подставь собственный пароль, не публикуй его.
+Work only on your own lab router. Keep the console available while testing remote access. The router should already have an address reachable from the management LAN. Replace the placeholder with your own lab password. Do not publish the password.
 
 ```text
 configure terminal
 hostname R1
 ip domain-name netlab.example
-username netadmin secret <свой-уникальный-учебный-пароль>
+username netadmin secret <your-unique-lab-password>
 crypto key generate rsa modulus 2048
 ip ssh version 2
 line vty 0 4
@@ -33,19 +33,19 @@ end
 show ip ssh
 ```
 
-На некоторых образах Packet Tracer команда генерации ключей задаёт размер в отдельном запросе. Поддерживаемый синтаксис проверь через подсказку IOS. Диапазон линий VTY зависит от устройства. Проверь через `show running-config`, нет ли дополнительных VTY с другими настройками. В рабочей сети политики и параметры доступа согласуются отдельно.
+Some Packet Tracer IOS images prompt for the key size separately. Check supported commands on your lab device. VTY ranges vary by model. Review `show running-config` for additional VTY ranges that may need the same policy. Production management settings are outside this lab.
 
-## Практика и диагностика
+## Practice and troubleshooting
 
-1. С разрешённой учебной PC проверь IP интерфейса R1, затем выполни `ssh -l netadmin 192.168.10.1`, если адрес R1 в лаборатории такой.
-2. Убедись, что команда `show ip ssh` показывает SSH v2. Через консоль проверь строки `login local` и `transport input ssh`. Это проверка настроек, а не действие против чужого устройства.
-3. Когда вход по SSH успешен, сохрани конфигурацию. Сделай резервную копию без включения секретов в публичный репозиторий.
-4. Если соединения нет, проверь достижимость IP и состояние интерфейса. Затем проверь ключи, имя/домен, версию SSH, наличие пользователя и все диапазоны VTY.
+1. From the authorized PC, verify reachability, then run `ssh -l netadmin 192.168.10.1` if that is the lab router's address.
+2. Verify SSH v2 with `show ip ssh`. From the console, check `login local` and `transport input ssh` on all applicable VTY lines.
+3. After a successful SSH login, save the configuration and keep a local backup. Do not commit configuration secrets to a public repository.
+4. If access fails, check the interface and address first. Then check keys, hostname and domain, SSH version, local user, and VTY settings.
 
-## Самопроверка
+## Self-check
 
-- Зачем оставить консоль? **Она нужна для восстановления доступа при ошибке удалённого управления.**
-- Что делает `transport input ssh`? **Ограничивает протокол входа по выбранным линиям VTY.**
-- Решает ли SSH проблему слишком широких привилегий? **Нет.** Это отдельная задача Authorization.
+- Why keep the console connected? **It offers a recovery path if remote settings are wrong.**
+- What does `transport input ssh` change? **It allows only SSH as an incoming protocol on the selected VTY lines.**
+- Does enabling SSH fix overly broad privileges? **No.** Authorization needs a separate policy.
 
-Источник: [Cisco, настройка SSH на маршрутизаторах](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html).
+Source: [Cisco, Configure SSH on Routers](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html).

@@ -1,28 +1,28 @@
 # 09 QoS Concepts
 
-**Результат:** объяснить классификацию, маркировку и управление очередью, обосновать приоритет под нагрузкой.
+**Outcome:** explain classification, marking, and queuing, and decide which traffic needs priority under congestion.
 
-### Механизмы
+### Mechanisms
 
-Сначала классифицируем трафик, затем при необходимости маркируем пакет и применяем политику на нужной границе. DSCP - поле в IP-заголовке для маркировки обработки. Маркировка без политики обслуживания на узком участке не резервирует ресурс. Не доверяй маркерам от всех входных портов по умолчанию.
+Classify traffic first. Mark it where required and apply the policy at the relevant boundary. DSCP is a field in the IP header that identifies intended handling. Marking alone does not reserve resources at a bottleneck. Avoid trusting markings from every incoming port by default.
 
-Очереди позволяют распределять обслуживание, когда линк перегружен. Shaping сглаживает скорость, задерживая пакеты, насколько хватает очереди. Policing обычно отбрасывает или перемаркирует трафик сверх профиля. Low Latency Queue помогает голосу при конкуренции, но приоритет должен быть ограничен, чтобы другим классам оставался ресурс.
+Queues determine how traffic is served under congestion. Shaping smooths transmission by delaying packets while queue capacity remains. Policing typically drops or remarks traffic that exceeds a configured rate. A low-latency queue can help voice traffic, but priority should be bounded so other classes still receive service.
 
-### Разбор
+### Worked example
 
-Исходящий канал 20 Мбит/с обслуживает голос, деловое приложение и фоновые копии. В учебном расчёте запрос голоса 1 Мбит/с не означает «отдать голосу всё». Сначала определи допустимую задержку и измерь фактическую нагрузку, затем ограничь приоритетный класс в политике. Приоритеты в сети оператора согласуются отдельно.
+A 20 Mb/s uplink carries voice, a business application, and backups. If voice needs 1 Mb/s, that does not mean giving it unlimited priority. Set delay and loss targets, measure traffic, and size the priority class accordingly. The provider's handling must be agreed on separately.
 
-### Проверка
+### Verify
 
 ```ios
 show interfaces
 show policy-map interface
 ```
 
-Ищи, на каком интерфейсе и в каком направлении установлена известная политика, какой класс набирает пакеты и растут ли drops. Нулевые drops в тесте без конкуренции не доказывают правильность QoS под нагрузкой. Счётчики проверяй в лаборатории без нагрузочного теста на чужом ресурсе.
+Check the interface and direction of the policy, where packets are counted, and whether drops increase. Zero drops without competing traffic do not prove the policy works during congestion. Check counters in the lab, not by placing load on someone else's service.
 
-### Практика
+### Practice
 
-По профилю «голос, приложение, резервная копия» составь три класса. Запиши для каждого правило классификации, поведение под нагрузкой и счётчик для подтверждения. Затем объясни, что меняется, если приоритет применён на входе, хотя очередь образуется на выходе.
+Define three classes for voice, a business application, and backups. For each class, write down a match rule, its behavior under congestion, and a counter that would confirm the policy. Explain what happens when the policy is installed inbound even though packets queue on the outbound link.
 
-**Самопроверка:** QoS не увеличивает физическую скорость линка. Он меняет обслуживание пакетов и проявляется на интерфейсе, где есть конкуренция.
+**Self-check:** QoS does not increase link capacity. It changes packet treatment where traffic is competing for that capacity.

@@ -1,41 +1,41 @@
 # 03. Protocols and Models
 
-## Цели
+## Learning objectives
 
-- Связывать задачи уровней OSI и TCP/IP с наблюдаемыми деталями пакета.
-- Прослеживать encapsulation и decapsulation на примере обращения к серверу.
-- Отличать Ethernet frame, IP packet и транспортные данные.
+- Map the responsibilities of the OSI and TCP/IP models to fields you can observe.
+- Trace encapsulation and decapsulation for a simple client-server exchange.
+- Distinguish an Ethernet frame, an IP packet, and transport-layer data.
 
-## Разбираем пример
+## Worked example
 
-PC-A открывает страницу на сервере 192.168.43.20 по HTTP. Если задано имя, клиенту может сначала понадобиться DNS. В этом примере адрес известен, поэтому этап разрешения имени не обязателен.
+PC-A opens a page on the web server at 192.168.43.20 over HTTP. If you enter a hostname, the client may first use DNS. Here the address is already known, so name resolution is not required for the request.
 
-| Шаг | Что добавляется или используется |
+| Step | What is added or used |
 | --- | --- |
-| Application | HTTP формирует запрос, например запрос страницы |
-| Transport | TCP использует порт назначения 80 для обычного HTTP |
-| Network | IP добавляет адрес источника и назначения |
-| Data Link | Ethernet добавляет MAC-адреса для текущего участка |
-| Physical | Биты передаются сигналами по среде |
+| Application | HTTP creates a request for the page |
+| Transport | TCP uses destination port 80 for plain HTTP |
+| Network | IP carries source and destination IP addresses |
+| Data Link | Ethernet supplies MAC addresses for this link |
+| Physical | The medium carries the bits as signals |
 
-При переносе данных через Router заголовок Ethernet меняется для нового участка. IP destination остаётся адресом конечного сервера при обычной маршрутизации без NAT. У IP также изменяется TTL, поэтому утверждение «IP-заголовок не изменяется» неверно. На сервере данные последовательно обрабатываются в обратном порядке.
+When a router forwards the packet, it builds a new Ethernet header for the next link. In normal routing without NAT, the destination IP remains the address of the final server. The IPv4 TTL changes, so it would be incorrect to say that the IP header is unchanged. At the server, the layers process the received data in reverse order.
 
-Модель OSI использует семь уровней. На практике стек TCP/IP часто представляют четырьмя: Application, Transport, Internet, Network Access. Это не два разных формата пакета, а два способа описать обязанности протоколов. Например, OSI Physical и Data Link обычно входят в область TCP/IP Network Access.
+OSI has seven layers. The TCP/IP model is often shown with four: Application, Transport, Internet, and Network Access. The models describe responsibilities, not two different wire formats. For example, the OSI Physical and Data Link layers usually fall under TCP/IP Network Access.
 
-## Практика
+## Hands-on practice
 
-1. Подключи ПК и Server к Switch. Назначь адреса 192.168.43.10/24 и 192.168.43.20/24.
-2. На Server включи HTTP в Services. Потом переключись в Simulation в Packet Tracer и оставь фильтры ARP, TCP, HTTP.
-3. На ПК открой `http://192.168.43.20`. Используй Capture/Forward, чтобы выделить ARP, установление TCP и HTTP.
-4. Открой PDU Information одного запроса HTTP и запиши четыре поля: destination MAC, destination IP, destination port и тип данных приложения. Запиши, какое поле помогает получить ответ нужному приложению.
-5. Повтори опыт с выключенным HTTP на Server, не меняя IP. Сравни результаты ping и открытия сайта.
+1. Connect a PC and a server to a switch. Assign 192.168.43.10/24 and 192.168.43.20/24, respectively.
+2. Enable HTTP in the server's Services tab. Switch Packet Tracer to Simulation and show ARP, TCP, and HTTP events.
+3. From the PC, open `http://192.168.43.20`. Use Capture/Forward to find the ARP exchange, TCP setup, and HTTP request.
+4. Open PDU Information for one HTTP request. Record the destination MAC, destination IP, destination port, and application protocol. Identify which field helps the receiving host pass data to the intended service.
+5. Disable HTTP on the server without changing its IP address. Compare ping results with what happens when you try to open the page.
 
-## Проверка и поиск ошибок
+## Verify and troubleshoot
 
-Успешный ping подтверждает работу ICMP для этого пути, а не наличие HTTP-сервиса. Если ping работает, но страница нет, проверь, что HTTP включён и что в адресной строке выбран нужный адрес и схема. Если в Simulation не видно TCP или ARP, проверь фильтры и начальное состояние кэша. Отсутствие отдельного ARP-события может означать, что MAC уже известен.
+A successful ping confirms that ICMP works on that path. It does not confirm that an HTTP service is listening. If ping works but the page does not load, check that HTTP is enabled and inspect the address and protocol in the browser. If you cannot see TCP or ARP in Simulation, check the event filters. A missing ARP event may simply mean the host already knows the MAC address.
 
-## Самопроверка
+## Self-check
 
-1. Если MAC назначения разный до и после Router, означает ли это смену конечного сервера? Нет, меняется следующий узел на канальном уровне.
-2. К какому уровню относится порт TCP? Transport.
-3. Почему открытие URL проверяет больше, чем ping? Оно дополнительно зависит от транспортного соединения и приложения.
+1. Does a new destination MAC after a router mean the final server has changed? No. It identifies the next hop for the current link.
+2. Which layer uses TCP port numbers? Transport.
+3. Why does opening a URL test more than ping? It also depends on a transport connection and an application response.

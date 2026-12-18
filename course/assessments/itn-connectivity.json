@@ -1,69 +1,69 @@
 {
-  "title": "ITN: связность от ПК до сервера",
+  "title": "ITN: Connectivity from PC to Server",
   "questions": [
     {
       "id": "conn-01",
-      "prompt": "ПК 192.168.31.11/24 и 192.168.31.12/24 подключены к исправным портам одной VLAN. У обоих пустое поле Default Gateway. Какой вывод верен?",
+      "prompt": "PCs 192.168.31.11/24 and 192.168.31.12/24 use working ports in the same VLAN. Both Default Gateway fields are blank. Which statement is correct?",
       "choices": [
-        "Установить связь без маршрутизатора нельзя",
-        "Для локального обмена шлюз не обязателен",
-        "Адреса относятся к двум разным подсетям",
-        "ПК смогут общаться только по DNS"
+        "The PCs cannot communicate without a router",
+        "A gateway is not required for local communication",
+        "The two addresses are in different subnets",
+        "The PCs can communicate only through DNS"
       ],
       "correct": 1,
-      "explanation": "Маска /24 помещает оба ПК в одну сеть. Локальный обмен идёт через Switch, хосты определяют MAC с помощью ARP."
+      "explanation": "The /24 mask places both PCs in the same network. They exchange frames through the switch and use ARP to learn each other's MAC addresses."
     },
     {
       "id": "conn-02",
-      "prompt": "Ты изменил hostname на Cisco IOS, но не сохранил конфигурацию. Где это изменение уже действует?",
+      "prompt": "You changed the hostname in Cisco IOS but did not save the configuration. Where is the change already active?",
       "choices": [
-        "В running-config",
-        "В startup-config",
-        "В таблице ARP",
-        "В образе IOS"
+        "In running-config",
+        "In startup-config",
+        "In the ARP table",
+        "In the IOS image"
       ],
       "correct": 0,
-      "explanation": "Текущая конфигурация применяется сразу. Команда copy running-config startup-config нужна, чтобы сохранить изменение для следующего запуска."
+      "explanation": "The running configuration takes effect immediately. Use copy running-config startup-config to keep the change for the next boot."
     },
     {
       "id": "conn-03",
-      "prompt": "ПК 192.168.48.10/24 открывает сервер 192.168.49.10. Default Gateway ПК равен 192.168.48.1. Какие назначения будут у первого кадра с IP-пакетом?",
+      "prompt": "PC 192.168.48.10/24 connects to server 192.168.49.10. The PC's default gateway is 192.168.48.1. What destinations appear in the first frame carrying the IP packet?",
       "choices": [
-        "MAC сервера и IP шлюза",
-        "MAC сервера и IP сервера",
-        "MAC шлюза и IP шлюза",
-        "MAC шлюза и IP сервера"
+        "Server MAC and gateway IP",
+        "Server MAC and server IP",
+        "Gateway MAC and gateway IP",
+        "Gateway MAC and server IP"
       ],
       "correct": 3,
-      "explanation": "Шлюз является следующим узлом локального Ethernet. Адрес назначения внутри IP-пакета остаётся адресом сервера."
+      "explanation": "The gateway is the next hop on the local Ethernet link. The IP destination inside the frame remains the server's address."
     },
     {
       "id": "conn-04",
-      "prompt": "В таблице Router есть доступные маршруты к 192.168.0.0/16, 192.168.49.0/24 и 0.0.0.0/0. Какой выбирается для адреса 192.168.49.10?",
+      "prompt": "A router has usable routes for 192.168.0.0/16, 192.168.49.0/24, and 0.0.0.0/0. Which route does it choose for 192.168.49.10?",
       "choices": [
-        "0.0.0.0/0, он совпадает с любым IP",
-        "192.168.0.0/16, он покрывает больше сетей",
-        "192.168.49.0/24, он совпадает дольше остальных",
-        "Любой из них, длина префикса не учитывается"
+        "0.0.0.0/0, because it matches every IP",
+        "192.168.0.0/16, because it covers more networks",
+        "192.168.49.0/24, because it is the longest match",
+        "Any route, because prefix length does not affect the decision"
       ],
       "correct": 2,
-      "explanation": "Longest prefix match выбирает наиболее специфичный маршрут, соответствующий адресу назначения. Здесь это /24."
+      "explanation": "Longest prefix match selects the most specific available route covering the destination. Here it is the /24."
     },
     {
       "id": "conn-05",
-      "prompt": "Ping до сервера проходит, но сайт по его IP не открывается. Какая следующая проверка лучше всего разделяет проблемы IP и приложения?",
+      "prompt": "A server answers ping but its website does not open by IP address. Which next check best separates an IP problem from an application problem?",
       "choices": [
-        "Проверить HTTP-сервис и адрес в браузере",
-        "Заменить все кабели одновременно",
-        "Изменить подсеть обоих устройств",
-        "Проверить только яркость индикатора Switch"
+        "Check the HTTP service and the browser address",
+        "Replace all network cables at once",
+        "Move both devices to a different subnet",
+        "Check only the brightness of the switch's link light"
       ],
       "correct": 0,
-      "explanation": "Успешный ICMP Echo не проверяет TCP, HTTP или адрес URL. Проверка сервиса логичнее, чем изменение уже работающего IP-пути."
+      "explanation": "A successful ICMP Echo does not check TCP, HTTP, or the URL. Checking the service is more useful than changing an IP path that already works for ping."
     },
     {
       "id": "conn-06",
-      "prompt": "Файл размером 96 MB передан за 12 секунд. Какой goodput получился в десятичных единицах?",
+      "prompt": "A 96 MB file transfers in 12 seconds. What goodput was achieved in decimal units?",
       "choices": [
         "8 Mb/s",
         "96 Mb/s",
@@ -71,11 +71,11 @@
         "64 Mb/s"
       ],
       "correct": 3,
-      "explanation": "96 MB / 12 s = 8 MB/s. В байте восемь бит, значит результат 64 Mb/s."
+      "explanation": "96 MB / 12 s is 8 MB/s. A byte has eight bits, so that equals 64 Mb/s."
     },
     {
       "id": "conn-07",
-      "prompt": "Какой network address у IPv4 192.168.80.178/27?",
+      "prompt": "What is the network address of IPv4 address 192.168.80.178/27?",
       "choices": [
         "192.168.80.128",
         "192.168.80.160",
@@ -83,19 +83,19 @@
         "192.168.80.192"
       ],
       "correct": 1,
-      "explanation": "У /27 шаг 32, 178 попадает в блок 160-191. Поэтому сетевой адрес оканчивается на 160."
+      "explanation": "A /27 increments by 32 in the final octet. 178 falls in the 160-191 block, so the network address ends in 160."
     },
     {
       "id": "conn-08",
-      "prompt": "Какой признак лучше всего подтверждает наличие напрямую подключённой IPv4-сети на работоспособном интерфейсе Cisco Router?",
+      "prompt": "Which observation best confirms a directly connected IPv4 network on an operational Cisco router interface?",
       "choices": [
-        "Любой динамический MAC в таблице Switch",
-        "Маршрут с пометкой S в show ip route",
-        "Подходящий маршрут с пометкой C в show ip route",
-        "Запись о порте 80 в браузере"
+        "Any dynamic MAC entry on the switch",
+        "A route marked S in show ip route",
+        "A matching route marked C in show ip route",
+        "A reference to port 80 in the browser"
       ],
       "correct": 2,
-      "explanation": "Пометка C означает connected route. Пометка S означает static route и сама по себе не подтверждает состояние подключённого сегмента."
+      "explanation": "C denotes a connected route. S denotes a static route and does not by itself confirm that a directly connected network is up."
     }
   ]
 }

@@ -5,6 +5,7 @@ __pycache__/
 out/
 submissions/*
 !submissions/README.md
+!submissions/lab.txt
 !submissions/student/
 !submissions/student/*.cfg
 *.pkt

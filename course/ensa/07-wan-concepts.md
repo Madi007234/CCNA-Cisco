@@ -1,28 +1,28 @@
 # 07 WAN Concepts
 
-**Результат:** выбрать схему WAN под требования филиала и объяснить компромисс.
+**Outcome:** choose a WAN design for branch requirements and explain its trade-offs.
 
-### Критерии
+### Decision criteria
 
-WAN соединяет географически разделённые сети. Регулируемые характеристики - пропускная способность, задержка, джиттер, потери, время восстановления и поддержка оператора. Смотри на договор и метод измерения, а не только на номинальную скорость. Частный транспорт имеет ограниченную область доступа, но это не гарантия шифрования. Интернет может быть транспортом для защищённого туннеля поверх него.
+A WAN connects geographically separate networks. Compare throughput, delay, jitter, packet loss, recovery time, and provider support. Check the contract and how service levels are measured rather than relying only on advertised speed. Private transport limits who can access it but does not automatically encrypt data. The internet can act as the transport for a separate encrypted tunnel.
 
-| Вариант | Что получаем | Что уточнить |
+| Option | What it provides | What to verify |
 |---|---|---|
-| Выделенная линия | Предсказуемая связность двух площадок | Стоимость, резервный маршрут |
-| Операторская MPLS VPN | Связность нескольких площадок через сеть провайдера | SLA, границы ответственности, шифрование при необходимости |
-| Интернет с IPsec | Быстрое подключение поверх доступного транспорта | Независимость запасного линка, качество в часы пик |
-| Мобильный резерв | Быстрое восстановление при обрыве основного доступа | Покрытие, лимиты и питание |
+| Leased line | Predictable connectivity between two sites | Cost and backup path |
+| Provider MPLS VPN | Connectivity between multiple sites | SLA, responsibilities, encryption if required |
+| Internet with IPsec | Quick deployment over available internet access | Backup independence and peak-hour quality |
+| Mobile backup | Rapid recovery if the main link fails | Coverage, data allowance, and power |
 
-### Разбор
+### Worked example
 
-Филиал проводит видеосовещания и передаёт архивы ночью. Стабильные задержка и потери для видео важнее пикового результата speed test. Два канала, уложенные по одной трассе или зависящие от одного электропитания, не дают независимого восстановления.
+A branch hosts video meetings and sends backups overnight. Stable delay and low loss matter more for calls than a high peak speed-test result. Two circuits in the same trench or dependent on the same power supply do not provide independent recovery.
 
-### Проверка
+### Verify
 
-В лаборатории сравни `show interfaces`, `show ip route`, ping к согласованной цели и traceroute. Небольшая серия ответов ICMP не заменяет измерения загрузки, потерь и задержки за достаточный период. Изменение вывода traceroute не всегда означает отказ обслуживания.
+In your lab, compare `show interfaces`, `show ip route`, ping to an approved destination, and traceroute. A small sample of ICMP responses does not replace measurements over a suitable period. A different traceroute path does not necessarily indicate service failure.
 
-### Практика
+### Practice
 
-Для трёх площадок подготовь таблицу «основной канал, резерв, критерий переключения, проверка». Укажи, что произойдёт, если основной и резервный доступ зависят от одного провайдера.
+For three branches, document the main link, backup, switchover criterion, and verification method. Explain what would happen if both paths depended on the same provider equipment.
 
-**Самопроверка:** циркулярная доступность всех площадок не гарантирует ни SLA видеосвязи, ни защиту содержимого. Эти требования проверяют отдельно.
+**Self-check:** Connectivity between every site does not guarantee good video quality or data confidentiality. Measure both requirements independently.

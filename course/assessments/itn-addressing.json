@@ -1,9 +1,9 @@
 {
-  "title": "ITN: IPv4, IPv6 и ICMP",
+  "title": "ITN: IPv4, IPv6, and ICMP",
   "questions": [
     {
       "id": "itn-addressing-01",
-      "prompt": "С каким network address совпадает IPv4 192.168.44.77/26?",
+      "prompt": "What is the network address for 192.168.44.77/26?",
       "choices": [
         "192.168.44.0",
         "192.168.44.64",
@@ -11,11 +11,11 @@
         "192.168.44.128"
       ],
       "correct": 1,
-      "explanation": "Шаг /26 равен 64, адрес 77 лежит в блоке 64-127."
+      "explanation": "A /26 has a block size of 64 addresses. The final octet 77 is in the 64-127 block."
     },
     {
       "id": "itn-addressing-02",
-      "prompt": "Какой наименьший размер обычной LAN подходит для 30 IPv4-интерфейсов, включая шлюз?",
+      "prompt": "What is the smallest ordinary LAN address block for 30 IPv4 interfaces, including the gateway?",
       "choices": [
         "/28",
         "/27",
@@ -23,11 +23,11 @@
         "/26"
       ],
       "correct": 1,
-      "explanation": "/27 содержит 32 адреса, после исключения network и broadcast остаётся 30."
+      "explanation": "A /27 holds 32 addresses, of which 30 are usable on a typical LAN."
     },
     {
       "id": "itn-addressing-03",
-      "prompt": "Какой адрес является link-local IPv6?",
+      "prompt": "Which IPv6 address is link-local?",
       "choices": [
         "2001:db8:5::11",
         "ff02::1",
@@ -35,11 +35,11 @@
         "::1"
       ],
       "correct": 2,
-      "explanation": "Link-local использует префикс fe80::/10. ::1 - loopback, ff02::1 - multicast."
+      "explanation": "Link-local uses fe80::/10. ::1 is loopback and ff02::1 is multicast."
     },
     {
       "id": "itn-addressing-04",
-      "prompt": "Сколько непересекающихся /64 можно выделить из одного /60?",
+      "prompt": "How many non-overlapping /64s fit in a /60?",
       "choices": [
         "4",
         "8",
@@ -47,11 +47,11 @@
         "16"
       ],
       "correct": 3,
-      "explanation": "Четыре дополнительных бита дают 2^4 = 16."
+      "explanation": "Four additional bits provide 16 /64s."
     },
     {
       "id": "itn-addressing-05",
-      "prompt": "Какой вариант корректно сокращает 2001:0db8:0000:0000:000a:0000:0000:0020?",
+      "prompt": "Which notation correctly shortens 2001:0db8:0000:0000:000a:0000:0000:0020?",
       "choices": [
         "2001:db8::a:0:0:20",
         "2001:db8::a::20",
@@ -59,29 +59,29 @@
         "2001:db8:0:0:a:20"
       ],
       "correct": 0,
-      "explanation": "Можно заменить :: только одну последовательность нулевых групп, остальные группы должны оставаться указаны."
+      "explanation": "Use :: only once. Any other zero groups must remain explicit."
     },
     {
       "id": "itn-addressing-06",
-      "prompt": "Из какого штатного сообщения IPv6-хост узнаёт default router?",
+      "prompt": "Which IPv6 message type tells a normal host about a default router?",
       "choices": [
         "DHCPv4 ACK",
         "Router Advertisement",
         "ARP Reply"
       ],
       "correct": 1,
-      "explanation": "RA сообщает о маршрутизаторе на локальном канале и может объявлять префиксы для SLAAC."
+      "explanation": "A Router Advertisement can announce a default router and prefixes for autoconfiguration."
     },
     {
       "id": "itn-addressing-07",
-      "prompt": "Что позволяет показать очередной hop в traceroute, когда TTL probe исчерпан?",
+      "prompt": "Which reply can reveal an intermediate traceroute hop when a probe's TTL expires?",
       "choices": [
         "Redirect",
         "Time Exceeded",
         "Echo Request"
       ],
       "correct": 1,
-      "explanation": "Маршрутизатор может сообщить об исчерпании TTL через ICMP Time Exceeded."
+      "explanation": "The router that discards the probe can send ICMP Time Exceeded."
     }
   ]
 }

@@ -1,29 +1,29 @@
-# Шпаргалка по IOS
+# IOS command reference
 
-Команды меняют состояние конкретной учебной схемы. Сначала проверь имя устройства, номер порта и адресный план. Не вводи учебные команды на чужих или рабочих устройствах.
+Check the device name, port number, and addressing plan before you change a lab configuration. Do not apply lab commands to production devices or systems you do not have permission to manage.
 
-| Что посмотреть | Команда | На что смотреть |
+| Check | Command | What to look for |
 | --- | --- | --- |
-| Конфигурация | `show running-config` | Настройки в контексте нужного интерфейса |
-| IPv4-интерфейсы | `show ip interface brief` | Адрес, Status и Protocol |
-| IPv6-интерфейсы | `show ipv6 interface brief` | Адреса и состояние интерфейса |
-| VLAN | `show vlan brief` | Номера VLAN и access-порты |
-| Trunk | `show interfaces trunk` | Режим и разрешённые VLAN |
-| STP | `show spanning-tree vlan 10` | Root bridge, роль и состояние портов |
-| EtherChannel | `show etherchannel summary` | Состояние группы и её участников |
-| IPv4-маршруты | `show ip route` | Маска, источник и next hop |
-| IPv6-маршруты | `show ipv6 route` | Наличие нужного префикса и next hop |
-| Соседи OSPF | `show ip ospf neighbor` | Конечное состояние нужной пары |
-| ACL | `show access-lists` | Порядок правил и счётчики совпадений |
-| DHCP | `show ip dhcp binding` | Активные выдачи адресов |
-| NAT | `show ip nat translations` | Трансляции после тестового трафика |
+| Configuration | `show running-config` | Settings in the relevant interface or configuration section |
+| IPv4 interfaces | `show ip interface brief` | Address, Status, and Protocol |
+| IPv6 interfaces | `show ipv6 interface brief` | Addresses and interface state |
+| VLANs | `show vlan brief` | VLAN IDs and access ports |
+| Trunks | `show interfaces trunk` | Trunk state and allowed VLANs |
+| STP | `show spanning-tree vlan 10` | Root bridge, port roles, and port states |
+| EtherChannel | `show etherchannel summary` | Port-channel and member status |
+| IPv4 routes | `show ip route` | Prefix, route source, and next hop |
+| IPv6 routes | `show ipv6 route` | Expected prefix and next hop |
+| OSPF neighbors | `show ip ospf neighbor` | Adjacency state for the expected neighbor |
+| ACLs | `show access-lists` | Rule order and match counters |
+| DHCP | `show ip dhcp binding` | Active address bindings |
+| NAT | `show ip nat translations` | Translation entries after test traffic |
 
-## Диагностика за пять шагов
+## Troubleshoot in five steps
 
-1. Уточни, какой источник, какое назначение и какой сервис не работают.
-2. Проверь кабель, состояния интерфейсов и адреса. Не начинай с переписывания маршрутов.
-3. Проверь VLAN, trunk и путь до ближайшего шлюза. Для IPv4 смотри ARP, для IPv6 смотри Neighbor Discovery.
-4. Проверь маршрут туда и обратно. Учитывай разные маски, направления ACL и то, что ping не проверяет работу HTTP.
-5. Меняй одну настройку и повторяй тот же тест. Запиши ожидаемое и фактическое поведение до правки и после неё.
+1. Identify the source, destination, and service that fail.
+2. Check cabling, interface states, and addressing. Do not start by rewriting routes.
+3. Check VLANs, trunks, and the path to the nearest gateway. Inspect ARP for IPv4 or Neighbor Discovery for IPv6.
+4. Check both forward and return routes. Watch for different masks and ACL directions. A successful ping does not verify HTTP.
+5. Change one setting and repeat the same test. Record what you expected and what actually happened before and after the change.
 
-Встроенный тренажёр показывает текстовую модель конфигурации. Остальные команды из таблицы выполняются в Packet Tracer или на разрешённом учебном стенде.
+The built-in trainer models configuration as text. Run the other commands in Packet Tracer or in an authorized lab.

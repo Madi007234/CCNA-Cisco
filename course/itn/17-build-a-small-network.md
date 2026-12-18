@@ -1,47 +1,47 @@
 # 17. Build a Small Network
 
-**Цель:** спроектировать небольшую сеть, проверить доступ к сервису с двух сегментов, локализовать поломку по понятному порядку.
+**Goal:** Plan a small network, verify one service from two LANs, and isolate a fault using a repeatable checklist.
 
-## Требования до подключения
+## Requirements
 
-Кафедре нужны два сегмента: Staff (до 20 устройств, включая шлюз и сервер) и Lab (до 10, включая шлюз). С Staff и Lab должна открываться внутренняя страница. Внешний интернет в этой лаборатории не нужен. Запиши, что будет считаться успехом: правильные адреса, связь между сегментами, DNS-имя сервера, доступ к странице и сохранённая конфигурация.
+A university department needs Staff (up to 20 interfaces, including gateway and server) and Lab (up to 10, including the gateway). Both must open one internal page. No internet access is needed. Define success first: correct addresses, inter-LAN reachability, a working DNS name, an HTTP page, and saved configurations.
 
-Используем один маршрутизатор R1, два access-коммутатора, PC-Staff, PC-Lab и Server. В нашем примере у R1 два физических LAN-интерфейса, VLAN trunk не нужен.
+Use R1, two access switches, PC-Staff, PC-Lab, and Server. R1 has two physical LAN interfaces in this design, so no trunk is required.
 
-| Сегмент | Сеть | Шлюз | Хосты для примера |
+| Network | Prefix | Gateway | Example hosts |
 | --- | --- | --- | --- |
 | Staff | 192.168.70.0/27 | .1 | PC .10, Server .20 |
 | Lab | 192.168.70.32/28 | .33 | PC .34 |
 
-/27 даёт 30 адресов хостов, /28 даёт 14. Отдельные диапазоны помогают документировать адреса и делать изменения предсказуемыми.
+A /27 offers 30 ordinary host addresses, while a /28 offers 14. Document the addresses and ports before assigning them.
 
-## Практика: сборка в Packet Tracer
+## Packet Tracer practice
 
-1. Нарисуй схему, подпиши порты и префиксы. В Staff подключи сервер и PC-Staff к S1, в Lab подключи PC-Lab к S2.
-2. На R1 настрой .1/27 на интерфейсе Staff и .33/28 на интерфейсе Lab. Включи интерфейсы с помощью `no shutdown`. Адресуй хосты вручную по таблице. Server тоже нужен шлюз .1 для ответа клиенту из Lab.
-3. На Server включи HTTP и DNS. Создай A-запись `portal.example.test` на .20, затем пропиши DNS 192.168.70.20 на обеих PC.
-4. С обеих PC проверь шлюз, затем `ping 192.168.70.20`, затем открой `http://portal.example.test`.
-5. На R1 выполни `show ip interface brief`, `show ip route connected`. Сохрани рабочую кампусную схему и конфигурацию в отдельные файлы.
+1. Draw the topology and label interfaces and prefixes. Connect Server and PC-Staff to S1, and PC-Lab to S2.
+2. Configure .1/27 on R1's Staff interface and .33/28 on Lab. Enable both interfaces using `no shutdown`. Address the hosts from the table. Server also needs gateway .1 to reply to Lab.
+3. Enable HTTP and DNS on Server. Add the A record `portal.example.test` pointing to .20, then set both PCs to use 192.168.70.20 as their DNS server.
+4. On each PC, ping its gateway, ping 192.168.70.20, then open `http://portal.example.test`.
+5. Run `show ip interface brief` and `show ip route connected` on R1. Save the configuration and keep a copy of the working topology.
 
-## План приёмки
+## Acceptance checklist
 
-| Проверка | Успех | Если не прошла |
+| Test | Expected | If it fails |
 | --- | --- | --- |
-| Физическая связь | Нужные порты активны | Кабель, номер и состояние порта |
-| Локальный шлюз | Хост получает Echo Reply | IP, маска, интерфейс, LAN |
-| Связь с сервером по IP | Server отвечает из обеих LAN | Connected routes и обратный шлюз |
-| Имя сервера | Имя указывает на .20 | DNS, выбранный сервер, A-запись |
-| HTTP | Страница открывается | Сервис, транспортный порт, URL |
-| Сохранение | После сохранения сеть документирована | Running/startup config, рабочая копия топологии |
+| Physical links | Required ports are active | Cable, port number, and state |
+| Gateway | Local PC receives an Echo Reply | IP, mask, interface, LAN |
+| Server by IP | Server replies to both LANs | Connected routes and server return path |
+| Server by name | Name resolves to .20 | DNS server, A record |
+| HTTP | Page opens | URL, service, port |
+| Saved state | Known-good topology and config are retained | Running/startup config, local lab copy |
 
-Для роста сети фиксируй используемые порты, запас адресов, требуемую пропускную способность и последствия отказа. Не добавляй резервное оборудование, пока не записал, какой отказ оно должно пережить и как будешь это проверять.
+For growth, note available switch ports, unused addresses, bandwidth needs and single points of failure. Identify the failure a redundant device should cover before adding it.
 
-## Сценарий диагностики
+## Fault exercise
 
-В учебной копии убери default gateway у сервера. В Staff страница сохранится, в Lab не откроется. Это указывает не на общий сбой HTTP, а на отсутствие обратного пути сервера. Проверь адреса и шлюз сервера, верни .1, снова проверь обе LAN. Меняй по одному параметру и записывай результаты до и после.
+In a copy of the lab, remove Server's default gateway. The page should continue to open from Staff but fail from Lab. This is not a general HTTP outage. The server cannot return traffic to the remote subnet. Restore .1 and test again from both LANs. Change one variable at a time and record the result before and after.
 
-## Самопроверка
+## Self-check
 
-- Почему первая проверка в Lab - ping .33, а не URL? **Она изолирует базовую локальную связь от DNS и HTTP.**
-- Достаточно ли /28 для 20 интерфейсов Staff? **Нет.** Максимум 14 usable адресов в обычной LAN.
-- Что проверить, если из Staff страница открывается, а из Lab нет даже по IP? **Путь до сервера и обратный маршрут, например шлюз сервера.**
+- Why ping .33 before testing a URL from Lab? **It isolates local connectivity from DNS and HTTP.**
+- Does /28 fit 20 Staff interfaces? **No.** An ordinary /28 can use 14 host addresses.
+- The page works from Staff but Lab cannot reach it by IP. What next? **Check the route to Server and its return path, including the server's gateway.**

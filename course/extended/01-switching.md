@@ -1,15 +1,15 @@
-# 01. VLAN, trunk, Rapid PVST+ и LACP
+# 01. VLANs, trunks, Rapid PVST+ and LACP
 
-## Схема
+## Topology
 
-- S1 и S2 связаны двумя линиями Fa0/1 и Fa0/2. В этой схеме они образуют один Port-channel 1.
-- PC-A подключен к Fa0/10 S1, PC-B к Fa0/10 S2. Оба находятся в VLAN 10 и имеют адреса 10.20.10.10/24 и 10.20.10.11/24.
-- VLAN 20 выделена для второй группы, VLAN 99 для проверок native VLAN. Для первого ping маршрутизатор не нужен.
-- Добавьте третью линию Fa0/3 между S1 и S2 только после проверки, что Port-channel работает. Этот отдельный trunk нужен для наблюдения работы STP.
+- Connect S1 and S2 using Fa0/1 and Fa0/2. These two links form Port-channel 1.
+- PC-A is on S1 Fa0/10 and PC-B is on S2 Fa0/10. Put both in VLAN 10 with addresses 10.20.10.10/24 and 10.20.10.11/24.
+- VLAN 20 is for a second group. VLAN 99 is the native VLAN. The first ping does not require a router.
+- Add a separate link on Fa0/3 only after confirming that Port-channel 1 works. This extra trunk gives STP a redundant path to evaluate.
 
-## Базовая конфигурация
+## Base configuration
 
-На обоих коммутаторах:
+On both switches:
 
 ~~~text
 vlan 10
@@ -36,36 +36,36 @@ interface port-channel 1
  switchport trunk allowed vlan 10,20,99
 ~~~
 
-На S1 задайте корень для трех VLAN:
+On S1, select the primary root for all three VLANs:
 
 ~~~text
 spanning-tree vlan 10,20,99 root primary
 ~~~
 
-На S2 задайте резервный корень:
+On S2, select the secondary root:
 
 ~~~text
 spanning-tree vlan 10,20,99 root secondary
 ~~~
 
-Если симулятор не принимает список в одной строке, задайте VLAN по очереди. Сопоставьте speed, duplex, режим и параметры trunk у портов группы. На двух концах допустимы active/active или active/passive. Passive/passive не начинает обмен.
+If the simulator does not accept the comma-separated VLAN list, configure one VLAN per command. Match member speed, duplex, trunk mode, native VLAN and allowed VLANs across the bundle. Active/active and active/passive can negotiate LACP. Passive/passive does not initiate it.
 
-## Проверка LACP и STP
+## Verify LACP and STP
 
-1. На S1 и S2 выполните show vlan brief, show interfaces trunk и show etherchannel summary. Оба члена должны входить в Po1. На распространенном выводе Cisco метка P возле физического интерфейса означает, что он включен в канал.
-2. С PC-A проверьте ping к PC-B. Отключите только Fa0/1 на S1 командой shutdown, запишите состояние Po1 и повторите ping. После проверки выполните no shutdown. Связь ожидается по второму члену. Измеряйте по факту, а не обещайте нулевую потерю пакетов.
-3. Настройте Fa0/3 как trunk с теми же native и allowed VLAN, но без channel-group. Подключите кабель. Выполните show spanning-tree vlan 10 на обоих концах. В этой двухкоммутаторной петле ожидается один путь от S2 к корню, а второй путь у S2 не пересылает кадры. Какой порт выбран, определите по ролям и стоимости, а не по номеру порта.
-4. PortFast используйте только на портах конечных устройств. BPDU Guard нужен там, где не ожидаются BPDU. Не добавляйте его на Po1 и третий trunk. Root Guard ограничивает появление нового корня через назначенный порт, Loop Guard помогает не переводить некоторые недизайнированные порты в пересылку при потере BPDU. Эти защиты не взаимозаменяемы.
+1. Run show vlan brief, show interfaces trunk and show etherchannel summary on each switch. Both physical links should be bundled under Po1. On common Cisco output, P next to a member means it is bundled.
+2. Ping PC-B from PC-A. Shut down only S1 Fa0/1, record Po1 state and ping again. Restore the port with no shutdown. The second member should carry traffic. Record actual packet loss rather than assuming there will be none.
+3. Configure Fa0/3 as a trunk with the same native and allowed VLANs but no channel-group, then connect it. On both switches run show spanning-tree vlan 10. S2 should have one root path and one path not forwarding for the VLAN. Use the observed roles and path costs rather than assuming which interface wins.
+4. Use PortFast only on ports facing end devices. Use BPDU Guard where BPDUs are not expected, not on Po1 or the extra trunk. Root Guard stops an unexpected switch from becoming root through the protected port. Loop Guard helps prevent a non-designated port from starting to forward after it stops receiving expected BPDUs. The protections do different jobs.
 
-### VTP как дополнительная тема
+### VTP as an optional topic
 
-VTP синхронизирует записи базы VLAN, а trunk переносит кадры. Это разные задачи. В этой лаборатории VLAN создаются вручную. На поддерживаемой модели show vtp status позволяет проверить версию, режим, домен и revision. Режим transparent сохраняет локальное управление VLAN, а пересылка объявлений зависит от версии и платформы. Если изучаете server/client, делайте это в отдельной копии с собственным доменом и не подключайте ее к чужим коммутаторам.
+VTP distributes VLAN database information. A trunk carries frames. In this lab you create VLANs by hand. If supported, show vtp status displays version, mode, domain and revision. Transparent mode keeps VLAN management local. Whether a transparent switch forwards VTP advertisements depends on the version and platform. Experiment with server and client modes only in a separate copy with its own domain and no connection to other networks.
 
-## DHCP и защита порта
+## DHCP and port protection
 
-На отдельном S3 разместите клиент на Fa0/10 и доверенный учебный DHCP-сервер на Fa0/24, оба в VLAN 10. На сервере задайте 10.20.10.2/24 и пул, например 10.20.10.100-10.20.10.150. Укажите только существующий шлюз. Если сидите в одной VLAN и проверяете только выдачу адреса, маршрутизация не требуется.
+On a separate S3, use Fa0/10 for a client and Fa0/24 for the authorized lab DHCP server, both in VLAN 10. Give the server 10.20.10.2/24 and a pool, for example 10.20.10.100-10.20.10.150. Configure a default gateway only if it exists. A lease test within one VLAN does not need routing.
 
-На поддерживаемой модели настройте:
+On a supported model:
 
 ~~~text
 ip dhcp snooping
@@ -76,17 +76,17 @@ interface fa0/10
  no ip dhcp snooping trust
 ~~~
 
-Проверьте show ip dhcp snooping и show ip dhcp snooping binding. Переведите клиент в DHCP, запишите выданный адрес и дождитесь записи о привязке на поддерживаемой модели. Если аренда не выдается, сначала проверьте VLAN, пул, доверенный порт и обработку Option 82 на учебном сервере. Не доверяйте всем портам для устранения симптома. Для сервера в другой подсети добавьте ip helper-address на интерфейсе шлюза клиентской VLAN и проверьте обратный маршрут к подсети клиентов.
+Run show ip dhcp snooping and show ip dhcp snooping binding. Enable DHCP on the client and record the assigned address and binding if supported. If leasing fails, check the VLAN, pool, trusted port and the DHCP server's treatment of Option 82. Do not trust every port to make the symptom go away. If the server is in a different subnet, configure ip helper-address on the gateway interface for the client VLAN and verify the return path.
 
-### 802.1X и AAA
+### 802.1X and AAA
 
-AAA отвечает на три разных вопроса: кто вошел, что разрешено и какие действия записаны. Для доступа к устройству через SSH AAA-клиент проверяет администратора через локальную базу или сервер. Для 802.1X клиент выступает как supplicant, коммутатор как authenticator, сервер обычно RADIUS. Клиент взаимодействует с коммутатором через EAPOL.
+AAA separates authentication, authorization and accounting. An AAA client can authenticate a device administrator through a local user database or a central server. For 802.1X access, an end device is the supplicant, the switch is the authenticator, and the authentication server commonly uses RADIUS. The client and switch exchange EAPOL.
 
-Для отдельного стенда с RADIUS и реальным supplicant план проверки такой:
+Use this plan on an isolated lab with RADIUS and a suitable supplicant:
 
-1. Убедитесь, что доступ к консоли сохраняется. Не меняйте удаленный способ входа без проверенного резервного доступа.
-2. На поддерживаемой модели создайте профиль RADIUS с отдельным учебным секретом и определите политику 802.1X на одном клиентском порту. Названия команд для legacy IOS и IOS XE отличаются.
-3. Подключите настроенный клиент и проверьте состояние сессии через show authentication sessions interface <порт> details или show access-session interface <порт> details по документации платформы. Сопоставьте статус с журналом RADIUS. Отдельно проверьте обычный клиент без выданных ему учетных данных. Он не должен получить доступ по политике, которая требует успешной аутентификации.
-4. Если Packet Tracer не дает собрать весь путь supplicant → authenticator → RADIUS, нарисуйте последовательность и отметьте фактическую авторизацию как НЕ ПРОВЕРЕНО.
+1. Verify console access first. Do not replace a working remote login method without confirming backup access.
+2. Create a RADIUS profile using a dedicated lab secret and apply an 802.1X policy to one client port. Legacy IOS and IOS XE can use different commands.
+3. Connect the configured client. Use show authentication sessions interface <port> details or show access-session interface <port> details as appropriate, and compare the session with RADIUS logs. Check that an ordinary client without credentials does not get access when the policy requires successful authentication.
+4. If Packet Tracer cannot model the full supplicant, authenticator and RADIUS interaction, draw the exchanges and mark authorization NOT VERIFIED.
 
-Справочники Cisco: [LACP EtherChannel](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/etherchannels.html), [DHCP snooping](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-host-configuration-protocol-dhcp-dhcpv6/217055-operate-and-troubleshoot-dhcp-snooping.html), [пример руководства по 802.1X](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_8021x/configuration/xe-3se/3650/sec-user-8021x-xe-3se-3650-book.pdf).
+Cisco references: [LACP EtherChannel](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/etherchannels.html), [DHCP snooping](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-host-configuration-protocol-dhcp-dhcpv6/217055-operate-and-troubleshoot-dhcp-snooping.html) and [802.1X configuration guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_8021x/configuration/xe-3se/3650/sec-user-8021x-xe-3se-3650-book.pdf).

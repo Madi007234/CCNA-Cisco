@@ -1,44 +1,44 @@
 # 15. Application Layer
 
-**Цель:** представить путь от настройки IP и поиска DNS до HTTP-ответа, а также проверить каждый шаг отдельно.
+**Goal:** Trace a service request from IP configuration and name lookup to the HTTP response.
 
-## Услуга и протокол
+## Service and protocol
 
-В модели TCP/IP прикладной уровень охватывает функции, которые OSI делит между Application, Presentation и Session. Протокол определяет обмен сообщениями, сервис выполняет задачу. Например, HTTP описывает обмен запросами, а веб-приложение решает, что вернуть.
+The TCP/IP Application Layer covers functions that OSI separates into Application, Presentation, and Session. A protocol sets rules for the messages. A service uses them to do a job. HTTP sets the request and response format, while a web application decides what to return.
 
-| Протокол | Для чего | Пример порта |
+| Protocol | Use | Common ports |
 | --- | --- | --- |
-| DHCPv4 | IP-настройки клиента и аренда адреса | UDP 67 на сервере, UDP 68 на клиенте |
-| DNS | Имена и ресурсные записи | UDP/TCP 53 |
-| HTTP | Веб-запросы и ответы | TCP 80 в типичных учебных схемах |
-| HTTPS | HTTP, защищённый TLS | TCP 443 для HTTP/1.1 и HTTP/2, HTTP/3 использует QUIC поверх UDP |
-| SMTP | Приём или передача исходящей почты | TCP 25 между серверами |
-| IMAP | Работа с почтой, хранящейся на сервере | TCP 143, часто защищённый вариант 993 |
+| DHCPv4 | Client IP configuration and leases | UDP 67 server, UDP 68 client |
+| DNS | Names and resource records | UDP or TCP 53 |
+| HTTP | Web requests and responses | TCP 80 in this lab |
+| HTTPS | HTTP protected by TLS | TCP 443 with HTTP/1.1 or HTTP/2, UDP with HTTP/3 over QUIC |
+| SMTP | Mail submission or relay | TCP 25 for server-to-server relay |
+| IMAP | Access to mail kept on a server | TCP 143, or 993 with implicit TLS |
 
-Порт по умолчанию - соглашение. Он не доказывает, что на нём запущен нужный сервис. P2P-архитектура позволяет узлу выступать как клиентом, так и поставщиком данных, в отличие от фиксированных ролей типичной client-server схемы.
+Default ports are conventions, not proof that a particular service is running. In peer-to-peer systems, a node may both request and provide resources. In a typical client-server exchange, each side has a defined role.
 
-## Пример: lab.example.test
+## Example: lab.example.test
 
-1. DHCPv4 проходит Discover, Offer, Request, ACK (DORA) для получения первой аренды. DHCP может предложить маску, адрес шлюза и DNS-сервера.
-2. Клиент запрашивает у настроенного DNS запись A или AAAA для `lab.example.test`. A возвращает IPv4, AAAA возвращает IPv6.
-3. Получив IP, клиент открывает транспортное соединение или сеанс. Для HTTPS проверяется идентичность сервера по сертификату.
-4. Веб-сервер отвечает. `200` означает успешный HTTP-запрос, `404` говорит об отсутствии ресурса, а не об обрыве сети.
+1. A DHCPv4 client normally uses Discover, Offer, Request, and ACK (DORA) for its first lease. DHCP can also provide a subnet mask, gateway and DNS address.
+2. The client asks DNS for an A or AAAA record for `lab.example.test`. A returns IPv4 and AAAA returns IPv6.
+3. With an address, the client starts a transport session. HTTPS verifies the server identity using its certificate.
+4. The server sends an application response. HTTP 200 indicates successful handling. HTTP 404 means the requested resource was not found in that context, not that the network is down.
 
-## Практика в Packet Tracer
+## Packet Tracer practice
 
-1. В одном учебном сегменте включи DHCP, DNS и HTTP на Server. Выбери статический адрес сервера, например 192.168.40.2/24, и не выделяй его в DHCP pool. Добавь DNS-запись `lab.example.test` со значением 192.168.40.2.
-2. На клиенте включи DHCP, проверь адрес и DNS в `ipconfig /all` или в окне IP Configuration. Открой `http://192.168.40.2` и `http://lab.example.test`.
-3. Отключи DNS только в учебной схеме и сравни результат после очистки состояния клиента или с другим именем. Кэшированное имя может продолжить работать.
-4. Если эмулятор показывает DNS и HTTP в Simulation Mode, найди запрос имени, затем HTTP-запрос на найденный IP.
+1. In one lab LAN, enable DHCP, DNS, and HTTP on Server. Give it a static address such as 192.168.40.2/24 and exclude it from the DHCP pool. Add the A record `lab.example.test` pointing to 192.168.40.2.
+2. Enable DHCP on the PC. Confirm the address and DNS settings in `ipconfig /all` or IP Configuration. Open `http://192.168.40.2` and `http://lab.example.test`.
+3. Disable DNS in the lab and compare results using a fresh client or a different name. A cached answer can keep the first hostname working.
+4. If DNS and HTTP events are available in Simulation Mode, find the name query and then the HTTP request to the address it returned.
 
-## Как искать причину
+## Troubleshooting
 
-- Клиент без правильного адреса: начни с DHCP, а не с HTTP. Между сегментами DHCPv4 обычно требует relay.
-- IP открывается, имя нет: проверь DNS-сервер, запись и кэш. Если DNS вернул ожидаемый IP, проверяй следующий шаг.
-- Имя разрешается, но открытие зависает: проверь, отвечает ли транспорт на конкретном порту и включён ли сервис.
+- **No valid IP settings:** Check DHCP before HTTP. Across LANs, DHCPv4 commonly needs a relay.
+- **IP works but name fails:** Check the DNS server, record, and cache.
+- **DNS returns the expected result but the page hangs:** Check the service listener, transport port, and server response.
 
-## Самопроверка
+## Self-check
 
-- Даёт ли DNS запись AAAA с адресом IPv4? **Нет, AAAA содержит IPv6.**
-- Где в DORA сервер подтверждает выдачу? **В ACK.**
-- Сервер вернул 404. О чём это говорит? **Запрос дошёл до HTTP-сервера, но такой ресурс в этом контексте не найден.**
+- Does AAAA return IPv4? **No, it returns IPv6.**
+- Which DORA message confirms a lease? **ACK.**
+- Does HTTP 404 prove that the host is down? **No.** The HTTP server replied, but it did not find the resource.

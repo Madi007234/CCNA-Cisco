@@ -1,23 +1,23 @@
 # 10. Basic Router Configuration
 
-**Цель:** настроить два интерфейса Cisco IOS, проверить connected routes и объяснить, что сохраняется после перезагрузки.
+**Goal:** Configure two Cisco IOS interfaces, verify connected routes, and know what survives a reload.
 
-## От схемы к настройке
+## From a diagram to a configuration
 
-Маршрутизатор R1 соединяет два разных сегмента. Порт коммутатора пересылает кадры внутри сегмента. Интерфейс маршрутизатора служит границей между сегментами и имеет адрес из своего префикса.
+R1 connects two different LANs. A switch forwards frames within each LAN. Each router interface is a boundary between networks and has an address in its own prefix.
 
-| Устройство | Интерфейс | IPv4 | Маска | Default gateway |
+| Device | Interface | IPv4 address | Mask | Default gateway |
 | --- | --- | --- | --- | --- |
-| R1 | G0/0 | 192.168.10.1 | 255.255.255.0 | Не нужен для этой схемы |
-| R1 | G0/1 | 192.168.20.1 | 255.255.255.0 | Не нужен для этой схемы |
+| R1 | G0/0 | 192.168.10.1 | 255.255.255.0 | Not needed in this lab |
+| R1 | G0/1 | 192.168.20.1 | 255.255.255.0 | Not needed in this lab |
 | PC-A | NIC | 192.168.10.10 | 255.255.255.0 | 192.168.10.1 |
 | PC-B | NIC | 192.168.20.10 | 255.255.255.0 | 192.168.20.1 |
 
-Имена интерфейсов зависят от модели. Если на маршрутизаторе есть G0/0/0 и G0/0/1, используй их вместо имён из таблицы.
+Interface names depend on the model. If the router has G0/0/0 and G0/0/1, substitute those names.
 
-## Конфигурация
+## IOS configuration
 
-Переход в privileged EXEC выполняет `enable`, в global configuration - `configure terminal`. Внутри интерфейса адрес и состояние задаются отдельно.
+Use `enable` for privileged EXEC mode and `configure terminal` for global configuration mode. An interface's address and administrative state are separate settings.
 
 ```text
 enable
@@ -38,24 +38,24 @@ show ip route connected
 copy running-config startup-config
 ```
 
-`running-config` - активная конфигурация. `startup-config` используется при загрузке. Изменения начинают работать до сохранения. Команда `description` помогает человеку читать конфигурацию, но не меняет пересылку.
+The running configuration is active now. IOS reads the startup configuration at boot. A change can start working before you save it. The description helps people identify the interface, but it does not affect forwarding.
 
-## Практика в Packet Tracer
+## Packet Tracer practice
 
-1. Собери PC-A - S1 - R1 - S2 - PC-B. Интерфейсы R1 должны подключаться к разным сегментам.
-2. Настрой адреса и шлюзы. С PC-A проверь `ping 192.168.10.1`, затем `ping 192.168.20.10`. Первый запрос может потеряться, пока разрешается MAC-адрес, поэтому повтори проверку.
-3. На R1 проверь оба адреса и состояние `up/up`. В таблице маршрутов найди две записи `C` для сегментов и записи `L` для адресов самого R1.
-4. На PC-B временно убери default gateway. Проверь, что PC-B по-прежнему может связаться с ближним интерфейсом, но ответ PC-A из другой сети не уйдёт. Верни шлюз.
-5. Сравни начало `show running-config` и `show startup-config` после сохранения.
+1. Build PC-A - S1 - R1 - S2 - PC-B. The R1 interfaces must face different LANs.
+2. Configure addresses and gateways. From PC-A, ping `192.168.10.1`, then `192.168.20.10`. If the first probe times out while ARP resolves the next hop, repeat the test.
+3. On R1, confirm both addresses and `up/up` state. In the full route table, find two `C` entries for the LANs and `L` entries for the router's own addresses.
+4. Remove PC-B's default gateway temporarily. PC-B should still reach R1 on its own LAN, but it cannot return traffic to PC-A on the other LAN. Restore the gateway.
+5. Save the configuration and compare `show running-config` with `show startup-config`.
 
-## Диагностика
+## Troubleshooting
 
-- `administratively down`: проверь наличие `no shutdown`.
-- `down/down` без слова `administratively`: проверь кабель, физический порт и состояние устройства на другой стороне.
-- Шлюз отвечает, удалённый хост нет: проверь маски и обратный путь. В нашем примере отдельные статические маршруты не нужны, обе сети подключены прямо к R1.
+- **Administratively down:** Check whether the interface is shut down.
+- **Down/down without "administratively":** Check the cable, selected port, and peer interface.
+- **Gateway replies but the remote host does not:** Check masks and the return path. R1 needs no static routes for its two directly connected LANs.
 
-## Самопроверка
+## Self-check
 
-1. Можно ли поставить шлюз PC-A равным 192.168.20.1? **Нет.** Его первый hop находится в локальной сети 192.168.10.0/24.
-2. Что получится, если пропустить сохранение? **Пакеты могут идти сейчас, но после перезагрузки изменения потеряются.**
-3. Чем `C` отличается от `L`? **`C` описывает подключённую сеть. `L` описывает IP самого интерфейса.**
+1. Can PC-A use 192.168.20.1 as its gateway? **No.** Its first hop must be on 192.168.10.0/24.
+2. What happens if you skip saving? **Traffic may work now, but the changes can be lost after a reload.**
+3. How do `C` and `L` differ? **`C` describes a connected prefix. `L` describes an address on the router itself.**

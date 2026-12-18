@@ -1,28 +1,28 @@
 # 11 Network Design
 
-**Результат:** спроектировать небольшой кампус с разделением ролей, понятными доменами отказа и критериями приёмки.
+**Outcome:** design a small campus with clear device roles, explicit failure domains, and acceptance criteria.
 
-### Иерархия и границы
+### Hierarchy and failure domains
 
-Access подключает конечные устройства, distribution агрегирует access и часто применяет политики, core обеспечивает быстрый транспорт между крупными блоками. В небольшом кампусе distribution и core могут совмещаться. Это называется collapsed core. Дублирование устройств без независимых путей и питания оставляет общую точку отказа.
+Access connects endpoints. Distribution aggregates access and often enforces policy. Core provides high-speed transport between major blocks. In a small campus, distribution and core may share a collapsed-core layer. Duplicating devices without independent links and power can leave a single point of failure.
 
-### Разбор
+### Worked example
 
-В двух корпусах 80 учебных устройств и 30 сотрудников, плюс изолированный Wi-Fi для гостей. Дай студентам и сотрудникам разные VLAN, а гостям отдельный сегмент с контролируемым выходом. Для 80 хостов минимум /25 с 126 обычными адресами, для 30 хостов /27 даёт 30 обычных адресов, но один нужен шлюзу. Поэтому выбирай /26 для 30 клиентских адресов и шлюза, если они в одной подсети. При выделении адресов оставь запас для роста.
+Two buildings serve 80 classroom devices, 30 staff devices, and isolated guest Wi-Fi. Give students and staff separate VLANs and use a dedicated guest segment with controlled egress. A /25 has 126 conventional host addresses and can cover 80 endpoints. A /27 has 30 conventional host addresses but one is needed for the gateway. Use /26 for 30 client addresses plus a gateway and leave room for growth.
 
-| Что фиксировать | Пример критерия |
+| Requirement | Example acceptance criterion |
 |---|---|
-| Сегментация | Гость не достигает сети управления |
-| Отказоустойчивость | Изоляция одного линка не лишает корпус всех путей |
-| Адресация | Подсети не пересекаются и покрывают расчётную ёмкость |
-| Управляемость | Инвентаризация портов и доступна обратимая конфигурация |
+| Segmentation | Guests cannot reach the management network |
+| Resilience | Isolating one link does not remove all paths for a building |
+| Addressing | Subnets do not overlap and meet the capacity estimate |
+| Operations | Ports are documented and configuration can be rolled back |
 
-### Проверка
+### Verify
 
-Привяжи требования к наблюдаемым тестам. Команды `show vlan brief`, `show interfaces trunk`, `show spanning-tree`, `show etherchannel summary` помогают проверить состояние разных уровней. В L2-топологии дополнительный физический путь без согласованной защиты от петель может сделать сеть хуже.
+Connect requirements to observable checks. `show vlan brief`, `show interfaces trunk`, `show spanning-tree`, and `show etherchannel summary` provide evidence at different parts of the design. Adding a redundant Layer 2 cable without loop prevention can make availability worse.
 
-### Практика
+### Practice
 
-Нарисуй вариант с двумя линиями uplink, отдельно обозначь маршрутизируемые и коммутируемые границы. Для каждой отказоустойчивой детали запиши сценарий отказа и ожидаемое изменение без потери управления.
+Draw a two-uplink campus and label the switched and routed boundaries. For each resilience choice, name a planned failure and describe what should change while management is still reachable.
 
-**Самопроверка:** количество кабелей само по себе не гарантирует независимость. Примени критерии к общим портам, шасси, питанию и трассе.
+**Self-check:** Two cables do not guarantee independence. Look for shared ports, chassis, power, and physical cable routes.

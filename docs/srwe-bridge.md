@@ -1,73 +1,73 @@
-# SRWE: от коммутатора до Wi-Fi и резервного маршрута
+# SRWE: from switching to Wi-Fi and backup routing
 
-Эта памятка связывает настройку сети в Packet Tracer с темами CCNA: сегментацией, беспроводным доступом, адресацией и выбором маршрута. Используй её вместе с [официальным перечнем тем CCNA 200-301 от Cisco](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf).
+This guide connects Packet Tracer practice to CCNA topics: segmentation, wireless access, addressing, and route selection. Use it with [Cisco's official CCNA 200-301 exam topics](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf).
 
-## 1. WLAN: как клиент попадает в правильную сеть
+## 1. WLAN: place clients on the intended network
 
-**SSID** - имя, которое клиент видит при выборе беспроводной сети. **AP** обслуживает радиосвязь с клиентами. Автономный AP настраивают отдельно. В контроллерной архитектуре **WLC** централизованно назначает настройки AP и WLAN, а AP всё равно предоставляет сам радиодоступ. В зависимости от режима трафик клиента может идти через контроллер или выходить в локальную сеть на AP. Не делай вывод о пути трафика только по наличию WLC.
+An **SSID** is the network name a client selects. An **AP** provides the radio connection. Configure an autonomous AP individually. In a controller-based architecture, a **WLC** manages AP and WLAN settings centrally, while the AP still provides radio access. Depending on the deployment, client traffic may pass through the controller or be switched locally at the AP. The presence of a WLC alone does not tell you which path it takes.
 
-В учебной сети разведи `Staff` и `Guest` по разным VLAN. Доступ определяется тем, куда привязан SSID, как выдан адрес и какие правила есть на границе VLAN. Имя `Guest` само по себе ничего не изолирует. Гостям обычно разрешают нужные службы и выход наружу, но закрывают доступ к внутренним ресурсам, включая управление оборудованием. В корпоративной сети можно использовать 802.1X с сервером RADIUS и индивидуальными учётными данными.
+Put `Staff` and `Guest` in different VLANs. Access depends on the SSID-to-VLAN mapping, client addressing, and the rules between networks. Naming a network `Guest` does not isolate it. A guest network normally allows essential services and internet access while restricting internal resources, including device management. An enterprise WLAN can use 802.1X with RADIUS and individual credentials.
 
-| Настройка | Что важно помнить |
+| Setting | What to remember |
 |---|---|
-| WPA2-Personal | Общий пароль PSK. Подходит для небольшой учебной сети, но нельзя отозвать доступ одного клиента без дополнительных мер. |
-| WPA3-Personal | SAE вместо классического механизма PSK. Для работы нужны совместимые AP и клиенты. |
-| WPA2/WPA3-Enterprise | Обычно 802.1X, EAP и RADIUS. Пользователи или устройства аутентифицируются отдельно. |
-| Гостевой SSID | Выбери отдельную VLAN и проверь изоляцию трафика. Портал и пароль Wi-Fi решают другие задачи. |
+| WPA2-Personal | Uses a shared pre-shared key (PSK). Convenient in a small lab, but removing one client's access requires additional controls. |
+| WPA3-Personal | Uses SAE rather than the traditional WPA2-Personal PSK exchange. Both the AP and client must support it. |
+| WPA2/WPA3-Enterprise | Generally uses 802.1X, EAP, and RADIUS. Users or devices authenticate individually. |
+| Guest SSID | Assign a dedicated VLAN and test isolation. A captive portal and a Wi-Fi password serve different purposes. |
 
-## 2. Native VLAN, DTP и управление
+## 2. Native VLAN, DTP, and device management
 
-- На типичном trunk 802.1Q кадры native VLAN передаются без тега, если не включено специальное тегирование native VLAN. Настройки двух сторон должны совпадать.
-- На access-порте явно укажи access-режим и нужную VLAN. На trunk явно задай режим, список допустимых VLAN и одинаковую native VLAN.
-- DTP - механизм переговоров между некоторыми коммутаторами Cisco. Не рассчитывай на DTP на роутере, AP или устройстве другого производителя. Если платформа поддерживает `switchport nonegotiate`, на статическом trunk можно отключить отправку DTP. Команда не заменяет ручную настройку режима порта.
-- Управление вынеси в отдельную VLAN, например VLAN 99. Не используй её как гостевую или native VLAN. Управление по SSH должно быть доступно только с доверенной стороны. Убедись, что SVI имеет подходящий IP-адрес, VLAN существует и есть активный порт или trunk для неё.
+- On a typical 802.1Q trunk, native VLAN frames are untagged unless native VLAN tagging is explicitly enabled. Match the settings on both ends.
+- Set access mode and the correct VLAN explicitly on access ports. On trunk ports, configure trunk mode, the allowed VLANs, and a matching native VLAN.
+- DTP negotiates trunking on some Cisco switches. Do not rely on it when connecting a router, AP, or non-Cisco device. Where supported, `switchport nonegotiate` disables DTP transmission on a static trunk. It does not replace manual port-mode configuration.
+- Use a separate management VLAN, such as VLAN 99. Do not reuse it for guest traffic or as the native VLAN. Restrict SSH management to the trusted side. Verify that the SVI has the correct IP address, that the VLAN exists, and that an active port or trunk carries it.
 
-## 3. DHCPv4, DHCPv6 и SLAAC
+## 3. DHCPv4, DHCPv6, and SLAAC
 
-- DHCPv4 выдаёт адрес, маску и обычно шлюз и DNS. Если сервер в другой подсети, relay на интерфейсе клиентской сети передаёт DHCP-запросы серверу. На поддерживаемом IOS интерфейсе IPv4 обычно указывают `ip helper-address`.
-- SLAAC позволяет клиенту сформировать IPv6-адрес из префикса, объявленного маршрутизатором в Router Advertisement (RA). Для обычной LAN используй /64. Шлюз по умолчанию IPv6 клиент получает из RA, а не из DHCPv6.
-- Stateless DHCPv6 может дополнить SLAAC, например выдать DNS. Stateful DHCPv6 может назначить IPv6-адрес клиенту. Для выбора поведения клиент учитывает флаги RA и настройки ОС. Даже со stateful DHCPv6 не убирай RA, если клиентам нужен шлюз по умолчанию.
-- Проверяй адрес, длину префикса, шлюз и DNS отдельно. Успешный ping по IP не подтверждает, что разрешение имён работает.
+- DHCPv4 issues an address and subnet mask, usually with a default gateway and DNS settings. If the server is in another subnet, a relay on the client-facing interface forwards DHCP requests. A supported IPv4 IOS interface commonly uses `ip helper-address`.
+- SLAAC lets an IPv6 client create an address from a prefix advertised by a router in a Router Advertisement (RA). Use /64 on a typical LAN. IPv6 clients learn the default gateway from RAs, not from DHCPv6.
+- Stateless DHCPv6 can provide additional settings such as DNS alongside SLAAC. Stateful DHCPv6 can assign an address. Client behavior depends on RA flags and operating system settings. Keep RAs available if the client needs a default gateway, even with stateful DHCPv6.
+- Check the address, prefix length, gateway, and DNS separately. A successful ping by IP does not verify name resolution.
 
-## 4. Статические маршруты и доступность
+## 4. Static routes and high availability
 
-Статический маршрут задаёт сеть назначения и следующий переход или выходной интерфейс. Default route применяется, когда более точного маршрута нет. Для IPv4 это `0.0.0.0/0`, для IPv6 - `::/0`. Для одного адреса используй /32 в IPv4 или /128 в IPv6.
+A static route specifies a destination network and a next hop or exit interface. A default route is used when no more specific route matches. Use `0.0.0.0/0` for IPv4 and `::/0` for IPv6. A single-host route uses /32 in IPv4 or /128 in IPv6.
 
-Сначала выбирается наиболее длинный совпадающий префикс. Административная дистанция помогает выбрать источник маршрута для одного и того же префикса. **Floating static route** - резервная статика с более высокой административной дистанцией, чем у основного маршрута к той же сети. При исчезновении основной записи резервная может попасть в таблицу, если её next hop достижим. Статика без отслеживания не заметит любую удалённую поломку, если ближайший интерфейс и путь к next hop остались активны.
+Forwarding chooses the longest matching prefix. Administrative distance helps choose between route sources for the same prefix. A **floating static route** has a higher administrative distance than the primary route for that prefix. If the primary route disappears, the backup can enter the table if its next hop is reachable. Without tracking, a static route may not detect a downstream fault while the local interface and path to its next hop are still up.
 
-**HA** - не одна команда. Резервный маршрут защищает путь, а протокол первого перехода, например HSRP, защищает шлюз клиента, предоставляя общий виртуальный IP. Дублированный trunk сам по себе не заменяет STP или корректно собранный EtherChannel. Проверяй запасной путь, доступность общего шлюза и восстановление после возврата основного устройства отдельно.
+**High availability (HA)** covers more than one failure. A backup route protects a path. A first-hop redundancy protocol such as HSRP protects the client gateway by providing a shared virtual IP. Duplicate trunk links do not replace STP or a correctly configured EtherChannel. Test backup forwarding, virtual gateway availability, and recovery after the primary device returns separately.
 
-## 5. Практика в Packet Tracer
+## 5. Packet Tracer practice
 
-Задачи независимые. Сохраняй результат команды и ожидаемое наблюдение. Если образ устройства не предлагает настройку WPA3, RADIUS, DHCPv6 или HSRP, явно пометь «не проверено в симуляторе». Не подменяй проверку безопасности простым ping и не выдавай расчётный результат за замер.
+The labs are independent. Save both your command output and the expected result. If your device model lacks WPA3, RADIUS, DHCPv6, or HSRP support, mark that item **not verified in the simulator**. A ping is not a complete access-policy test, and an expected result is not a measurement.
 
-### Лаба 1. Wi-Fi для сотрудников и гостей
+### Lab 1. Staff and guest Wi-Fi
 
-**Схема:** два клиента Wi-Fi, AP и WLC либо два настроенных AP, один коммутатор, маршрутизатор и сервер.
+**Topology:** two wireless clients, an AP with a WLC or two separately configured APs, one switch, a router, and a server.
 
-1. Создай Staff VLAN 10 (`10.10.10.0/24`), Guest VLAN 20 (`10.10.20.0/24`) и Management VLAN 99 (`10.10.99.0/24`).
-2. Привяжи SSID к своим VLAN и настрой адресацию. Там, где конкретная модель AP и режим требуют trunk, задай его статически. Сделай неиспользуемую VLAN 999 native на trunk с обеих сторон.
-3. Установи поддерживаемый режим защиты, например WPA2-Personal с разными учебными паролями. Сравни принцип работы с 802.1X на схеме. Не называй WPA2-Personal эквивалентом Enterprise.
-4. Разреши гостю доступ к отдельному тестовому ресурсу, но закрой доступ к внутреннему Staff-серверу и Management VLAN.
+1. Create Staff VLAN 10 (`10.10.10.0/24`), Guest VLAN 20 (`10.10.20.0/24`), and Management VLAN 99 (`10.10.99.0/24`).
+2. Map each SSID to its VLAN and configure addressing. Where the AP model and mode require a trunk, configure it statically. Use unused VLAN 999 as the native VLAN on both ends.
+3. Select a supported security mode, such as WPA2-Personal with separate lab passwords. Compare it with 802.1X on your diagram. WPA2-Personal is not equivalent to Enterprise.
+4. Allow the guest to reach a separate test resource. Block guest access to the internal Staff server and the Management VLAN.
 
-**Проверка:** клиент Staff получает адрес `10.10.10.x`, клиент Guest - `10.10.20.x`. Staff открывает назначенный внутренний ресурс. Guest открывает разрешённый ресурс, но не открывает внутренний. На коммутаторе проверь `show vlan brief` и `show interfaces trunk`. Если кадры теряются, проверь привязку SSID и VLAN, шлюз и затем правила доступа.
+**Verify:** Staff gets a `10.10.10.x` address and Guest gets a `10.10.20.x` address. Staff can open the assigned internal resource. Guest can open the allowed resource but not the internal one. On the switch, check `show vlan brief` and `show interfaces trunk`. If a test fails, check the SSID mapping, VLAN, and gateway before inspecting the access rules.
 
-### Лаба 2. Два стека, один клиентский сегмент
+### Lab 2. Two IP stacks on one client segment
 
-**Схема:** маршрутизатор, коммутатор, клиент и сервер DHCPv4 в другой подсети.
+**Topology:** one router, one switch, one client, and a DHCPv4 server in a different subnet.
 
-1. Используй клиентскую сеть `172.16.30.0/24` и IPv6-префикс `2001:db8:30::/64`. Настрой маршрутизацию до серверной сети и DHCPv4 relay на стороне клиентов.
-2. Включи IPv6-маршрутизацию и RA со стороны клиентской сети. Клиент сначала получает глобальный IPv6-адрес через SLAAC.
-3. Если модель поддерживает DHCPv6, сравни SLAAC со stateless DHCPv6 для DNS. Если это недоступно, покажи SLAAC и разметь на схеме, какие настройки добавил бы DHCPv6.
+1. Use `172.16.30.0/24` and `2001:db8:30::/64` for the client network. Configure routing to the server network and DHCPv4 relay on the client-facing interface.
+2. Enable IPv6 routing and RAs on the client side. Let the client obtain a global IPv6 address using SLAAC.
+3. If your device model supports DHCPv6, compare SLAAC alone with SLAAC plus stateless DHCPv6 for DNS. Otherwise, demonstrate SLAAC and annotate which settings DHCPv6 would add.
 
-**Проверка:** клиент имеет ожидаемый IPv4-адрес из пула, глобальный IPv6-адрес из /64 и два соответствующих шлюза. Проверь `ipconfig /all` на ПК, `show ip interface brief` и `show ipv6 interface` на маршрутизаторе. Отдельно проверь IPv4/IPv6-доступ к соседу и DNS, если он настроен. В Simulation Mode сравни обмен DHCPv4 и сообщения RS/RA для IPv6, если выбранная версия их отображает.
+**Verify:** The client has a lease from the expected IPv4 pool, a global IPv6 address within the /64, and a default gateway for each stack. Check `ipconfig /all` on the PC, plus `show ip interface brief` and `show ipv6 interface` on the router. Test IPv4 and IPv6 reachability and DNS, if configured. In Simulation Mode, compare DHCPv4 exchanges with IPv6 RS and RA messages if your version shows them.
 
-### Лаба 3. Резервный путь IPv4 и IPv6
+### Lab 3. Backup paths for IPv4 and IPv6
 
-**Схема:** R1 подключён к R2 и R3, оба пути ведут к R4, за R4 серверная LAN. Клиент за R1 использует двойной стек.
+**Topology:** R1 connects to R2 and R3. Both routes lead to R4, with a server LAN behind R4. The client behind R1 uses dual stack.
 
-1. За R4 используй сети `192.0.2.0/24` и `2001:db8:40::/64`. На R1 настрой статику к обеим сетям через R2. Добавь вторые маршруты через R3 к тем же префиксам с дистанцией 20. Для IPv6 используй явно достижимый глобальный next hop или, если указываешь link-local адрес, добавь выходной интерфейс.
-2. Обеспечь обратные маршруты к клиенту через R2 и R3. Не меняй настройки клиента при переключении.
-3. Сначала сохрани таблицы маршрутов и traceroute. Отключи интерфейс R1 в сторону R2 и повтори проверку. Верни интерфейс и убедись, что основной путь снова выбран.
+1. Use `192.0.2.0/24` and `2001:db8:40::/64` behind R4. On R1, add primary static routes to both networks via R2. Add backup routes for the same prefixes through R3 with administrative distance 20. For IPv6, use a reachable global next hop, or specify the exit interface when using a link-local next hop.
+2. Configure return routes to the client through R2 and R3. Do not change the client settings during failover.
+3. Save the route table and traceroute before the change. Shut down R1's interface toward R2 and repeat both checks. Re-enable the interface and confirm the primary path returns.
 
-**Проверка:** `show ip route static` и `show ipv6 route static` показывают активный next hop через R2, затем через R3, затем снова через R2. После переключения запрос к серверу проходит в обоих стеках. Если сеть не работает, проверь маршрут обратно. В качестве отдельной проверки доступности шлюза на поддерживаемых моделях сравни состояние HSRP командой `show standby brief`. Резервирование маршрута в этой лабе не заменяет такую проверку.
+**Verify:** `show ip route static` and `show ipv6 route static` show the active next hop move from R2 to R3 and then back to R2. The client reaches the server over both stacks after failover. If not, check the return path. If your device supports HSRP, use `show standby brief` in a separate gateway-redundancy check. This lab demonstrates path redundancy, not gateway redundancy.

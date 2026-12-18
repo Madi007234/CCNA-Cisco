@@ -33,6 +33,22 @@ On R2, use Router ID `2.2.2.2`, the same transit prefix, and LAN `10.10.2.0 0.0.
 3. On R1, `show ip route 10.10.2.0` identifies OSPF and next hop 10.0.12.2.
 4. On R1, try `ping 10.10.2.1 source 10.10.1.1`. If your image does not accept this form, use extended ping and enter the source address when prompted.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Enable area 0 on transit"]
+    B["Exchange Hello"]
+    C["Reach FULL"]
+    D["Learn remote LAN"]
+    E["Send test traffic"]
+    A --> B --> C --> D --> E
+```
+
+With G0/1 active and in area 0 on both routers, the two transit interfaces can exchange Hello messages. The LAN interfaces remain passive while their connected prefixes are advertised. R1 learns 10.10.2.0/24 through 10.0.12.2. A test sourced from 10.10.1.1 also exercises R2's return route rather than only its directly connected transit subnet.
+
+**Verify the trace:** In that order, verify `show ip ospf interface`, `show ip ospf neighbor`, `show ip route 10.10.2.0`, and the sourced ping. Record the return route too.
+
 ### Practice
 
 In your simulator only, temporarily make R2's transit interface passive. Compare the state before the change and after the Dead interval expires. Restore the configuration, then describe what changed in the neighbor table and routing table.

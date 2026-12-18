@@ -23,6 +23,22 @@ A workstation gets an address but cannot reach a server on a remote network. Com
 
 Use approved destinations and normal diagnostics. Avoid intensive polling or debugging on a production network for a classroom exercise.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Describe the symptom"]
+    B["Capture a baseline"]
+    C["Pick one hypothesis"]
+    D["Test and correct"]
+    E["Verify and document"]
+    A --> B --> C --> D --> E
+```
+
+A lab client reaches its gateway but not a remote IPv4 server. This makes an immediate local link failure less likely. Check the router's route to the server, then the server-side return path. If an approved test shows only one application port fails while the IP is reachable, move to the ACL and application listener instead of making broad routing changes.
+
+**Verify the trace:** Write the evidence for or against each hypothesis. After a reversible fix, repeat the original service test and one unaffected baseline test.
+
 ### Practice
 
 In the lab, ask a classmate to change one setting, such as a workstation mask or the VLAN list on one trunk. Without looking at their screen, log the observation, hypothesis, check, result, fix, and retest.

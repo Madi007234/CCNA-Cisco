@@ -1,5 +1,21 @@
 # 05. Automation, APIs and SDN
 
+## How it works
+
+```mermaid
+flowchart LR
+  A["Expected port state"] --> C["Compare snapshots"]
+  B["Observed port state"] --> C
+  C --> D["Report and exit code"]
+  D --> E["Review findings"]
+```
+
+Keep the intended state separate from the observations. In the offline example, the intended VLAN comes from the design and the observed VLAN comes from the sample inventory. The script compares both fields for each expected port. It reports a different value, a missing record, or a match. It never changes device settings.
+
+Begin with the mismatched sample. Confirm that only Fa0/11 needs review and the command exits with status 1. Change the observed value to match the design and confirm both ports pass with status 0. Remove that port's observation and verify that it reports missing data rather than assuming the port is down. These three outcomes distinguish a configuration discrepancy, a verified match and a gap in the available evidence.
+
+On an authorized device, the optional Ansible play collects show output for review. Treat that output as an observation rather than permission to update the device. In an SDN design, the controller can distribute policy while the device forwards packets. Verify the forwarding result using device state and lab traffic rather than assuming a successful API response proves the network is working.
+
 ## Offline practice without credentials
 
 Compare intended and observed port settings. The observed values below are sample data, not raw IOS output or an API response.

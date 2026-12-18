@@ -1,5 +1,24 @@
 # SRWE: from switching to Wi-Fi and backup routing
 
+[View a real device photo: Cisco Aironet wireless access point](hardware-gallery.md)
+
+The Aironet 1131AG is an example of an access point, not a recommendation for a current deployment. [Photo credits and license](hardware-gallery.md).
+
+### How a wireless client reaches a wired network
+
+```mermaid
+flowchart LR
+    Client["Wireless client"] --> Radio["AP radio and SSID"]
+    Radio --> Policy["Authentication policy"]
+    Policy --> VLAN["Assigned VLAN"]
+    VLAN --> Gateway["IP addressing and gateway"]
+    Gateway --> Service["Permitted network service"]
+```
+
+The AP handles the radio link and maps client traffic to the intended wired segment. In a controller-based design, the controller provides centralized policy, but forwarding depends on the deployment mode. After association and authentication, verify the address and gateway and then test an allowed service. A successful association alone does not prove that the client joined the right VLAN.
+
+
+
 This guide connects Packet Tracer practice to CCNA topics: segmentation, wireless access, addressing, and route selection. Use it with [Cisco's official CCNA 200-301 exam topics](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf).
 
 ## 1. WLAN: place clients on the intended network

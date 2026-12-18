@@ -21,6 +21,22 @@ Two buildings serve 80 classroom devices, 30 staff devices, and isolated guest W
 
 Connect requirements to observable checks. `show vlan brief`, `show interfaces trunk`, `show spanning-tree`, and `show etherchannel summary` provide evidence at different parts of the design. Adding a redundant Layer 2 cable without loop prevention can make availability worse.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Define requirements"]
+    B["Separate user segments"]
+    C["Size subnets and uplinks"]
+    D["Plan failure domains"]
+    E["Test acceptance criteria"]
+    A --> B --> C --> D --> E
+```
+
+A classroom workstation enters an access VLAN while guest Wi-Fi uses its own segment. The distribution layer aggregates those VLANs and applies policy at a routed boundary where appropriate. A redundant uplink provides a second path only if its access, distribution, power, or cable dependencies do not leave the same single failure point.
+
+**Verify the trace:** Check VLAN and trunk state with the appropriate show commands. On a prepared lab, verify the chosen service still works after one planned uplink failure and guest access remains isolated.
+
 ### Practice
 
 Draw a two-uplink campus and label the switched and routed boundaries. For each resilience choice, name a planned failure and describe what should change while management is still reachable.

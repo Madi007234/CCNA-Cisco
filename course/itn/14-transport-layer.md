@@ -27,6 +27,21 @@ Client 192.0.2.10:51000 connects to server 192.0.2.40:443.
 
 The receiver window helps avoid overwhelming the receiver. Congestion control helps manage the load on the network. These solve different problems.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["Client sends SYN"] --> B["Server returns SYN-ACK"]
+    B --> C["Client sends ACK"]
+    C --> D["Application bytes flow"]
+```
+
+1. The initiating SYN's port pair is 51000 to 443 and its sequence number is 100.
+2. The server reverses the port pair and acknowledges sequence position 101. Suppose it chooses its own initial sequence number 700.
+3. The client acknowledges 701. When it sends 100 application bytes starting at sequence 101, the server can acknowledge 201 after receiving all of them in order.
+
+**Verify the trace:** Pause on the first three TCP PDUs in Simulation Mode. Check the flags and the directions of the source and destination ports. If the tool shows relative sequence numbers, inspect the increment between SYN and the next expected byte, not the exact sample numbers.
+
 ## Packet Tracer practice
 
 1. Enable HTTP on a lab server. Open its page from a PC using the IPv4 address so DNS does not affect the test.

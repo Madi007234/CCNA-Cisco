@@ -1,12 +1,7 @@
 # Switching, Routing, and Wireless Essentials
 
-[Open the material](docs/srwe-bridge.md) · [Full course](https://github.com/Madi007234/ccna-cisco) · [Other branches](docs/branches.md)
+16 modules on VLANs, ROAS and SVI topologies, Layer 2 protection, DHCP, redundancy, wireless, and static routes.
 
-Practice WLANs, native VLANs, dual-stack address assignment, and backup routes.
+[Open the book in the curriculum](course/README.md#switching-routing-and-wireless-essentials)
 
-[Official Cisco Packet Tracer download](https://www.netacad.com/resources/lab-downloads).
-This is independent practice material, not a Cisco exam.
-
----
-
-built with ❤️ by mjk
+<p align="center"><strong>built with ❤️ by mjk</strong></p>

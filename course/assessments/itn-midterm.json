@@ -1,0 +1,125 @@
+{
+  "title": "ITN midterm: modules 1-10",
+  "questions": [
+    {
+      "id": "itn-midterm-01",
+      "prompt": "A switch receives a frame from PC-A on Fa0/3. Which value does it learn from the frame?",
+      "choices": [
+        "The destination MAC address",
+        "The source MAC address",
+        "The source IPv4 address",
+        "The TCP destination port"
+      ],
+      "correct": 1,
+      "explanation": "A switch associates the source MAC with the ingress port in the relevant VLAN."
+    },
+    {
+      "id": "itn-midterm-02",
+      "prompt": "A PC sends an IPv4 packet to another subnet. Which destination MAC belongs in the first Ethernet frame?",
+      "choices": [
+        "The remote PC's MAC address",
+        "The switch management MAC address",
+        "The DNS server's MAC address",
+        "The default gateway's MAC address"
+      ],
+      "correct": 3,
+      "explanation": "The frame crosses only the local link. The IP packet still names the remote destination."
+    },
+    {
+      "id": "itn-midterm-03",
+      "prompt": "On a typical switched full-duplex Ethernet link, what can both endpoints do at the same time?",
+      "choices": [
+        "Transmit and receive",
+        "Transmit only",
+        "Receive only",
+        "Transmit only after a collision"
+      ],
+      "correct": 0,
+      "explanation": "Full duplex allows sending and receiving simultaneously without collision-based access."
+    },
+    {
+      "id": "itn-midterm-04",
+      "prompt": "What is hexadecimal 3A in decimal?",
+      "choices": [
+        "52",
+        "60",
+        "58",
+        "38"
+      ],
+      "correct": 2,
+      "explanation": "The first digit is 3 × 16 and A represents 10, giving 58."
+    },
+    {
+      "id": "itn-midterm-05",
+      "prompt": "Which OSI layer uses IP addresses to forward packets between networks?",
+      "choices": [
+        "Data Link",
+        "Network",
+        "Physical",
+        "Session"
+      ],
+      "correct": 1,
+      "explanation": "Routing decisions for IP packets operate at the network layer."
+    },
+    {
+      "id": "itn-midterm-06",
+      "prompt": "Two offices need a link between buildings. The path is exposed to electrical interference. Which medium is the most suitable choice?",
+      "choices": [
+        "Optical fiber",
+        "Unshielded copper twisted pair alongside the interference source",
+        "An electrical console cable",
+        "A passive USB cable"
+      ],
+      "correct": 0,
+      "explanation": "Fiber carries light and is not affected by electromagnetic interference in the same way as copper."
+    },
+    {
+      "id": "itn-midterm-07",
+      "prompt": "Which IOS command copies the active configuration to the file used at startup?",
+      "choices": [
+        "show startup-config",
+        "copy startup-config running-config",
+        "show running-config",
+        "copy running-config startup-config"
+      ],
+      "correct": 3,
+      "explanation": "The source goes first, followed by the destination."
+    },
+    {
+      "id": "itn-midterm-08",
+      "prompt": "Which switch table identifies the learned port for a known destination MAC address?",
+      "choices": [
+        "IP routing table",
+        "DNS cache",
+        "MAC address table",
+        "ARP cache"
+      ],
+      "correct": 2,
+      "explanation": "The switch uses this table to forward known unicast frames at Layer 2."
+    },
+    {
+      "id": "itn-midterm-09",
+      "prompt": "Which field is decremented by every forwarding IPv4 router?",
+      "choices": [
+        "Time to Live",
+        "Source IP address",
+        "Destination port",
+        "Ethernet frame check sequence"
+      ],
+      "correct": 0,
+      "explanation": "TTL limits how far an IPv4 packet can travel. A router normally decrements it before forwarding."
+    },
+    {
+      "id": "itn-midterm-10",
+      "prompt": "You configured a router LAN interface with an IP address. Its status is administratively down. What should you verify first?",
+      "choices": [
+        "Whether the DNS resolver has cached records",
+        "Whether the interface needs no shutdown",
+        "Whether the PC is a DHCP server",
+        "Whether the routing protocol selected a DR"
+      ],
+      "correct": 1,
+      "explanation": "Administratively down indicates that the local interface is disabled in configuration."
+    }
+  ]
+}

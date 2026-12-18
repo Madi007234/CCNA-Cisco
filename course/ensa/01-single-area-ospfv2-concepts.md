@@ -38,3 +38,7 @@ R1 first identifies R2 as a neighbor on the transit link. Over that adjacency it
 Draw a triangle connecting R1, R2, and R3. Assign link costs of 30, 10, and 10. Calculate the preferred path from R1, then repeat after increasing the second link in the indirect path to 30. On a device, check the cost of the specific interface in the direction of travel.
 
 **Self-check:** The indirect path now costs 40, so the direct path at cost 30 wins. FULL means synchronization with that neighbor, not that every remote route is installed.
+
+## Link-state routing
+
+- [**OSPFv2** (Open Shortest Path First version 2)](../protocols/catalog/ospfv2.md) - Follow hello packets, adjacencies, database synchronization, and shortest-path calculation.

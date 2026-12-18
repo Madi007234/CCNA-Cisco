@@ -20,6 +20,32 @@ To download only the view you want, open a branch and choose **Code → Download
 - [Switch access and management VLAN](https://github.com/Madi007234/ccna-cisco/tree/task/switch-access-management) - `task/switch-access-management`
 - [VLAN trunks and LACP EtherChannel](https://github.com/Madi007234/ccna-cisco/tree/task/vlan-etherchannel) - `task/vlan-etherchannel`
 
+## Programming labs
+
+- [JavaScript IPv4 forwarding](https://github.com/Madi007234/CCNA-Cisco/tree/task/javascript-forwarding) - `task/javascript-forwarding`
+
+- [Go IPv6 prefix planner](https://github.com/Madi007234/CCNA-Cisco/tree/task/go-prefix) - `task/go-prefix`
+- [C Internet checksum](https://github.com/Madi007234/CCNA-Cisco/tree/task/c-checksum) - `task/c-checksum`
+- [Java Ethernet switch](https://github.com/Madi007234/CCNA-Cisco/tree/task/java-switch) - `task/java-switch`
+- [Perl interface status](https://github.com/Madi007234/CCNA-Cisco/tree/task/perl-interfaces) - `task/perl-interfaces`
+
+## Practice midterms
+
+- [ITN midterm](https://github.com/Madi007234/CCNA-Cisco/tree/task/itn-midterm) - `task/itn-midterm`
+- [ENSA midterm](https://github.com/Madi007234/CCNA-Cisco/tree/task/ensa-midterm) - `task/ensa-midterm`
+- [INF 313 midterm](https://github.com/Madi007234/CCNA-Cisco/tree/task/inf313-midterm) - `task/inf313-midterm`
+
+## Packet Tracer starter activities
+
+- [IPv6 and ICMP](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab5) - `task/packet-tracer-lab5`
+- [Switch port security](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab7) - `task/packet-tracer-lab7`
+- [Virtual LANs](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab8) - `task/packet-tracer-lab8`
+- [First Hop Redundancy Protocols](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab9) - `task/packet-tracer-lab9`
+- [Dynamic Host Configuration Protocol](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab10) - `task/packet-tracer-lab10`
+- [Lab 11, part A](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab11a) - `task/packet-tracer-lab11a`
+- [Lab 11, part B](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab11b) - `task/packet-tracer-lab11b`
+- [Static routing](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab12) - `task/packet-tracer-lab12`
+
 ## Packet Tracer assessments
 
 - [Library Link practice](https://github.com/Madi007234/ccna-cisco/tree/task/pt-library-link) - `task/pt-library-link`
@@ -98,3 +124,17 @@ To download only the view you want, open a branch and choose **Code → Download
 - [NAT at the edge](https://github.com/Madi007234/ccna-cisco/tree/task/pt-nat-edge) - `task/pt-nat-edge`
 - [DHCP relay troubleshooting](https://github.com/Madi007234/ccna-cisco/tree/task/pt-dhcp-relay) - `task/pt-dhcp-relay`
 - [SLAAC and stateless DHCPv6](https://github.com/Madi007234/ccna-cisco/tree/task/pt-dhcpv6-slaac) - `task/pt-dhcpv6-slaac`
+
+## INF 313 companion branches
+
+- [INF 313 practice lectures](https://github.com/Madi007234/ccna-cisco/tree/book/inf313) - `book/inf313`
+- [Four-segment campus workshop](https://github.com/Madi007234/ccna-cisco/tree/task/inf313-campus-workshop) - `task/inf313-campus-workshop`
+- [INF 313 practice quiz](https://github.com/Madi007234/ccna-cisco/tree/task/quiz-inf313-practice) - `task/quiz-inf313-practice`
+
+## Protocols and deep-dive assignments
+
+- [How network protocols work](https://github.com/Madi007234/ccna-cisco/tree/book/protocols) - `book/protocols`
+- [MTU, TCP MSS, and PMTUD](https://github.com/Madi007234/ccna-cisco/tree/task/deep-dive-mtu) - `task/deep-dive-mtu`
+- [IPv6 Neighbor Discovery and Router Advertisements](https://github.com/Madi007234/ccna-cisco/tree/task/deep-dive-ipv6-nd) - `task/deep-dive-ipv6-nd`
+- [Wireless roaming and RF](https://github.com/Madi007234/ccna-cisco/tree/task/deep-dive-wireless) - `task/deep-dive-wireless`
+- [Automation and change validation](https://github.com/Madi007234/ccna-cisco/tree/task/deep-dive-automation) - `task/deep-dive-automation`

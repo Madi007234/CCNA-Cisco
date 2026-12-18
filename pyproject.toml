@@ -1,7 +1,30 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ccna-cisco-study"
-version = "0.1.0"
-description = "Offline Cisco IOS study and configuration grading"
+version = "1.0.0"
+description = "Offline Cisco IOS practice console, configuration grading, and quizzes"
+readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 
+[project.urls]
+Repository = "https://github.com/Madi007234/CCNA-Cisco"
+
+[project.scripts]
+ccna = "ccna.cli:main"
+
+[tool.setuptools]
+packages = ["ccna", "ccna.data.labs", "ccna.data.course.assessments"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"ccna.data.labs" = "labs"
+"ccna.data.course.assessments" = "course/assessments"
+
+[tool.setuptools.package-data]
+"ccna.data.labs" = ["*/lab.json", "*/starter/*.cfg"]
+"ccna.data.course.assessments" = ["*.json"]

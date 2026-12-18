@@ -16,4 +16,4 @@ Packet Tracer tests network behavior. The grader checks saved configuration comm
 - Save each configuration as a UTF-8 file named after the device, such as `R1.cfg`. Run `python3 -m ccna grade router-dual-stack submissions`. On Windows, replace `python3` with `py -3`.
 - Keep show and ping output out of the configuration files. Attach the output separately as evidence for your instructor.
 
-This repository does not contain Cisco installers, IOS images, or official graded PKA activities. Build the text-based labs yourself. Command support varies by device model and simulator version.
+This repository does not contain Cisco installers, IOS images, or official graded PKA activities. Use the [downloadable starter activities](../labs/packet-tracer/README.md) for simulator practice, or build the text-based labs yourself. Command support varies by device model and simulator version.

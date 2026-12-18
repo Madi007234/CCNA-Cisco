@@ -5,7 +5,7 @@
 1. Sign in to Cisco Networking Academy if prompted.
 2. Download the latest stable Packet Tracer build that Cisco offers for your operating system. Avoid third-party mirrors and old version numbers from videos.
 3. Check Cisco's system requirements. Run the Windows installer, open the macOS disk image, or install the package for a supported Linux distribution. For help, see [Cisco's official installation guide](https://www.netacad.com/skillsforall/files/Cisco_Packet_Tracer_Download_and_Installation_Instructions.pdf).
-4. Open File → New and build a topology from the [lab list](../README.md#labs). Save your work in a separate .pkt file. Use Cisco as the source for installers and updates.
+4. Open File → New and build a topology from the [curriculum and its lab assignments](../course/README.md). Save your work in a separate .pkt file. Use Cisco as the source for installers and updates.
 
 ## Use Packet Tracer with the grader
 

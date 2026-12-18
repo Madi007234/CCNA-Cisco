@@ -70,3 +70,9 @@ flowchart LR
 - Why is `2001:db8::a::20` invalid? **Two uses of `::` make the missing groups ambiguous.**
 
 Sources: [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291), [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861), [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862).
+
+## IPv6 address assignment
+
+- [**NDP** (Neighbor Discovery Protocol)](../protocols/catalog/ndp.md) - Follow Router Advertisements and neighbor resolution.
+- [**SLAAC** (Stateless Address Autoconfiguration)](../protocols/catalog/slaac.md) - Build an address from an advertised prefix.
+- [**DHCPv6** (Dynamic Host Configuration Protocol for IPv6)](../protocols/catalog/dhcpv6.md) - Compare stateful allocation and stateless options. IPv6 hosts learn their default router from Router Advertisements.

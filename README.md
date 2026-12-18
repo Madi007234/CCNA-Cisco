@@ -2,7 +2,7 @@
 
 Learn networking by building it. Start with a single switch, work through IPv4 and IPv6, then connect a small campus with VLANs, routing, and access controls. Practice a subset of Cisco IOS commands locally before testing the network in Packet Tracer.
 
-[Curriculum](course/README.md) · [Topic map](course/TOPICS.md) · [Glossary](course/GLOSSARY.md) · [PowerPoint slides](presentations/README.md) · [Protocols and OSI](course/protocols/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS command reference](docs/ios-command-reference.md) · [Hardware gallery](docs/hardware-gallery.md) · [Play the quizzes](https://madi007234.github.io/CCNA-Cisco/)
+[Curriculum](course/README.md) · [Topic map](course/TOPICS.md) · [Glossary](course/GLOSSARY.md) · [PowerPoint slides](presentations/README.md) · [Protocols and OSI](course/protocols/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Packet Tracer starter labs](labs/packet-tracer/README.md) · [Practice resources](docs/packet-tracer-resources.md) · [IOS command reference](docs/ios-command-reference.md) · [Hardware gallery](docs/hardware-gallery.md) · [Play the quizzes](https://madi007234.github.io/CCNA-Cisco/)
 
 ## Find materials and choose a branch
 
@@ -50,6 +50,8 @@ lab(config-if)# :quit
 Use `py -3` instead of `python3` in Windows PowerShell. This example is only part of the lab. The score tells you what is missing, and the full address plan is in the [dual-stack lab](labs/router-dual-stack/README.md).
 
 ## Labs
+
+Download the [Packet Tracer starter activities](labs/packet-tracer/README.md) to practice directly in the simulator. The configuration labs below use the separate Python checker.
 
 | Lab | What it covers |
 | --- | --- |

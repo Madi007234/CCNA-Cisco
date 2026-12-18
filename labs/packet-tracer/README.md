@@ -1,0 +1,18 @@
+# Packet Tracer starter activities
+
+Download a `.pka` and open it with **File > Open** in Cisco Packet Tracer. Follow the instructions inside the activity. Use **File > Save As** to save your attempt without overwriting the starter.
+
+Install the simulator from [Cisco Networking Academy](https://www.netacad.com/resources/lab-downloads). For setup on Windows, macOS, and Linux, see the [installation guide](../../docs/packet-tracer.md).
+
+| Activity | Topic |
+| --- | --- |
+| [lab5-ipv6-icmp.pka](https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab5-ipv6-icmp.pka) | IPv6 and ICMP |
+| [lab7-port-security.pka](https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab7-port-security.pka) | Switch port security |
+| [lab8-vlan.pka](https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab8-vlan.pka) | Virtual LANs |
+| [lab9-fhrp.pka](https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab9-fhrp.pka) | First Hop Redundancy Protocols |
+| [lab10-dhcp.pka](https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab10-dhcp.pka) | Dynamic Host Configuration Protocol |
+| [lab11a.pka](https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11a.pka) | Lab 11, part A |
+| [lab11b.pka](https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11b.pka) | Lab 11, part B |
+| [lab12-static-routing.pka](https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab12-static-routing.pka) | Static routing |
+
+The downloads match the supplied activity files byte for byte. Use [SHA256SUMS](SHA256SUMS) to verify a download. The activities were not opened or scored in Packet Tracer during this upload. The repository's Python checker does not read `.pka` files.

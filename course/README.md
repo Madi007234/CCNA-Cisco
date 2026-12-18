@@ -45,7 +45,7 @@ Study the ITN modules first, then move on to switching, routing, and ENSA. The e
    - Small-network design · Device and addressing plans · Deployment · Connectivity and troubleshooting.
    - Self-check: `python3 -m ccna quiz itn-small-network`
 
-Final quiz: `python3 -m ccna quiz itn-practice-final`. Build the [two Packet Tracer assessments](../docs/packet-tracer-finals.md) for hands-on practice.
+Final quiz: `python3 -m ccna quiz itn-practice-final`. Download the [Packet Tracer starter activities](../labs/packet-tracer/README.md) or build the [two Packet Tracer assessments](../docs/packet-tracer-finals.md) for hands-on practice.
 
 ## Enterprise Networking, Security, and Automation
 

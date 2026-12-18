@@ -60,6 +60,11 @@ Combined ENSA practice from this question bank: `python3 -m ccna quiz ensa-pract
 - [Four-segment campus workshop](../labs/guided/four-segment-campus.md) and [worked solutions](../docs/worked-solutions.md).
 - INF 313 practice variants: `python3 -m ccna quiz inf313-practice`.
 
+## Protocols and deep dives
+
+- [Protocol walkthroughs and coding examples](protocols/README.md).
+- [MTU, IPv6 discovery, wireless roaming, and change validation](deep-dive/README.md).
+
 ## Supplemental practice
 
 - [Switching, resilience, WAN, IPv6, and automation](extended/README.md).

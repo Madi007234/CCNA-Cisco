@@ -104,3 +104,11 @@ To download only the view you want, open a branch and choose **Code → Download
 - [INF 313 practice lectures](https://github.com/Madi007234/ccna-cisco/tree/book/inf313) - `book/inf313`
 - [Four-segment campus workshop](https://github.com/Madi007234/ccna-cisco/tree/task/inf313-campus-workshop) - `task/inf313-campus-workshop`
 - [INF 313 practice quiz](https://github.com/Madi007234/ccna-cisco/tree/task/quiz-inf313-practice) - `task/quiz-inf313-practice`
+
+## Protocols and deep-dive assignments
+
+- [How network protocols work](https://github.com/Madi007234/ccna-cisco/tree/book/protocols) - `book/protocols`
+- [MTU, TCP MSS, and PMTUD](https://github.com/Madi007234/ccna-cisco/tree/task/deep-dive-mtu) - `task/deep-dive-mtu`
+- [IPv6 Neighbor Discovery and Router Advertisements](https://github.com/Madi007234/ccna-cisco/tree/task/deep-dive-ipv6-nd) - `task/deep-dive-ipv6-nd`
+- [Wireless roaming and RF](https://github.com/Madi007234/ccna-cisco/tree/task/deep-dive-wireless) - `task/deep-dive-wireless`
+- [Automation and change validation](https://github.com/Madi007234/ccna-cisco/tree/task/deep-dive-automation) - `task/deep-dive-automation`

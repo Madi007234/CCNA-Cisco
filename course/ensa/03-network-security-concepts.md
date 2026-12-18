@@ -42,3 +42,10 @@ A guest device makes a normal request to the approved internet gateway. The gues
 Propose three controls for a management VLAN. For each one, name its owner, what evidence would demonstrate that it works, and how you would recover if the change caused a problem.
 
 **Self-check:** SSH protects session contents but does not replace authentication, network access restrictions, or an audit trail.
+
+## Management access and authentication
+
+- [**SSH** (Secure Shell)](../protocols/catalog/ssh.md) - Protect the management session.
+- [IEEE 802.1X](../protocols/catalog/dot1x.md) - Control access at the port before ordinary client traffic.
+- [**RADIUS** (Remote Authentication Dial-In User Service)](../protocols/catalog/radius.md) - Authenticate network access through a server.
+- [**TACACS+** (Terminal Access Controller Access-Control System Plus)](../protocols/catalog/tacacs-plus.md) - Separate device administration authentication and command authorization.

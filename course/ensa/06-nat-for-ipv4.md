@@ -47,3 +47,8 @@ A request from 10.10.10.20 enters G0/0 and matches ACL 7. Routing selects the ou
 Add a second client and start two normal TCP sessions to the test server. Compare the inside local addresses and the way the translations are distinguished.
 
 **Self-check:** With overload, both clients can share one inside global address. NAT does not encrypt traffic or replace access controls.
+
+## IPv4 translation techniques
+
+- [**NAT** (Network Address Translation)](../protocols/catalog/nat.md) - Compare static and dynamic address mappings.
+- [**PAT** (Port Address Translation)](../protocols/catalog/pat.md) - See how addresses and ports allow multiple sessions to share one public IPv4 address.

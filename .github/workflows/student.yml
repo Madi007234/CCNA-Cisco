@@ -1,9 +1,9 @@
 name: Student configuration
 on:
   push:
-    paths: ["submissions/student/**"]
+    paths: ["submissions/student/**", "submissions/lab.txt"]
   pull_request:
-    paths: ["submissions/student/**"]
+    paths: ["submissions/student/**", "submissions/lab.txt"]
   workflow_dispatch:
     inputs:
       lab:

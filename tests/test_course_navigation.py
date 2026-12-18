@@ -29,24 +29,32 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(len(paths), len(set(paths)))
         self.assertLessEqual(len(paths), 5)
 
-    def test_pdf_titles_are_transparent_and_link_to_originals(self):
+    def test_section_cells_span_their_group(self):
         course = (ROOT / "course/README.md").read_text(encoding="utf-8")
-        slide_links = re.findall(
-            r"\[!\[[^\]]+\]\(\.\./presentations/originals/badges/(lecture-\d+)\.svg\)\]"
-            r"\(\.\./presentations/originals/(lecture-\d+)\.pdf\)",
-            course,
-        )
-        self.assertEqual({title for title, _ in slide_links}, {f"lecture-{n:02}" for n in range(1, 12)})
-        ns = "{http://www.w3.org/2000/svg}"
-        for title, pdf in set(slide_links):
-            with self.subTest(title=title):
-                self.assertEqual(title, pdf)
-                self.assertTrue((ROOT / f"presentations/originals/{pdf}.pdf").is_file())
-                tree = ElementTree.parse(ROOT / f"presentations/originals/badges/{title}.svg")
-                self.assertIsNotNone(tree.find(ns + "text"))
-                self.assertTrue({node.tag for node in tree.iter()} <= {
-                    ns + name for name in ("svg", "title", "style", "text")
-                })
+        tables = [ElementTree.fromstring(table) for table in re.findall(r"<table>.*?</table>", course, re.S)]
+        self.assertEqual(len(tables), 4)
+        self.assertEqual([sum(len(body.findall("tr")) for body in table.findall("tbody"))
+                          for table in tables], [25, 5, 21, 12])
+        for table in tables:
+            self.assertEqual(len(table.findall("./thead/tr/th")), 5)
+            groups = table.findall("tbody")
+            for body in groups:
+                rows = body.findall("tr")
+                section = rows[0].find("th")
+                self.assertIsNotNone(section)
+                self.assertEqual(int(section.get("rowspan", "1")), len(rows))
+                for index, row in enumerate(rows):
+                    self.assertEqual(len(row.findall("td")), 4)
+                    self.assertEqual(len(row.findall("th")), int(index == 0))
+
+    def test_pdf_links_use_plain_lecture_label(self):
+        course = (ROOT / "course/README.md").read_text(encoding="utf-8")
+        references = re.findall(r'<a href="(\.\./presentations/originals/lecture-\d+\.pdf)">(.*?)</a>', course)
+        self.assertEqual(len(references), 28)
+        self.assertEqual({label for _, label in references}, {"Lecture"})
+        self.assertNotIn("originals/badges/", course)
+        for rel, _ in references:
+            self.assertTrue((ROOT / "course" / rel).is_file())
 
 
 if __name__ == "__main__":

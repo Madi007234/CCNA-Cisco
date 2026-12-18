@@ -25,14 +25,14 @@ class StudyMapTests(unittest.TestCase):
 
     def test_every_original_lecture_is_linked_in_curriculum(self):
         course = (ROOT / 'course/README.md').read_text(encoding='utf-8')
-        filenames = set(re.findall(r'presentations/originals/(lecture-\d+\.pdf)\)', course))
+        filenames = set(re.findall(r'presentations/originals/(lecture-\d+\.pdf)"', course))
         self.assertEqual(filenames, {f'lecture-{n:02}.pdf' for n in range(1, 12)})
 
     def test_syllabus_tables_are_standalone_and_keep_assessments(self):
         course = (ROOT / 'course/README.md').read_text(encoding='utf-8')
-        header = '| No. | Section | Topic | Readings | Due |'
-        self.assertEqual(course.count(header), 4)
-        self.assertEqual(course.count('\n\n' + header + '\n| ---:'), 4)
+        self.assertEqual(course.count("\n\n<table>\n"), 4)
+        self.assertEqual(course.count('<th scope="col">Section</th>'), 4)
+        self.assertEqual(len(re.findall(r"<strong>CP [1-6]</strong>", course)), 11)
         for name in ('itn', 'ensa', 'inf313'):
             with self.subTest(exam=name):
                 self.assertIn(f'quiz {name}-midterm', course)

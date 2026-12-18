@@ -88,15 +88,11 @@ def curriculum_subtopics():
     """Read the topic statements from the ITN and ENSA tables."""
     mapping = {}
     course = (ROOT / "course/README.md").read_text(encoding="utf-8")
-    for line in course.splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [part.strip() for part in line.strip("|").split("|")]
-        if len(cells) != 5 or not cells[0].isdigit():
-            continue
-        item = re.fullmatch(r"\[[^\]]+\]\(((?:itn|ensa)/[^)]+\.md)\)<br>(.+)", cells[2])
-        if item:
-            mapping[(ROOT / "course" / item[1]).resolve()] = item[2]
+    topic_cell = re.compile(
+        r'<td><a href="((?:itn|ensa)/[^"]+\.md)">[^<]+</a><br\s*/?>([^<]+)</td>'
+    )
+    for match in topic_cell.finditer(course):
+        mapping[(ROOT / "course" / unescape(match[1])).resolve()] = unescape(match[2])
     return mapping
 
 

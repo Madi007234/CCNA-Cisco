@@ -106,7 +106,8 @@ Open a lesson for protocol references in context. The directory below groups the
 - [Abbreviation glossary](GLOSSARY.md)
 - [Packet walkthroughs and coding examples](protocols/README.md)
 
-### Link, network, and address assignment
+<details>
+<summary>Link, network, and address assignment</summary>
 
 - [Ethernet](protocols/catalog/ethernet.md)
 - [IEEE 802.1Q](protocols/catalog/dot1q.md)
@@ -120,7 +121,10 @@ Open a lesson for protocol references in context. The directory below groups the
 - [**DHCPv4** (Dynamic Host Configuration Protocol for IPv4)](protocols/catalog/dhcpv4.md)
 - [**DHCPv6** (Dynamic Host Configuration Protocol for IPv6)](protocols/catalog/dhcpv6.md)
 
-### Transport, web, remote access, and file transfer
+</details>
+
+<details>
+<summary>Transport, web, remote access, and file transfer</summary>
 
 - [**TCP** (Transmission Control Protocol)](protocols/catalog/tcp.md)
 - [**UDP** (User Datagram Protocol)](protocols/catalog/udp.md)
@@ -138,7 +142,10 @@ Open a lesson for protocol references in context. The directory below groups the
 - [**IMAP** (Internet Message Access Protocol)](protocols/catalog/imap.md)
 - [**POP3** (Post Office Protocol version 3)](protocols/catalog/pop3.md)
 
-### Switch control, WAN, and access authentication
+</details>
+
+<details>
+<summary>Switch control, WAN, and access authentication</summary>
 
 - [**STP** (Spanning Tree Protocol)](protocols/catalog/stp.md)
 - [**RSTP** (Rapid Spanning Tree Protocol)](protocols/catalog/rstp.md)
@@ -153,7 +160,10 @@ Open a lesson for protocol references in context. The directory below groups the
 - [**RADIUS** (Remote Authentication Dial-In User Service)](protocols/catalog/radius.md)
 - [**TACACS+** (Terminal Access Controller Access-Control System Plus)](protocols/catalog/tacacs-plus.md)
 
-### Routing, resiliency, and tunneling
+</details>
+
+<details>
+<summary>Routing, resiliency, and tunneling</summary>
 
 - [**OSPFv2** (Open Shortest Path First version 2)](protocols/catalog/ospfv2.md)
 - [**OSPFv3** (Open Shortest Path First version 3)](protocols/catalog/ospfv3.md)
@@ -168,7 +178,10 @@ Open a lesson for protocol references in context. The directory below groups the
 - [**IKEv2** (Internet Key Exchange version 2)](protocols/catalog/ikev2.md)
 - [**IPsec** (Internet Protocol Security)](protocols/catalog/ipsec.md)
 
-### Operations and automation
+</details>
+
+<details>
+<summary>Operations and automation</summary>
 
 - [**NTP** (Network Time Protocol)](protocols/catalog/ntp.md)
 - [**SNMP** (Simple Network Management Protocol)](protocols/catalog/snmp.md)
@@ -176,8 +189,7 @@ Open a lesson for protocol references in context. The directory below groups the
 - [**NETCONF** (Network Configuration Protocol)](protocols/catalog/netconf.md)
 - [**RESTCONF** (RESTCONF Protocol)](protocols/catalog/restconf.md)
 
-- [Protocol walkthroughs and coding examples](protocols/README.md).
-- [MTU, IPv6 discovery, wireless roaming, and change validation](deep-dive/README.md).
+</details>
 
 ## Supplemental practice
 

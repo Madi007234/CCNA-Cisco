@@ -79,6 +79,8 @@ VTP can distribute VLAN information among participating Cisco switches using a c
 
 ## 04. Inter-VLAN Routing
 
+For device-by-device builds, use the [ROAS and multilayer SVI topologies](../labs/guided/inter-vlan-routing.md).
+
 Hosts in different VLANs need a Layer 3 path even if they connect to the same switch. Keep VLAN 10 on 10.10.10.0/24 and VLAN 20 on 10.10.20.0/24, with gateway .1 in each subnet. Try each method in a separate copy of the lab to avoid duplicate gateway IPs.
 
 | Method | Link between the switch and routing device | Required configuration | Useful limitation |

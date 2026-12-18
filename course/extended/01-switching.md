@@ -125,6 +125,8 @@ Cisco references: [LACP EtherChannel](https://www.cisco.com/c/en/us/td/docs/swit
 
 ## Worked lab: routing across an EtherChannel topology
 
+If you are new to inter-VLAN routing, build the [basic ROAS and SVI topologies](../../labs/guided/inter-vlan-routing.md) first. This extension adds a second switch and a bundled trunk.
+
 Start with the repository's [VLAN trunks and LACP EtherChannel lab](../../labs/vlan-etherchannel/README.md). That lab has two switches and deliberately no router. Its expected result is successful communication within a VLAN and no communication across VLANs. This lesson adds an external router to a separate copy of that topology. It does not change the original lab or its checker.
 
 ### What you will build

@@ -10,6 +10,7 @@ Learn networking by building it. Follow a frame through a switch, route between 
 | **Build a network** | [Student lab guide](docs/student-workflow.md) - fork the repo, pick a lab, and grade your own configuration. |
 | **Look up a protocol** | [Protocol reference](course/protocols/README.md) - the OSI layers, individual protocols, and packet walkthroughs. |
 | **Check what I remember** | [Mixed practice quiz](https://madi007234.github.io/CCNA-Cisco/) - answer a short round, review misses, and try them again. |
+| **Find a Cisco IOS command** | [Cisco IOS Command Guide](docs/ios-command-reference.md) - command tables by topic and commented configurations. |
 
 ## How to use this course
 
@@ -28,9 +29,7 @@ python3 -m ccna grade router-dual-stack submissions
 py -3 -m ccna grade router-dual-stack submissions
 ```
 
-## Keep nearby
-
-Use the [reference desk](docs/reference.md) for IOS commands, programming labs, and Packet Tracer files. If you only need the local checker, follow the [installation guide](docs/install.md).
+If you only need the local checker, follow the [installation guide](docs/install.md).
 
 <sub>Independent study resource, not affiliated with Cisco Networking Academy.</sub>
 

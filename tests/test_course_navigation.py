@@ -28,16 +28,23 @@ class NavigationTests(unittest.TestCase):
         paths = [x.partition("#")[0] for x in links]
         self.assertEqual(len(paths), len(set(paths)))
         self.assertLessEqual(len(paths), 6)
+        if not page.startswith("# CCNA Cisco\n"):
+            self.assertRegex(page, r"course/README\.md#|labs/|course/(?:itn|ensa|extended)/|docs/")
+            return
         start_table = page.split("## Start here", 1)[1].split("### ", 1)[0]
         self.assertIn("](course/protocols/README.md)", start_table)
         self.assertNotIn("GLOSSARY.md", page)
+        entries = [line for line in start_table.splitlines() if line.startswith("| **")]
+        self.assertEqual(len(entries), 5)
+        self.assertIn("](docs/ios-command-reference.md)", entries[-1])
+        self.assertNotIn("](docs/reference.md)", page)
 
     def test_section_cells_span_their_group(self):
         course = (ROOT / "course/README.md").read_text(encoding="utf-8")
         tables = [ElementTree.fromstring(table) for table in re.findall(r"<table>.*?</table>", course, re.S)]
-        self.assertEqual(len(tables), 4)
+        self.assertEqual(len(tables), 3)
         self.assertEqual([sum(len(body.findall("tr")) for body in table.findall("tbody"))
-                          for table in tables], [25, 16, 23, 13])
+                          for table in tables], [25, 17, 24])
         for table in tables:
             self.assertEqual(len(table.findall("./thead/tr/th")), 5)
             groups = table.findall("tbody")
@@ -66,7 +73,7 @@ class NavigationTests(unittest.TestCase):
     def test_pdf_links_use_plain_lecture_label(self):
         course = (ROOT / "course/README.md").read_text(encoding="utf-8")
         references = re.findall(r'<a href="(\.\./presentations/originals/lecture-\d+\.pdf)">(.*?)</a>', course)
-        self.assertEqual(len(references), 28)
+        self.assertEqual(len(references), 11)
         self.assertEqual({label for _, label in references}, {"Lecture"})
         self.assertNotIn("originals/badges/", course)
         for rel, _ in references:

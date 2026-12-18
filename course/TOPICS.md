@@ -116,6 +116,7 @@ Use this page to see what each lesson covers. Open a lesson for walkthroughs, ex
 | [VLAN trunks and LACP EtherChannel](../labs/vlan-etherchannel/README.md#vlan-trunks-and-lacp-etherchannel) | Using the files |
 | [Lab: trace a DHCPv4 relay](../labs/guided/dhcp-relay-troubleshooting.md#lab-trace-a-dhcpv4-relay) | Trace the message |
 | [Lab: four-segment campus workshop](../labs/guided/four-segment-campus.md#lab-four-segment-campus-workshop) | Tasks, Worked path |
+| [Inter-VLAN Routing Lab: Router-on-a-Stick and Multilayer Switch SVIs](../labs/guided/inter-vlan-routing.md#inter-vlan-routing-lab-router-on-a-stick-and-multilayer-switch-svis) | Goals and equipment, Design A. Router-on-a-stick, Physical topology, Configure SW-A, Configure R1, Verify Design A, Design B. Inter-VLAN routing on a multilayer switch, Physical topology, Configure SW-B, Configure MLS-B, Verify Design B, Troubleshooting practice, References |
 | [Lab: compare SLAAC and stateless DHCPv6](../labs/guided/ipv6-slaac-dhcpv6.md#lab-compare-slaac-and-stateless-dhcpv6) | Pass A: SLAAC, Pass B: stateless DHCPv6, where supported, Deliverables |
 | [Lab: NAT at the edge](../labs/guided/nat-at-the-edge.md#lab-nat-at-the-edge) | Configure PAT, Deliverables |
 

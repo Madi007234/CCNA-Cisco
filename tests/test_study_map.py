@@ -51,8 +51,8 @@ class StudyMapTests(unittest.TestCase):
 
     def test_syllabus_tables_are_standalone_and_keep_assessments(self):
         course = (ROOT / 'course/README.md').read_text(encoding='utf-8')
-        self.assertEqual(course.count("\n\n<table>\n"), 4)
-        self.assertEqual(course.count('<th scope="col">Section</th>'), 4)
+        self.assertEqual(course.count("\n\n<table>\n"), 3)
+        self.assertEqual(course.count('<th scope="col">Section</th>'), 3)
         self.assertEqual(len(re.findall(r"<strong>CP [1-6]</strong>", course)), 11)
         for name in ('itn', 'ensa', 'inf313'):
             with self.subTest(exam=name):

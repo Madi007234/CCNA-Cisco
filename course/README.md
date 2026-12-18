@@ -27,7 +27,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
     <tr>
       <td>3</td>
       <td><a href="itn/03-protocols-and-models.md">Protocols and Models</a><br />Rules and protocols, Standards, OSI and TCP/IP, Encapsulation, Data units, Packet walkthrough from DNS to HTTPS.</td>
-      <td><a href="../presentations/originals/lecture-01.pdf">Lecture</a></td>
+      <td>Read the linked topic notes.</td>
       <td>Lesson self-check</td>
     </tr>
   </tbody>
@@ -81,19 +81,19 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td>8</td>
       <th scope="rowgroup" rowspan="3">Communicating between networks</th>
       <td><a href="itn/08-network-layer.md">Network Layer</a><br />IP packet and hop, IPv4 and IPv6 headers, default gateway, longest prefix match, administrative distance, and path MTU.</td>
-      <td><a href="../presentations/originals/lecture-05.pdf">Lecture</a><br /><a href="../presentations/originals/lecture-07.pdf">Lecture</a><br /><a href="deep-dive/01-mtu-mss-pmtud.md">Path MTU deep dive</a></td>
+      <td><a href="deep-dive/01-mtu-mss-pmtud.md">Path MTU deep dive</a></td>
       <td>Lesson self-check</td>
     </tr>
     <tr>
       <td>9</td>
       <td><a href="itn/09-address-resolution.md">Address Resolution</a><br />ARP query and reply, Cache, Local versus remote destinations, IPv6 discovery.</td>
-      <td><a href="../presentations/originals/lecture-09.pdf">Lecture</a></td>
+      <td>Read the linked topic notes.</td>
       <td>Capture an ARP exchange</td>
     </tr>
     <tr>
       <td>10</td>
       <td><a href="itn/10-basic-router-configuration.md">Basic Router Configuration</a><br />Router configuration modes, LAN interfaces, IPv4 and IPv6 configuration, Verification.</td>
-      <td><a href="../presentations/originals/lecture-02.pdf">Lecture</a></td>
+      <td>Read the linked topic notes.</td>
       <td><a href="../labs/router-dual-stack/README.md">Dual-stack router</a></td>
     </tr>
   </tbody>
@@ -126,14 +126,14 @@ The checkpoints and midterms are practice assessments for this repository, not C
     <tr>
       <td>12</td>
       <td><a href="itn/12-ipv6-addressing.md">IPv6 Addressing</a><br />IPv6 compression, global and unique local unicast, link-local, solicited-node multicast, modified EUI-64, /56 and /60 subnetting into /64 LANs, SLAAC, and DHCPv6.</td>
-      <td><a href="../presentations/originals/lecture-06.pdf">Lecture</a><br /><a href="deep-dive/02-ipv6-ra-neighbor-discovery.md">IPv6 discovery deep dive</a></td>
+      <td><a href="deep-dive/02-ipv6-ra-neighbor-discovery.md">IPv6 discovery deep dive</a><br /><a href="../presentations/originals/lecture-06.pdf">Lecture</a></td>
       <td>Verify IPv6 addresses</td>
     </tr>
     <tr>
       <td>13</td>
       <td><a href="itn/13-icmp.md">ICMP</a><br />ICMPv4 and ICMPv6, Echo, Unreachable and Time Exceeded, Ping and traceroute.</td>
-      <td><a href="../presentations/originals/lecture-06.pdf">Lecture</a></td>
-      <td>Run ping and traceroute</td>
+      <td>Read the linked topic notes.</td>
+      <td>Run ping and traceroute<br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab5-ipv6-icmp.pka">Packet Tracer Lab 5 (.pka)</a></td>
     </tr>
   </tbody>
   <tbody>
@@ -228,13 +228,13 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td>3</td>
       <td><strong>VLANs</strong><br />Access and trunk ports, IEEE 802.1Q, DTP, and VTP.</td>
       <td><a href="../docs/srwe-bridge.md#03-vlans">Module notes</a></td>
-      <td>Verify access VLANs and the trunk allowlist.</td>
+      <td>Verify access VLANs and the trunk allowlist.<br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab8-vlan.pka">Packet Tracer Lab 8 (.pka)</a></td>
     </tr>
     <tr>
       <td>4</td>
       <td><strong>Inter-VLAN Routing</strong><br />Legacy routed ports, router-on-a-stick, and Layer 3 switch SVIs.</td>
-      <td><a href="../docs/srwe-bridge.md#04-inter-vlan-routing">Module notes</a></td>
-      <td>Verify one same-VLAN path and one cross-VLAN path.</td>
+      <td><a href="../docs/srwe-bridge.md#04-inter-vlan-routing">Module notes</a><br /><a href="../presentations/originals/lecture-10.pdf">Lecture</a></td>
+      <td>Verify one same-VLAN path and one cross-VLAN path.<br /><a href="../labs/guided/inter-vlan-routing.md">Build the ROAS and SVI topologies</a></td>
     </tr>
   </tbody>
   <tbody>
@@ -248,7 +248,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
     <tr>
       <td>6</td>
       <td><strong>EtherChannel</strong><br />LACP, PAgP, and compatible member settings.</td>
-      <td><a href="../docs/srwe-bridge.md#06-etherchannel">Module notes</a></td>
+      <td><a href="../docs/srwe-bridge.md#06-etherchannel">Module notes</a><br /><a href="../presentations/originals/lecture-11.pdf">Lecture</a></td>
       <td>Verify both members, then check forwarding after removing one.</td>
     </tr>
   </tbody>
@@ -314,14 +314,23 @@ The checkpoints and midterms are practice assessments for this repository, not C
     <tr>
       <td>15</td>
       <td><strong>IP Static Routing</strong><br />IPv4 and IPv6 static, default, and floating routes.</td>
-      <td><a href="../docs/srwe-bridge.md#15-ip-static-routing">Module notes</a></td>
-      <td>Verify primary and backup routes.</td>
+      <td><a href="../docs/srwe-bridge.md#15-ip-static-routing">Module notes</a><br /><a href="../presentations/originals/lecture-07.pdf">Lecture</a></td>
+      <td>Verify primary and backup routes.<br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab12-static-routing.pka">Packet Tracer Lab 12 (.pka)</a></td>
     </tr>
     <tr>
       <td>16</td>
       <td><strong>Troubleshoot Static and Default Routes</strong><br />Forward and return paths, next-hop reachability, and diagnosis.</td>
       <td><a href="../docs/srwe-bridge.md#16-troubleshoot-static-and-default-routes">Module notes</a></td>
       <td>Find the first failing hop and confirm the repair.</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>Practice</td>
+      <th scope="row">Additional activities</th>
+      <td><strong>Packet Tracer Lab 11</strong></td>
+      <td>See the task instructions inside each activity.</td>
+      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11a.pka">Lab 11A (.pka)</a><br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11b.pka">Lab 11B (.pka)</a></td>
     </tr>
   </tbody>
 </table>
@@ -337,7 +346,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td>1</td>
       <th scope="rowgroup" rowspan="2">OSPF</th>
       <td><a href="ensa/01-single-area-ospfv2-concepts.md">Single-Area OSPFv2 Concepts</a><br />Link-state routing, Areas, Link costs, Neighbor states, DR and BDR.</td>
-      <td><a href="../presentations/originals/lecture-08.pdf">Lecture</a></td>
+      <td>Read the linked topic notes.</td>
       <td>Lesson self-check</td>
     </tr>
     <tr>
@@ -354,6 +363,15 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td><strong>OSPF concepts and configuration</strong></td>
       <td><a href="assessments/ensa-ospf.json">Question bank</a></td>
       <td><code>python3 -m ccna quiz ensa-ospf</code></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td><strong>Midterm</strong></td>
+      <th scope="row">Practice exam</th>
+      <td><strong>Cross-book practice midterm</strong>, INF 313 lectures 1-8</td>
+      <td><a href="assessments/midterms.md#inf-313-midterm">Instructions and scoring</a></td>
+      <td><code>python3 -m ccna quiz inf313-midterm</code></td>
     </tr>
   </tbody>
   <tbody>
@@ -448,13 +466,13 @@ The checkpoints and midterms are practice assessments for this repository, not C
     <tr>
       <td>11</td>
       <td><a href="ensa/11-network-design.md">Network Design</a><br />Hierarchical design, Access and distribution roles, Redundancy and growth.</td>
-      <td><a href="../presentations/originals/lecture-10.pdf">Lecture</a></td>
+      <td>Read the linked topic notes.</td>
       <td>Lesson self-check</td>
     </tr>
     <tr>
       <td>12</td>
       <td><a href="ensa/12-network-troubleshooting.md">Network Troubleshooting</a><br />Baseline, Hypothesis, Layer-by-layer isolation, Return path and verification.</td>
-      <td><a href="../presentations/originals/lecture-11.pdf">Lecture</a></td>
+      <td>Read the linked topic notes.</td>
       <td>Record baseline and recovery</td>
     </tr>
   </tbody>
@@ -504,112 +522,6 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td>ENSA cumulative practice</td>
       <td><a href="assessments/ensa-practice.json">Question bank</a></td>
       <td><code>python3 -m ccna quiz ensa-practice</code></td>
-    </tr>
-  </tbody>
-</table>
-
-## INF 313 companion
-
-These readings follow the order of the [INF 313 practice lectures](../docs/inf313-lecture-guide.md). The original PDFs are hosted here. The ITN, SRWE, ENSA, and supplemental sections remain part of the full CCNA guide.
-
-<table>
-  <thead>
-    <tr><th scope="col">No.</th><th scope="col">Section</th><th scope="col">Topic</th><th scope="col">Readings</th><th scope="col">Due</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>1</td>
-      <th scope="rowgroup" rowspan="7">Network fundamentals</th>
-      <td><strong>Introduction to Computer Networks</strong></td>
-      <td><a href="itn/01-networking-today.md">Networking Today</a>, <a href="itn/03-protocols-and-models.md">Protocols and Models</a><br /><a href="../presentations/originals/lecture-01.pdf">Lecture</a></td>
-      <td>Install the simulator, sketch a LAN</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td><strong>Basic IOS Configuration and CLI</strong></td>
-      <td><a href="itn/02-basic-switch-and-end-device-configuration.md">Basic Switch and End Device Configuration</a>, <a href="itn/10-basic-router-configuration.md">Basic Router Configuration</a><br /><a href="../presentations/originals/lecture-02.pdf">Lecture</a></td>
-      <td><a href="../labs/switch-access-management/README.md">Practice IOS management</a></td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td><strong>Application Layer Protocols</strong></td>
-      <td><a href="itn/15-application-layer.md">Application Layer</a><br /><a href="../presentations/originals/lecture-03.pdf">Lecture</a></td>
-      <td>Compare a DNS lookup and an HTTP request</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td><strong>Transport Layer</strong></td>
-      <td><a href="itn/14-transport-layer.md">Transport Layer</a><br /><a href="../presentations/originals/lecture-04.pdf">Lecture</a></td>
-      <td>Trace a TCP connection</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td><strong>Network Layer and IPv4 Subnetting</strong></td>
-      <td><a href="itn/08-network-layer.md">Network Layer</a>, <a href="itn/11-ipv4-addressing.md">IPv4 Addressing</a><br /><a href="../presentations/originals/lecture-05.pdf">Lecture</a></td>
-      <td>Submit an IPv4 address plan</td>
-    </tr>
-    <tr>
-      <td>6</td>
-      <td><strong>IPv6 Subnetting and ICMP</strong></td>
-      <td><a href="itn/12-ipv6-addressing.md">IPv6 Addressing</a>, <a href="itn/13-icmp.md">ICMP</a>, <a href="extended/04-ipv6.md">IPv6 practice</a><br /><a href="../presentations/originals/lecture-06.pdf">Lecture</a></td>
-      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab5-ipv6-icmp.pka">Packet Tracer Lab 5 (.pka)</a></td>
-    </tr>
-    <tr>
-      <td>7</td>
-      <td><strong>Routing Concepts and Static Routing</strong></td>
-      <td><a href="itn/08-network-layer.md">Network Layer</a>, <a href="extended/02-routing.md">Routing practice</a><br /><a href="../presentations/originals/lecture-07.pdf">Lecture</a></td>
-      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab12-static-routing.pka">Packet Tracer Lab 12 (.pka)</a></td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td>8</td>
-      <th scope="row">OSPF</th>
-      <td><strong>OSPF Dynamic Routing</strong></td>
-      <td><a href="ensa/01-single-area-ospfv2-concepts.md">Single-Area OSPFv2 Concepts</a>, <a href="ensa/02-single-area-ospfv2-configuration.md">Single-Area OSPFv2 Configuration</a><br /><a href="../presentations/originals/lecture-08.pdf">Lecture</a></td>
-      <td><a href="../labs/ospf-static-default/README.md">Verify the OSPF adjacency</a></td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td><strong>Midterm</strong></td>
-      <th scope="row">Practice exam</th>
-      <td><strong>INF 313 review</strong>, lectures 1-8</td>
-      <td><a href="assessments/midterms.md#inf-313-midterm">Instructions and scoring</a></td>
-      <td><code>python3 -m ccna quiz inf313-midterm</code></td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td>9</td>
-      <th scope="row">Ethernet</th>
-      <td><strong>Ethernet, MAC Addressing and ARP</strong></td>
-      <td><a href="itn/07-ethernet-switching.md">Ethernet Switching</a>, <a href="itn/09-address-resolution.md">Address Resolution</a><br /><a href="../presentations/originals/lecture-09.pdf">Lecture</a></td>
-      <td>Read a switch address table and an ARP cache</td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td>10</td>
-      <th scope="rowgroup" rowspan="2">Switching</th>
-      <td><strong>VLAN and Inter-VLAN Routing</strong></td>
-      <td><a href="extended/01-switching.md#worked-lab-routing-across-an-etherchannel-topology">Inter-VLAN routing lab notes</a>, <a href="ensa/11-network-design.md">Network Design</a><br /><a href="../presentations/originals/lecture-10.pdf">Lecture</a></td>
-      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab8-vlan.pka">Packet Tracer Lab 8 (.pka)</a></td>
-    </tr>
-    <tr>
-      <td>11</td>
-      <td><strong>STP and EtherChannel</strong></td>
-      <td><a href="extended/01-switching.md">Switching practice</a>, <a href="ensa/12-network-troubleshooting.md">Network Troubleshooting</a><br /><a href="../presentations/originals/lecture-11.pdf">Lecture</a></td>
-      <td><a href="../labs/vlan-etherchannel/README.md">Verify the trunk and port-channel</a></td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td>11A/B</td>
-      <th scope="row">Additional practice</th>
-      <td><strong>Packet Tracer Lab 11</strong></td>
-      <td>See the instructions inside each activity.</td>
-      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11a.pka">Lab 11A (.pka)</a><br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11b.pka">Lab 11B (.pka)</a></td>
     </tr>
   </tbody>
 </table>

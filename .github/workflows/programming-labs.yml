@@ -1,0 +1,34 @@
+name: Programming labs
+on:
+  push:
+    branches: [main]
+    paths: ['examples/**', '.github/workflows/programming-labs.yml']
+  pull_request:
+    branches: [main]
+    paths: ['examples/**', '.github/workflows/programming-labs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - run: go test ./...
+        working-directory: examples/go-prefix
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: java examples/java-switch/SwitchLab.java --test
+      - run: perl examples/perl-interfaces/interfaces.t
+      - run: |
+          cc -std=c99 -Wall -Wextra -Werror examples/c-checksum/checksum.c examples/c-checksum/test_checksum.c -o "$RUNNER_TEMP/checksum-test"
+          "$RUNNER_TEMP/checksum-test"

@@ -115,3 +115,14 @@ interface g0/1
 ~~~
 
 Use show policy-map interface g0/1 to look for class-counter changes where supported. If you have a lab capture, compare DSCP before and after marking. The counter confirms classification, not what caused delay. If your model lacks MQC, save the plan for an authorized CML image or training device and mark the test NOT VERIFIED.
+
+## Compare route exchange
+
+- [**RIP** (Routing Information Protocol)](../protocols/catalog/rip.md) - Recognize hop-count routing as a historical comparison.
+- [**EIGRP** (Enhanced Interior Gateway Routing Protocol)](../protocols/catalog/eigrp.md) - Compare a Cisco-origin interior routing protocol with OSPF.
+- [**BGP** (Border Gateway Protocol)](../protocols/catalog/bgp.md) - Distinguish policy-based route exchange between autonomous systems from interior routing.
+
+## Default-gateway resilience
+
+- [**HSRP** (Hot Standby Router Protocol)](../protocols/catalog/hsrp.md) - Track a shared virtual gateway and Cisco active/standby roles.
+- [**VRRP** (Virtual Router Redundancy Protocol)](../protocols/catalog/vrrp.md) - Compare the standards-based virtual router approach.

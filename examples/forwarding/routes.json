@@ -1,0 +1,6 @@
+[
+  { "prefix": "0.0.0.0/0", "via": "wan0" },
+  { "prefix": "192.0.2.0/24", "via": "campus" },
+  { "prefix": "192.0.2.128/25", "via": "lab-vlan" },
+  { "prefix": "192.0.2.200/32", "via": "test-host" }
+]

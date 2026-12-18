@@ -1,14 +1,85 @@
-# How network protocols work
+# CCNA protocol index
 
-Follow a packet before memorizing a command. Predict what the device must do, identify the messages that make it happen, and verify the same path in Packet Tracer or an isolated lab.
+Start with the [seven OSI layers](04-osi-model.md), then open a protocol below. Each page explains the job, the messages or decisions in order, the default ports or link identifiers where relevant, and how to verify normal behavior.
 
-| Start here | Protocols and mechanisms |
-| --- | --- |
-| [Link and addressing](01-link-and-addressing.md) | Ethernet, 802.1Q, ARP, IPv6 Neighbor Discovery, Router Advertisement, ICMP, DHCP, and SLAAC |
-| [Transport and applications](02-transport-and-applications.md) | TCP, UDP, DNS, HTTP/TLS, SSH, NTP, SNMP, and Syslog |
-| [Switching, routing, and services](03-switching-routing-and-services.md) | STP, RSTP, LACP, LLDP, CDP, OSPF, EIGRP, BGP, HSRP, NAT/PAT, GRE, and IPsec |
-| [Offline coding examples](../../examples/protocols/README.md) | Executable synthetic models and tests, with explanations of what each block does |
+## Individual protocol pages
 
-Suggested path: follow Ethernet and ARP, then IP and TCP, then DNS and HTTPS. After that, inspect the control protocols that make redundant and routed paths available. See [all course modules](../README.md) and [commands for real equipment](../../docs/ios-command-reference.md).
+### Link, network, and address assignment
 
-The protocol notes are a CCNA-focused guide, not a complete registry of all Internet protocols. The runnable examples do not execute Cisco IOS commands or access real networks.
+- [Ethernet](catalog/ethernet.md)
+- [IEEE 802.1Q](catalog/dot1q.md)
+- [ARP](catalog/arp.md)
+- [IPv4](catalog/ipv4.md)
+- [IPv6](catalog/ipv6.md)
+- [IPv6 Neighbor Discovery](catalog/ndp.md)
+- [SLAAC](catalog/slaac.md)
+- [ICMPv4](catalog/icmpv4.md)
+- [ICMPv6](catalog/icmpv6.md)
+- [DHCPv4](catalog/dhcpv4.md)
+- [DHCPv6](catalog/dhcpv6.md)
+
+### Transport, web, remote access, and file transfer
+
+- [TCP](catalog/tcp.md)
+- [UDP](catalog/udp.md)
+- [QUIC](catalog/quic.md)
+- [TLS](catalog/tls.md)
+- [DNS](catalog/dns.md)
+- [HTTP](catalog/http.md)
+- [HTTPS](catalog/https.md)
+- [SSH](catalog/ssh.md)
+- [Telnet](catalog/telnet.md)
+- [FTP](catalog/ftp.md)
+- [TFTP](catalog/tftp.md)
+- [SFTP](catalog/sftp.md)
+- [SMTP](catalog/smtp.md)
+- [IMAP](catalog/imap.md)
+- [POP3](catalog/pop3.md)
+
+### Switch control, WAN, and access authentication
+
+- [STP](catalog/stp.md)
+- [RSTP](catalog/rstp.md)
+- [LACP](catalog/lacp.md)
+- [CDP](catalog/cdp.md)
+- [LLDP](catalog/lldp.md)
+- [VTP](catalog/vtp.md)
+- [DTP](catalog/dtp.md)
+- [PPP](catalog/ppp.md)
+- [HDLC](catalog/hdlc.md)
+- [IEEE 802.1X](catalog/dot1x.md)
+- [RADIUS](catalog/radius.md)
+- [TACACS+](catalog/tacacs-plus.md)
+
+### Routing, resiliency, and tunneling
+
+- [OSPFv2](catalog/ospfv2.md)
+- [OSPFv3](catalog/ospfv3.md)
+- [RIP](catalog/rip.md)
+- [EIGRP](catalog/eigrp.md)
+- [BGP](catalog/bgp.md)
+- [HSRP](catalog/hsrp.md)
+- [VRRP](catalog/vrrp.md)
+- [NAT](catalog/nat.md)
+- [PAT](catalog/pat.md)
+- [GRE](catalog/gre.md)
+- [IKEv2](catalog/ikev2.md)
+- [IPsec](catalog/ipsec.md)
+
+### Operations and automation
+
+- [NTP](catalog/ntp.md)
+- [SNMP](catalog/snmp.md)
+- [Syslog](catalog/syslog.md)
+- [NETCONF](catalog/netconf.md)
+- [RESTCONF](catalog/restconf.md)
+
+## Packet walkthroughs and exercises
+
+- [Link and addressing protocols](01-link-and-addressing.md)
+- [Transport and application protocols](02-transport-and-applications.md)
+- [Switching, routing, and network services](03-switching-routing-and-services.md)
+- [Compare SSH, Telnet, HTTP, HTTPS, and DHCP](05-application-and-management.md)
+- [Runnable offline Python examples](../../examples/protocols/README.md)
+
+The index covers CCNA-focused protocols and selected supplements. NAT, PAT, and SLAAC are mechanisms rather than standalone transport protocols. Verify any port or protocol observation on an isolated network you are authorized to use.

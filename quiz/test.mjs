@@ -59,11 +59,31 @@ function start(data = bank) {
 
 test('only the designated bank is embedded and data cannot close the script', () => {
   assert.deepEqual(Object.keys(bank), ['questions']);
-  assert.deepEqual(bank.questions, source.questions.map(({ id, prompt, choices, correct, explanation }) =>
-    ({ id, prompt, choices, correct, explanation })));
+  assert.equal(bank.questions.length, source.questions.length);
+  const family = /^(?:Window TCP|OSPF OSPF|Route RT|Flow TCP|Trunk VLAN|Address IPv[46]|STP STP|Design IP[46]|Wildcard ACL|Bundle EC|ARP ARP|Plan IPv[46]|Static RT|Console CLI|Case APP|IPv[46] IP[46]|NAT pool|SVI VLAN|Ticket NF|Frame ETH|Topology NF|ACL trace|ACL interface)-[0-9]+:[ \t]*/i;
+  const wrapper = /^(?:(?:Review|Variant) +[0-9]+(?: *\((?:week|module) +[0-9]+\))?|(?:Week|Module) +[0-9]+):[ \t]*/i;
+  for (const [i, original] of source.questions.entries()) {
+    const { id, prompt, choices, correct, explanation } = original;
+    let expected = prompt;
+    for (;;) {
+      const candidate = expected.replace(wrapper, '').replace(family, '');
+      if (candidate === expected) break;
+      expected = candidate;
+    }
+    assert.deepEqual(bank.questions[i], { id, prompt: expected.trim() ? expected : prompt, choices, correct, explanation });
+  }
   assert.equal(new Set(bank.questions.map(q => q.id)).size, bank.questions.length);
   assert.doesNotMatch(serialized, /[<>&]/);
   assert.doesNotMatch(html, /<select\\b|<script[^>]+ src=|<link[^>]+ href=/);
+});
+
+test('the reported Review week and trunk IDs are stripped without changing 802.1Q', {skip: !stored}, () => {
+  const prefix = 'Review 365171 (week 10): Trunk VLAN-267656: ';
+  const original = source.questions.find(q => q.prompt.startsWith(prefix));
+  assert.ok(original, 'expected the reported source question');
+  const display = bank.questions.find(q => q.id === original.id).prompt;
+  assert.equal(display, original.prompt.slice(prefix.length));
+  assert.match(display, /^On an 802\.1Q trunk,/);
 });
 
 const group = view => view.question.children[0];

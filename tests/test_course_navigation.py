@@ -37,7 +37,7 @@ class NavigationTests(unittest.TestCase):
         tables = [ElementTree.fromstring(table) for table in re.findall(r"<table>.*?</table>", course, re.S)]
         self.assertEqual(len(tables), 4)
         self.assertEqual([sum(len(body.findall("tr")) for body in table.findall("tbody"))
-                          for table in tables], [25, 5, 21, 12])
+                          for table in tables], [25, 16, 23, 12])
         for table in tables:
             self.assertEqual(len(table.findall("./thead/tr/th")), 5)
             groups = table.findall("tbody")

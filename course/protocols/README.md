@@ -54,6 +54,7 @@ Find the protocol by what you are trying to verify. Open its entry for message o
 | [**STP** (Spanning Tree Protocol)](catalog/stp.md) | Prevents Layer 2 loops by selecting a forwarding tree. |
 | [**RSTP** (Rapid Spanning Tree Protocol)](catalog/rstp.md) | Recalculates the spanning tree more quickly when conditions allow. |
 | [**LACP** (Link Aggregation Control Protocol)](catalog/lacp.md) | Negotiates which links join a logical bundle. |
+| [**PAgP** (Port Aggregation Protocol)](catalog/pagp.md) | Negotiates EtherChannel members on compatible Cisco switches. |
 | [**CDP** (Cisco Discovery Protocol)](catalog/cdp.md) | Advertises directly connected Cisco device and port information. |
 | [**LLDP** (Link Layer Discovery Protocol)](catalog/lldp.md) | Advertises neighbor identity and port information across vendors. |
 | [**VTP** (VLAN Trunking Protocol)](catalog/vtp.md) | Distributes VLAN database information in a compatible Cisco domain. |
@@ -61,6 +62,7 @@ Find the protocol by what you are trying to verify. Open its entry for message o
 | [**PPP** (Point-to-Point Protocol)](catalog/ppp.md) | Encapsulates traffic across a point-to-point link and negotiates link options. |
 | [**HDLC** (High-Level Data Link Control)](catalog/hdlc.md) | Frames traffic on serial links and related point-to-point media. |
 | [IEEE 802.1X](catalog/dot1x.md) | Controls access through a switch port or network authenticator. |
+| [**CAPWAP** (Control and Provisioning of Wireless Access Points)](catalog/capwap.md) | Connects managed APs to a wireless controller. |
 | [**RADIUS** (Remote Authentication Dial-In User Service)](catalog/radius.md) | Supports centralized authentication, authorization, and accounting. |
 | [**TACACS+** (Terminal Access Controller Access-Control System Plus)](catalog/tacacs-plus.md) | Supports centralized administration and command authorization. |
 

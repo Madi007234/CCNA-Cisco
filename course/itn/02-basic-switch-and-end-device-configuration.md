@@ -73,3 +73,24 @@ flowchart LR
 
 - [**SSH** (Secure Shell)](../protocols/catalog/ssh.md) - Use encrypted management on authorized devices.
 - [Telnet](../protocols/catalog/telnet.md) - Recognize legacy cleartext management and why to disable it.
+
+## Read configuration in smaller pieces
+
+These IOS output filters change only what you see, not the running configuration. Use a non-sensitive lab configuration and redact secrets, keys, and management addresses before sharing any results.
+
+| Filter | Example | What a useful result looks like |
+|---|---|---|
+| `section` | `show running-config \| section ^interface` | Interface headings with their associated subcommands. |
+| `include` | `show running-config \| include ^hostname` | Only matching lines, such as the configured hostname. |
+| `begin` | `show running-config \| begin ^interface` | Output starting at the first matching heading and continuing to the end. |
+| `exclude` | `show running-config \| exclude ^!` | Everything except lines that start with the configuration separator. |
+
+The patterns are regular expressions. The caret anchors a match to the start of a line. A missing line can mean your pattern did not match the indentation or case. An output filter is not access control or reliable secret redaction. Check `show running-config | ?` to see what your IOS image supports.
+
+## Boot and owner-authorized recovery
+
+At startup, a platform initializes hardware, uses its bootloader and boot settings to select a system image, brings up IOS or IOS XE, and loads a saved startup configuration into running state when applicable. The exact components and fallback behavior vary by platform. A working running configuration may differ from what the device will load next, so verify before saving and record `show version` and applicable boot status as part of the maintenance baseline.
+
+If access is lost on equipment you administer, use the organization's authorized recovery process. Identify the exact model, software release, encryption or password-recovery policy, backup status, and outage implications. Have an approved rollback plan. Do not reuse generic bootloader instructions across models.
+
+References: [Cisco IOS command filters](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/Cisco_IOS_Configuration_Fundamentals_Command_Reference/show_through_show_fm_summary.html) and [Cisco's official IOS and IOS XE router password-recovery guidance](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-16/217045-troubleshoot-password-recovery-in-cisco.html).

@@ -105,6 +105,37 @@ O    10.10.2.0/24 [110/2] via 10.0.12.2, GigabitEthernet0/1
 | Neighbor is FULL, but the remote LAN route is missing | Check the LAN interface status and whether it participates in area 0 on the router that owns the LAN. Look for the advertised prefix and any better route on the receiving router. |
 | Remote route exists, but the remote PC is unreachable | Check both hosts' masks and gateways, the reverse route, and any lab access list. Test the router's LAN address before testing the host. |
 
+### OSPF timers and election
+
+A Hello discovers peers, and the Dead Interval determines when an unheard peer is declared down. Many Cisco broadcast links default to 10 and 40 seconds, but verify both ends with `show ip ospf interface`. A mismatch can prevent adjacency. On broadcast Ethernet, DR and BDR elections prefer higher interface priority, then higher router ID. Priority zero makes a router ineligible. An existing DR is not replaced simply because a higher-priority router appears. Two DROTHER peers can correctly remain 2-WAY.
+
+On an isolated broadcast Ethernet lab, apply matching timer values on both routers. Set a higher OSPF priority only on the intended DR, before the initial election. Router priority does not influence a point-to-point interface because that network type has no DR election.
+
+```ios
+interface gigabitEthernet0/1
+ ip ospf hello-interval 5
+ ip ospf dead-interval 20
+ ip ospf priority 120
+```
+
+Change the last value as appropriate on the peer. Compare `show ip ospf interface gigabitEthernet0/1` on both routers and verify the DR and BDR roles rather than assuming the larger value immediately changes the elected DR.
+
+### Default origination and reference bandwidth
+
+On a lab edge with a verified default route, `default-information originate` advertises it. The optional `always` can advertise a default without a usable exit, so do not use it as a troubleshooting shortcut. Check for the external default on the neighbor and prove a return path. Cost normally depends on reference bandwidth divided by interface bandwidth unless overridden. A 100 Mbps reference can leave 1 Gbps and 10 Gbps with the same cost. In an isolated lab, apply the same `auto-cost reference-bandwidth 10000` on each router for costs 10 and 1 respectively, then inspect interface costs and route selection.
+
+On the lab edge with an installed default route, enable origination in the existing OSPF process. Apply the reference bandwidth consistently to the other lab routers, but originate the default only at the intended edge.
+
+```ios
+router ospf 10
+ auto-cost reference-bandwidth 10000
+ default-information originate
+```
+
+On a neighbor, use `show ip route 0.0.0.0` and check the next hop. Test a destination behind the lab edge and its return path. The configuration line alone does not prove that an exit exists.
+
+Reference: [OSPFv2](https://www.rfc-editor.org/rfc/rfc2328).
+
 ### Practice
 
 In your simulator only, temporarily make R2's transit interface passive. Compare the state before the change and after the Dead interval expires. Restore the configuration, then describe what changed in the neighbor table and routing table.

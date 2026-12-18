@@ -2,7 +2,7 @@ import re
 import unittest
 from pathlib import Path
 
-from tools.build_topic_index import curriculum_subtopics, generate
+from tools.build_topic_index import curriculum_subtopics, generate, headings
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,6 +32,18 @@ class StudyMapTests(unittest.TestCase):
         self.assertNotIn('## Supplemental study and reference', curriculum)
         self.assertEqual(index.count('(protocols/README.md)'), 1)
 
+    def test_srwe_curriculum_points_to_all_sixteen_modules(self):
+        course = (ROOT / "course/README.md").read_text(encoding="utf-8")
+        guide = (ROOT / "docs/srwe-bridge.md").read_text(encoding="utf-8")
+        referenced = re.findall(r'href="\.\./docs/srwe-bridge\.md#(\d{2}-[\w-]+)"', course)
+        expected = [slug for level, name, slug in headings(guide)
+                    if level == 2 and re.match(r"^\d{2}[. ]", name)]
+        self.assertEqual(len(expected), 16)
+        self.assertEqual(referenced, expected)
+        index = generate()
+        for slug in expected:
+            self.assertEqual(index.count(f"../docs/srwe-bridge.md#{slug})"), 1)
+
     def test_every_original_lecture_is_linked_in_curriculum(self):
         course = (ROOT / 'course/README.md').read_text(encoding='utf-8')
         filenames = set(re.findall(r'presentations/originals/(lecture-\d+\.pdf)"', course))
@@ -54,9 +66,10 @@ class StudyMapTests(unittest.TestCase):
         course = ROOT / 'course'
         expected = {p.stem for p in (course / 'protocols/catalog').glob('*.md')}
         relevant = ('itn', 'ensa', 'extended')
-        notes = (p for section in relevant for p in (course / section).glob('[0-9]*.md'))
+        notes = [p for section in relevant for p in (course / section).glob('[0-9]*.md')]
+        notes.append(ROOT / 'docs/srwe-bridge.md')
         found = {slug for note in notes for slug in re.findall(
-            r'\]\(\.\./protocols/catalog/([^\s)]+)\.md\)', note.read_text(encoding='utf-8')
+            r'\]\(\.\./(?:course/)?protocols/catalog/([^\s)]+)\.md\)', note.read_text(encoding='utf-8')
         )}
         self.assertEqual(found, expected)
         switching = (course / 'extended/01-switching.md').read_text(encoding='utf-8')

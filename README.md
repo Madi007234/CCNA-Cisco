@@ -11,9 +11,22 @@ Learn networking by building it. Follow a frame through a switch, route between 
 | **Look up a protocol** | [Protocol reference](course/protocols/README.md) - the OSI layers, individual protocols, and packet walkthroughs. |
 | **Check what I remember** | [Mixed practice quiz](https://madi007234.github.io/CCNA-Cisco/) - answer a short round, review misses, and try them again. |
 
-### Your first lab
+## How to use this course
 
-Connect two LANs to one router. Give each LAN its own IPv4 and IPv6 prefix. Before you ping, predict which gateway each PC will use. Then compare the router's interface state, its connected routes, and your end-to-end result. The checker reviews the configuration, the simulator shows whether traffic actually gets through.
+1. **Choose a module.** In the curriculum, read the topic and open **Lecture** if slides are available. Keep the protocol reference nearby when a packet or command is unfamiliar.
+2. **Work in your own fork.** Fork the repository on GitHub, clone your fork, and create a work branch for the lab. The student lab guide walks through these steps and explains how to turn on Actions in your fork.
+3. **Build and verify.** Start with `router-dual-stack`. Configure both LANs, predict the gateway and next hop, and test IPv4 and IPv6 reachability. Export each device's IOS configuration into `submissions/` using the device names listed in the lab.
+4. **Grade and review.** From the checkout root, run the checker. Fix failed checks and rerun it. The checker validates the exported configuration, not live traffic. Confirm forwarding in Packet Tracer or on authorized lab equipment. Use a mixed quiz round to revisit weak topics.
+
+```sh
+# macOS or Linux
+python3 -m ccna grade router-dual-stack submissions
+```
+
+```powershell
+# Windows PowerShell
+py -3 -m ccna grade router-dual-stack submissions
+```
 
 ## Keep nearby
 

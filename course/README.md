@@ -20,7 +20,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
     </tr>
     <tr>
       <td>2</td>
-      <td><a href="itn/02-basic-switch-and-end-device-configuration.md">Basic Switch and End Device Configuration</a><br />Console and CLI modes, Hostnames, Device and host addresses, Management interfaces, Verify and save.</td>
+      <td><a href="itn/02-basic-switch-and-end-device-configuration.md">Basic Switch and End Device Configuration</a><br />CLI modes and output filters, IP management, verification, saving, IOS boot, and authorized recovery.</td>
       <td><a href="../presentations/originals/lecture-02.pdf">Lecture</a></td>
       <td><a href="../labs/switch-access-management/README.md">Switch setup</a></td>
     </tr>
@@ -80,8 +80,8 @@ The checkpoints and midterms are practice assessments for this repository, not C
     <tr>
       <td>8</td>
       <th scope="rowgroup" rowspan="3">Communicating between networks</th>
-      <td><a href="itn/08-network-layer.md">Network Layer</a><br />IP packet and hop, IPv4 and IPv6 headers, Routing table, Default gateway.</td>
-      <td><a href="../presentations/originals/lecture-05.pdf">Lecture</a><br /><a href="../presentations/originals/lecture-07.pdf">Lecture</a></td>
+      <td><a href="itn/08-network-layer.md">Network Layer</a><br />IP packet and hop, IPv4 and IPv6 headers, default gateway, longest prefix match, administrative distance, and path MTU.</td>
+      <td><a href="../presentations/originals/lecture-05.pdf">Lecture</a><br /><a href="../presentations/originals/lecture-07.pdf">Lecture</a><br /><a href="deep-dive/01-mtu-mss-pmtud.md">Path MTU deep dive</a></td>
       <td>Lesson self-check</td>
     </tr>
     <tr>
@@ -119,14 +119,14 @@ The checkpoints and midterms are practice assessments for this repository, not C
     <tr>
       <td>11</td>
       <th scope="rowgroup" rowspan="3">IP addressing</th>
-      <td><a href="itn/11-ipv4-addressing.md">IPv4 Addressing</a><br />Network and host portions, Prefix length, Unicast, broadcast, and multicast, Subnetting, VLSM.</td>
+      <td><a href="itn/11-ipv4-addressing.md">IPv4 Addressing</a><br />IPv4 network boundaries, host capacity, broadcast, and worked Variable Length Subnet Masking (VLSM) plans.</td>
       <td><a href="../presentations/originals/lecture-05.pdf">Lecture</a></td>
       <td>Calculate three subnets</td>
     </tr>
     <tr>
       <td>12</td>
-      <td><a href="itn/12-ipv6-addressing.md">IPv6 Addressing</a><br />IPv6 compression, Address types, Link-local addresses, Prefixes, SLAAC and DHCPv6.</td>
-      <td><a href="../presentations/originals/lecture-06.pdf">Lecture</a></td>
+      <td><a href="itn/12-ipv6-addressing.md">IPv6 Addressing</a><br />IPv6 compression, global and unique local unicast, link-local, solicited-node multicast, modified EUI-64, /56 and /60 subnetting into /64 LANs, SLAAC, and DHCPv6.</td>
+      <td><a href="../presentations/originals/lecture-06.pdf">Lecture</a><br /><a href="deep-dive/02-ipv6-ra-neighbor-discovery.md">IPv6 discovery deep dive</a></td>
       <td>Verify IPv6 addresses</td>
     </tr>
     <tr>
@@ -213,46 +213,115 @@ The checkpoints and midterms are practice assessments for this repository, not C
   <tbody>
     <tr>
       <td>1</td>
-      <th scope="row">Switching</th>
-      <td>Access VLANs, trunk negotiation, native VLANs, and inter-VLAN routing</td>
-      <td><a href="extended/01-switching.md#vlans-trunks-and-neighbor-discovery">VLAN and trunk protocols</a></td>
-      <td><a href="../labs/vlan-etherchannel/README.md">VLAN and EtherChannel lab</a></td>
+      <th scope="rowgroup" rowspan="4">Switching fundamentals</th>
+      <td><strong>Basic Device Configuration</strong><br />Console, management IP, secure remote access, and saved configuration.</td>
+      <td><a href="../docs/srwe-bridge.md#01-basic-device-configuration">Module notes</a></td>
+      <td>Verify management access and save a baseline.</td>
     </tr>
-  </tbody>
-  <tbody>
     <tr>
       <td>2</td>
-      <th scope="row">Loop prevention</th>
-      <td>STP and RSTP, link aggregation, and basic switch protection</td>
-      <td><a href="extended/01-switching.md#loop-prevention-and-link-aggregation">STP, RSTP, and LACP</a></td>
-      <td>Verify root bridge and bundled links</td>
+      <td><strong>Switching Concepts</strong><br />MAC learning, known and unknown unicast, and forwarding decisions.</td>
+      <td><a href="../docs/srwe-bridge.md#02-switching-concepts">Module notes</a></td>
+      <td>Compare the MAC table before and after traffic.</td>
     </tr>
-  </tbody>
-  <tbody>
     <tr>
       <td>3</td>
-      <th scope="row">Wireless</th>
-      <td>Access points, WLAN security, guest VLANs, and client verification</td>
-      <td><a href="../docs/srwe-bridge.md">SRWE wireless guide</a></td>
-      <td>Build staff and guest WLANs</td>
+      <td><strong>VLANs</strong><br />Access and trunk ports, IEEE 802.1Q, DTP, and VTP.</td>
+      <td><a href="../docs/srwe-bridge.md#03-vlans">Module notes</a></td>
+      <td>Verify access VLANs and the trunk allowlist.</td>
     </tr>
-  </tbody>
-  <tbody>
     <tr>
       <td>4</td>
-      <th scope="row">Address services</th>
-      <td>DHCPv4, DHCPv6, SLAAC, and first-hop redundancy</td>
-      <td><a href="extended/04-ipv6.md">IPv6 practice</a>, <a href="protocols/catalog/hsrp.md">HSRP</a></td>
-      <td>Verify a lease, default route, and failover</td>
+      <td><strong>Inter-VLAN Routing</strong><br />Legacy routed ports, router-on-a-stick, and Layer 3 switch SVIs.</td>
+      <td><a href="../docs/srwe-bridge.md#04-inter-vlan-routing">Module notes</a></td>
+      <td>Verify one same-VLAN path and one cross-VLAN path.</td>
     </tr>
   </tbody>
   <tbody>
     <tr>
       <td>5</td>
-      <th scope="row">Routing</th>
-      <td>Static routes, default routes, and floating backups</td>
-      <td><a href="extended/02-routing.md">Routing practice</a></td>
-      <td><a href="../examples/forwarding/README.md">JavaScript route lookup</a></td>
+      <th scope="rowgroup" rowspan="2">Redundancy and aggregation</th>
+      <td><strong>STP Concepts</strong><br />Root election, roles, Rapid STP, PortFast, and BPDU Guard.</td>
+      <td><a href="../docs/srwe-bridge.md#05-stp-concepts">Module notes</a></td>
+      <td>Identify the root and a non-forwarding path.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><strong>EtherChannel</strong><br />LACP, PAgP, and compatible member settings.</td>
+      <td><a href="../docs/srwe-bridge.md#06-etherchannel">Module notes</a></td>
+      <td>Verify both members, then check forwarding after removing one.</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>7</td>
+      <th scope="rowgroup" rowspan="3">Address services and gateway resilience</th>
+      <td><strong>DHCPv4</strong><br />Lease exchange, pools, and DHCP relay with ip helper-address.</td>
+      <td><a href="../docs/srwe-bridge.md#07-dhcpv4">Module notes</a></td>
+      <td>Verify a lease from another subnet.</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><strong>SLAAC and DHCPv6 Concepts</strong><br />Router Advertisements, stateless DHCPv6, and stateful DHCPv6.</td>
+      <td><a href="../docs/srwe-bridge.md#08-slaac-and-dhcpv6-concepts">Module notes</a></td>
+      <td>Record the source of the address, DNS, and default route.</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><strong>FHRP Concepts</strong><br />Virtual gateways, HSRPv1 and v2, priority, and preemption.</td>
+      <td><a href="../docs/srwe-bridge.md#09-fhrp-concepts">Module notes</a></td>
+      <td>Verify the active gateway before and after failover.</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>10</td>
+      <th scope="rowgroup" rowspan="2">LAN security</th>
+      <td><strong>LAN Security Concepts</strong><br />Layer 2 trust boundaries, access control, and defensive baselines.</td>
+      <td><a href="../docs/srwe-bridge.md#10-lan-security-concepts">Module notes</a></td>
+      <td>Match each control to the risk it reduces.</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td><strong>Switch Security Configuration</strong><br />Port security, sticky MAC, DHCP snooping, DAI, and STP protections.</td>
+      <td><a href="../docs/srwe-bridge.md#11-switch-security-configuration">Module notes</a></td>
+      <td>Check bindings, trusted uplinks, and port-security state.</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>12</td>
+      <th scope="rowgroup" rowspan="2">Wireless</th>
+      <td><strong>WLAN Concepts</strong><br />Independent and controller-managed APs, CAPWAP, AP modes, and roaming.</td>
+      <td><a href="../docs/srwe-bridge.md#12-wlan-concepts">Module notes</a><br /><a href="deep-dive/03-wireless-roaming-and-rf.md">Wireless roaming deep dive</a></td>
+      <td>Explain what belongs on the control and data paths.</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td><strong>WLAN Configuration</strong><br />WLC network mapping, WLAN authentication, and client verification.</td>
+      <td><a href="../docs/srwe-bridge.md#13-wlan-configuration">Module notes</a></td>
+      <td>Verify association, authentication, and an address lease.</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>14</td>
+      <th scope="rowgroup" rowspan="3">Routing</th>
+      <td><strong>Routing Concepts</strong><br />Longest prefix match, route sources, and next-hop selection.</td>
+      <td><a href="../docs/srwe-bridge.md#14-routing-concepts">Module notes</a></td>
+      <td>Predict which installed route forwards a packet.</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td><strong>IP Static Routing</strong><br />IPv4 and IPv6 static, default, and floating routes.</td>
+      <td><a href="../docs/srwe-bridge.md#15-ip-static-routing">Module notes</a></td>
+      <td>Verify primary and backup routes.</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td><strong>Troubleshoot Static and Default Routes</strong><br />Forward and return paths, next-hop reachability, and diagnosis.</td>
+      <td><a href="../docs/srwe-bridge.md#16-troubleshoot-static-and-default-routes">Module notes</a></td>
+      <td>Find the first failing hop and confirm the repair.</td>
     </tr>
   </tbody>
 </table>
@@ -273,7 +342,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
     </tr>
     <tr>
       <td>2</td>
-      <td><a href="ensa/02-single-area-ospfv2-configuration.md">Single-Area OSPFv2 Configuration</a><br />Router ID, interface and network configuration, passive interfaces, neighbor and route output, troubleshooting.</td>
+      <td><a href="ensa/02-single-area-ospfv2-configuration.md">Single-Area OSPFv2 Configuration</a><br />Router ID, passive interfaces, Hello and Dead timers, DR and BDR, default-route origination, reference bandwidth, and verification.</td>
       <td><a href="../presentations/originals/lecture-08.pdf">Lecture</a></td>
       <td><a href="../labs/ospf-static-default/README.md">OSPF routing lab</a></td>
     </tr>
@@ -291,7 +360,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
     <tr>
       <td>3</td>
       <th scope="rowgroup" rowspan="3">Network security</th>
-      <td><a href="ensa/03-network-security-concepts.md">Network Security Concepts</a><br />Threats and risk, Layered controls, Secure management, Monitoring and cryptography.</td>
+      <td><a href="ensa/03-network-security-concepts.md">Network Security Concepts</a><br />Social engineering, malware, denial of service, spoofing, secure management, cryptography, and AAA with TACACS+ and RADIUS.</td>
       <td><a href="ensa/03-network-security-concepts.md">Lesson notes</a></td>
       <td>Lesson self-check</td>
     </tr>
@@ -327,7 +396,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
     </tr>
     <tr>
       <td>7</td>
-      <td><a href="ensa/07-wan-concepts.md">WAN Concepts</a><br />WAN topology, Provider links, Serial and Ethernet options, Resilience trade-offs.</td>
+      <td><a href="ensa/07-wan-concepts.md">WAN Concepts</a><br />WAN topology, provider links, serial and Ethernet options, resilience, IaaS/PaaS/SaaS, and public/private/hybrid cloud.</td>
       <td><a href="ensa/07-wan-concepts.md">Lesson notes</a></td>
       <td>Lesson self-check</td>
     </tr>
@@ -359,16 +428,22 @@ The checkpoints and midterms are practice assessments for this repository, not C
   <tbody>
     <tr>
       <td>9</td>
-      <th scope="rowgroup" rowspan="4">Operations and troubleshooting</th>
+      <th scope="rowgroup" rowspan="5">Operations and troubleshooting</th>
       <td><a href="ensa/09-qos-concepts.md">QoS Concepts</a><br />Classification and marking, Queueing, Scheduling, Shaping and policing.</td>
       <td><a href="ensa/09-qos-concepts.md">Lesson notes</a></td>
       <td>Lesson self-check</td>
     </tr>
     <tr>
       <td>10</td>
-      <td><a href="ensa/10-network-management.md">Network Management</a><br />Time synchronization, Syslog, SNMP, Discovery and operational evidence.</td>
+      <td><a href="ensa/10-network-management.md">Network Management</a><br />NTP roles and stratum, Syslog severities, and SNMPv2c versus SNMPv3.</td>
       <td><a href="ensa/10-network-management.md">Lesson notes</a></td>
       <td>Lesson self-check</td>
+    </tr>
+    <tr>
+      <td>10a</td>
+      <td><strong>Discovery Protocols</strong><br />CDP and LLDP, device and port identity, and neighbor verification.</td>
+      <td><a href="ensa/10-network-management.md#discovery-cdp-and-lldp">Topic notes</a></td>
+      <td>Compare discovered ports on the two ends of a link.</td>
     </tr>
     <tr>
       <td>11</td>
@@ -395,15 +470,21 @@ The checkpoints and midterms are practice assessments for this repository, not C
   <tbody>
     <tr>
       <td>13</td>
-      <th scope="rowgroup" rowspan="2">Emerging technologies</th>
+      <th scope="rowgroup" rowspan="3">Emerging technologies</th>
       <td><a href="ensa/13-network-virtualization.md">Network Virtualization</a><br />Virtual machines, Containers, VRFs, Overlays, Virtualized networks.</td>
       <td><a href="ensa/13-network-virtualization.md">Lesson notes</a></td>
       <td>Lesson self-check</td>
     </tr>
     <tr>
+      <td>13a</td>
+      <td><strong>SDN and Controller-Based Networking</strong><br />Cisco Catalyst Center, SD-Access, underlay, overlay, network planes, and API direction.</td>
+      <td><a href="ensa/13-network-virtualization.md#controller-based-networking-and-sd-access">Topic notes</a></td>
+      <td>Map endpoints, the fabric, and controller workflows.</td>
+    </tr>
+    <tr>
       <td>14</td>
-      <td><a href="ensa/14-network-automation.md">Network Automation</a><br />Structured data, APIs, NETCONF and RESTCONF, Predictive and generative AI, Change validation.</td>
-      <td><a href="ensa/14-network-automation.md">Lesson notes</a></td>
+      <td><a href="ensa/14-network-automation.md">Network Automation</a><br />JSON, XML, and YAML, REST methods and status codes, Ansible, Puppet, Chef, NETCONF, RESTCONF, AI, and change validation.</td>
+      <td><a href="ensa/14-network-automation.md">Lesson notes</a><br /><a href="deep-dive/04-automation-change-validation.md">Change validation deep dive</a></td>
       <td><a href="deep-dive/04-automation-change-validation.md">Change validation lab</a></td>
     </tr>
   </tbody>

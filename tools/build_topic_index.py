@@ -114,6 +114,12 @@ def topic_summary(text, entries):
 
 def generate():
     coverage = curriculum_subtopics()
+    syllabus = (ROOT / "course/README.md").read_text(encoding="utf-8")
+    srwe_coverage = {anchor: unescape(detail) for detail, anchor in re.findall(
+        r'<td><strong>[^<]+</strong><br\s*/?>([^<]+)</td>\s*'
+        r'<td><a href="\.\./docs/srwe-bridge\.md#([^"]+)">',
+        syllabus,
+    )}
     output = [
         "# CCNA study map", "",
         "Use this page to see what each lesson covers. Open a lesson for walkthroughs, examples, and checks.", "",
@@ -134,6 +140,20 @@ def generate():
             if not entries:
                 continue
             _, title, anchor = entries[0]
+            if path == ROOT / "docs/srwe-bridge.md":
+                for entry_num, (level, label, section_anchor) in enumerate(entries):
+                    if level != 2 or not re.match(r"^\d{2}[. ]", label):
+                        continue
+                    sections = []
+                    for sublevel, subtitle, _ in entries[entry_num + 1:]:
+                        if sublevel <= level:
+                            break
+                        if sublevel == 3:
+                            sections.append(subtitle)
+                    detail = srwe_coverage.get(section_anchor) or ", ".join(sections)
+                    detail = detail or "Explanation, worked example, and verification."
+                    output.append(f"| {link(cell(label), path, section_anchor)} | {cell(detail)} |")
+                continue
             topics = coverage.get(path.resolve()) or topic_summary(text, entries)
             output.append(f"| {link(cell(title), path, anchor)} | {cell(topics)} |")
         output.append("")

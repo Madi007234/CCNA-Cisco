@@ -76,3 +76,75 @@ Sources: [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291), [RFC 4861](https://
 - [**NDP** (Neighbor Discovery Protocol)](../protocols/catalog/ndp.md) - Follow Router Advertisements and neighbor resolution.
 - [**SLAAC** (Stateless Address Autoconfiguration)](../protocols/catalog/slaac.md) - Build an address from an advertised prefix.
 - [**DHCPv6** (Dynamic Host Configuration Protocol for IPv6)](../protocols/catalog/dhcpv6.md) - Compare stateful allocation and stateless options. IPv6 hosts learn their default router from Router Advertisements.
+
+## Global, local, and multicast addresses
+
+- **Global unicast:** Current ordinary global unicast allocation is within 2000::/3. A global-looking address does not guarantee reachability. For example, 2001:db8::/32 is reserved for documentation.
+- **Unique local:** FC00::/7 is the ULA block. For local generation, set the L bit to 1, giving FD00::/8. FC00::/8 has the L bit clear and the method for assigning it is not defined by RFC 4193. In a real design, generate a pseudo-random 40-bit Global ID rather than adopting a copied example.
+- **Solicited-node multicast:** Join the group made from FF02::1:FF00:0/104 and the final 24 bits of the assigned unicast or anycast address. Neighbor Discovery can use it for a solicitation. The group is link-local in scope and multiple addresses can map to the same group.
+
+## Worked modified EUI-64 example
+
+1. Start with the invented MAC address `00:1a:2b:3c:4d:5e`.
+2. Insert `ff:fe` between the first and last three octets. Result: `00:1a:2b:ff:fe:3c:4d:5e`.
+3. Flip the universal or local bit in the first octet. `00 XOR 02 = 02`. The interface identifier is `021a:2bff:fe3c:4d5e`.
+4. Combine that identifier with lab prefix `2001:db8:10:1::/64`. The full address is `2001:db8:10:1:21a:2bff:fe3c:4d5e`.
+5. The last three octets are `3c:4d:5e`, so the solicited-node group is `ff02::1:ff3c:4d5e`.
+
+Modified EUI-64 illustrates the calculation but is not how every modern host creates an interface identifier. Check the actual address and multicast groups with `show ipv6 interface` on a supported IOS device.
+
+References: [IANA IPv6 address space](https://www.iana.org/assignments/ipv6-address-space/ipv6-address-space.xhtml), [IPv6 addressing architecture, RFC 4291](https://www.rfc-editor.org/rfc/rfc4291), [Unique Local IPv6 Unicast Addresses, RFC 4193](https://www.rfc-editor.org/rfc/rfc4193).
+
+## IPv6 subnetting step by step
+
+Plan the prefixes first. Choosing a subnet ID is separate from choosing an interface address. In these LAN exercises, each subnet is /64.
+
+1. **Write the parent prefix in full enough to see its boundary.** Each hexadecimal digit carries four bits. A /48 fixes the first three hextets. A /56 also fixes the first two hex digits of the fourth hextet.
+2. **Choose the child prefix size.** Moving from /56 to /64 gives you `64 - 56 = 8` subnet bits. That gives `2^8 = 256` different /64 LANs, indexed 0–255.
+3. **Convert the subnet index to hex.** Place it only in the available subnet bits. Do not overwrite bits already fixed by the parent prefix. Confirm every child is inside the parent and every VLAN has a different prefix.
+
+### Example: divide a /56 into /64 LANs
+
+Start with `2001:db8:acad:1200::/56`. The `12` in the fourth hextet is fixed, the last two hex digits are free.
+
+| Subnet index | Hex field | Prefix |
+| --- | --- | --- |
+| 0 | `00` | `2001:db8:acad:1200::/64` |
+| 20 decimal | `14` | `2001:db8:acad:1214::/64` |
+| 130 decimal | `82` | `2001:db8:acad:1282::/64` |
+| 255 decimal | `ff` | `2001:db8:acad:12ff::/64` |
+
+For subnet index 20, a lab router might use `2001:db8:acad:1214::1/64` and a host might use `2001:db8:acad:1214::10/64`. IPv6 has no broadcast address. Do not apply IPv4's subtract-two rule to IPv6, or assume every prefix size is used for SLAAC. /64 remains the conventional choice for ordinary SLAAC LANs.
+
+### Example: divide a /60 into /64 LANs
+
+In `2001:db8:208:3a0::/60`, expand the fourth hextet to `03a0`. The first three hex digits in that hextet are fixed, so only the last digit can vary. There are 16 /64s, from `2001:db8:208:3a0::/64` through `2001:db8:208:3af::/64`.
+
+### Verify the prefix boundaries with Python
+
+```python
+from ipaddress import ip_network
+
+parent = ip_network("2001:db8:acad:1200::/56")
+lan_prefixes = list(parent.subnets(new_prefix=64))
+assert len(lan_prefixes) == 256
+assert str(lan_prefixes[20]) == "2001:db8:acad:1214::/64"
+assert str(lan_prefixes[130]) == "2001:db8:acad:1282::/64"
+assert str(lan_prefixes[-1]) == "2001:db8:acad:12ff::/64"
+assert all(lan.subnet_of(parent) for lan in lan_prefixes)
+```
+
+### IPv6 practice tasks
+
+1. How many /64 LANs fit in `2001:db8:8100::/48`? Give the first and last.
+2. Use `2001:db8:7:2b0::/60`. Allocate /64s for decimal indices 3, 10, and 15. Is index 16 valid?
+3. Use `2001:db8:9:3300::/56` and allocate /64s for decimal indices 10, 20, and 99. Configure two LANs in your simulator. Record the prefix, interface address, and route for each. Explain why a host in one LAN needs a router to reach the other.
+
+<details>
+<summary>Check your answers</summary>
+
+1. 65,536 /64s. First: `2001:db8:8100::/64`. Last: `2001:db8:8100:ffff::/64`.
+2. `2001:db8:7:2b3::/64`, `2001:db8:7:2ba::/64`, and `2001:db8:7:2bf::/64`. Index 16 is outside the block.
+3. `2001:db8:9:330a::/64`, `2001:db8:9:3314::/64`, and `2001:db8:9:3363::/64`. The hosts in different /64s are off-link to one another, so the sender must use a router for the destination.
+
+</details>

@@ -15,17 +15,17 @@ Use this page to see what each lesson covers. Open a lesson for walkthroughs, ex
 | Topic | What you will learn |
 | --- | --- |
 | [01. Networking Today](itn/01-networking-today.md#01-networking-today) | Network components, LAN and WAN, Internet access, Reliability and security. |
-| [02. Basic Switch and End Device Configuration](itn/02-basic-switch-and-end-device-configuration.md#02-basic-switch-and-end-device-configuration) | Console and CLI modes, Hostnames, Device and host addresses, Management interfaces, Verify and save. |
+| [02. Basic Switch and End Device Configuration](itn/02-basic-switch-and-end-device-configuration.md#02-basic-switch-and-end-device-configuration) | CLI modes and output filters, IP management, verification, saving, IOS boot, and authorized recovery. |
 | [03. Protocols and Models](itn/03-protocols-and-models.md#03-protocols-and-models) | Rules and protocols, Standards, OSI and TCP/IP, Encapsulation, Data units, Packet walkthrough from DNS to HTTPS. |
 | [04. Physical Layer](itn/04-physical-layer.md#04-physical-layer) | Signals and media, Copper and fiber, Wireless, Bandwidth, throughput, and goodput. |
 | [05. Number Systems](itn/05-number-systems.md#05-number-systems) | Binary, Decimal, Hexadecimal, IPv4 octets, IPv6 notation. |
 | [06. Data Link Layer](itn/06-data-link-layer.md#06-data-link-layer) | Framing and local delivery, MAC addressing, FCS, Media access. |
 | [07. Ethernet Switching](itn/07-ethernet-switching.md#07-ethernet-switching) | Ethernet frames, MAC learning, Unknown unicast, Forwarding choices, Port speed and duplex. |
-| [08. Network Layer](itn/08-network-layer.md#08-network-layer) | IP packet and hop, IPv4 and IPv6 headers, Routing table, Default gateway. |
+| [08. Network Layer](itn/08-network-layer.md#08-network-layer) | IP packet and hop, IPv4 and IPv6 headers, default gateway, longest prefix match, administrative distance, and path MTU. |
 | [09. Address Resolution](itn/09-address-resolution.md#09-address-resolution) | ARP query and reply, Cache, Local versus remote destinations, IPv6 discovery. |
 | [10. Basic Router Configuration](itn/10-basic-router-configuration.md#10-basic-router-configuration) | Router configuration modes, LAN interfaces, IPv4 and IPv6 configuration, Verification. |
-| [11. IPv4 Addressing](itn/11-ipv4-addressing.md#11-ipv4-addressing) | Network and host portions, Prefix length, Unicast, broadcast, and multicast, Subnetting, VLSM. |
-| [12. IPv6 Addressing](itn/12-ipv6-addressing.md#12-ipv6-addressing) | IPv6 compression, Address types, Link-local addresses, Prefixes, SLAAC and DHCPv6. |
+| [11. IPv4 Addressing](itn/11-ipv4-addressing.md#11-ipv4-addressing) | IPv4 network boundaries, host capacity, broadcast, and worked Variable Length Subnet Masking (VLSM) plans. |
+| [12. IPv6 Addressing](itn/12-ipv6-addressing.md#12-ipv6-addressing) | IPv6 compression, global and unique local unicast, link-local, solicited-node multicast, modified EUI-64, /56 and /60 subnetting into /64 LANs, SLAAC, and DHCPv6. |
 | [13. ICMP](itn/13-icmp.md#13-icmp) | ICMPv4 and ICMPv6, Echo, Unreachable and Time Exceeded, Ping and traceroute. |
 | [14. Transport Layer](itn/14-transport-layer.md#14-transport-layer) | Ports and sockets, TCP handshake, Sequencing and flow control, UDP. |
 | [15. Application Layer](itn/15-application-layer.md#15-application-layer) | DNS, DHCP, HTTP and HTTPS, Email, File transfer. |
@@ -36,26 +36,41 @@ Use this page to see what each lesson covers. Open a lesson for walkthroughs, ex
 
 | Topic | What you will learn |
 | --- | --- |
-| [SRWE: from switching to Wi-Fi and backup routing](../docs/srwe-bridge.md#srwe-from-switching-to-wi-fi-and-backup-routing) | How a wireless client reaches a wired network, 1. WLAN: place clients on the intended network, 2. Native VLAN, DTP, and device management, 3. DHCPv4, DHCPv6, and SLAAC, 4. Static routes and high availability, 5. Packet Tracer practice, Lab 1. Staff and guest Wi-Fi, Lab 2. Two IP stacks on one client segment, Lab 3. Backup paths for IPv4 and IPv6 |
+| [01. Basic Device Configuration](../docs/srwe-bridge.md#01-basic-device-configuration) | Console, management IP, secure remote access, and saved configuration. |
+| [02. Switching Concepts](../docs/srwe-bridge.md#02-switching-concepts) | MAC learning, known and unknown unicast, and forwarding decisions. |
+| [03. VLANs](../docs/srwe-bridge.md#03-vlans) | Access and trunk ports, IEEE 802.1Q, DTP, and VTP. |
+| [04. Inter-VLAN Routing](../docs/srwe-bridge.md#04-inter-vlan-routing) | Legacy routed ports, router-on-a-stick, and Layer 3 switch SVIs. |
+| [05. STP Concepts](../docs/srwe-bridge.md#05-stp-concepts) | Root election, roles, Rapid STP, PortFast, and BPDU Guard. |
+| [06. EtherChannel](../docs/srwe-bridge.md#06-etherchannel) | LACP, PAgP, and compatible member settings. |
+| [07. DHCPv4](../docs/srwe-bridge.md#07-dhcpv4) | Lease exchange, pools, and DHCP relay with ip helper-address. |
+| [08. SLAAC and DHCPv6 Concepts](../docs/srwe-bridge.md#08-slaac-and-dhcpv6-concepts) | Router Advertisements, stateless DHCPv6, and stateful DHCPv6. |
+| [09. FHRP Concepts](../docs/srwe-bridge.md#09-fhrp-concepts) | Virtual gateways, HSRPv1 and v2, priority, and preemption. |
+| [10. LAN Security Concepts](../docs/srwe-bridge.md#10-lan-security-concepts) | Layer 2 trust boundaries, access control, and defensive baselines. |
+| [11. Switch Security Configuration](../docs/srwe-bridge.md#11-switch-security-configuration) | Port security, sticky MAC, DHCP snooping, DAI, and STP protections. |
+| [12. WLAN Concepts](../docs/srwe-bridge.md#12-wlan-concepts) | Independent and controller-managed APs, CAPWAP, AP modes, and roaming. |
+| [13. WLAN Configuration](../docs/srwe-bridge.md#13-wlan-configuration) | WLC network mapping, WLAN authentication, and client verification. |
+| [14. Routing Concepts](../docs/srwe-bridge.md#14-routing-concepts) | Longest prefix match, route sources, and next-hop selection. |
+| [15. IP Static Routing](../docs/srwe-bridge.md#15-ip-static-routing) | IPv4 and IPv6 static, default, and floating routes. |
+| [16. Troubleshoot Static and Default Routes](../docs/srwe-bridge.md#16-troubleshoot-static-and-default-routes) | Forward and return paths, next-hop reachability, and diagnosis. |
 
 ## Enterprise Networking, Security and Automation (ENSA)
 
 | Topic | What you will learn |
 | --- | --- |
 | [01 Single-Area OSPFv2 Concepts](ensa/01-single-area-ospfv2-concepts.md#01-single-area-ospfv2-concepts) | Link-state routing, Areas, Link costs, Neighbor states, DR and BDR. |
-| [02 Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md#02-single-area-ospfv2-configuration) | Router ID, interface and network configuration, passive interfaces, neighbor and route output, troubleshooting. |
-| [03 Network Security Concepts](ensa/03-network-security-concepts.md#03-network-security-concepts) | Threats and risk, Layered controls, Secure management, Monitoring and cryptography. |
+| [02 Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md#02-single-area-ospfv2-configuration) | Router ID, passive interfaces, Hello and Dead timers, DR and BDR, default-route origination, reference bandwidth, and verification. |
+| [03 Network Security Concepts](ensa/03-network-security-concepts.md#03-network-security-concepts) | Social engineering, malware, denial of service, spoofing, secure management, cryptography, and AAA with TACACS+ and RADIUS. |
 | [04 ACL Concepts](ensa/04-acl-concepts.md#04-acl-concepts) | First-match evaluation, Standard and extended ACLs, Wildcards, Direction and placement. |
 | [05 ACLs for IPv4 Configuration](ensa/05-acls-for-ipv4-configuration.md#05-acls-for-ipv4-configuration) | Named and numbered lists, Interface attachment, Rule order, Counters and authorized testing. |
 | [06 NAT for IPv4](ensa/06-nat-for-ipv4.md#06-nat-for-ipv4) | Inside and outside roles, Static and dynamic NAT, PAT, Translation verification. |
-| [07 WAN Concepts](ensa/07-wan-concepts.md#07-wan-concepts) | WAN topology, Provider links, Serial and Ethernet options, Resilience trade-offs. |
+| [07 WAN Concepts](ensa/07-wan-concepts.md#07-wan-concepts) | WAN topology, provider links, serial and Ethernet options, resilience, IaaS/PaaS/SaaS, and public/private/hybrid cloud. |
 | [08 VPN and IPsec Concepts](ensa/08-vpn-and-ipsec-concepts.md#08-vpn-and-ipsec-concepts) | Tunneling versus encryption, IPsec, IKE, Security associations and verification. |
 | [09 QoS Concepts](ensa/09-qos-concepts.md#09-qos-concepts) | Classification and marking, Queueing, Scheduling, Shaping and policing. |
-| [10 Network Management](ensa/10-network-management.md#10-network-management) | Time synchronization, Syslog, SNMP, Discovery and operational evidence. |
+| [10 Network Management](ensa/10-network-management.md#10-network-management) | NTP roles and stratum, Syslog severities, and SNMPv2c versus SNMPv3. |
 | [11 Network Design](ensa/11-network-design.md#11-network-design) | Hierarchical design, Access and distribution roles, Redundancy and growth. |
 | [12 Network Troubleshooting](ensa/12-network-troubleshooting.md#12-network-troubleshooting) | Baseline, Hypothesis, Layer-by-layer isolation, Return path and verification. |
 | [13 Network Virtualization](ensa/13-network-virtualization.md#13-network-virtualization) | Virtual machines, Containers, VRFs, Overlays, Virtualized networks. |
-| [14 Network Automation](ensa/14-network-automation.md#14-network-automation) | Structured data, APIs, NETCONF and RESTCONF, Predictive and generative AI, Change validation. |
+| [14 Network Automation](ensa/14-network-automation.md#14-network-automation) | JSON, XML, and YAML, REST methods and status codes, Ansible, Puppet, Chef, NETCONF, RESTCONF, AI, and change validation. |
 
 ## Extended labs
 

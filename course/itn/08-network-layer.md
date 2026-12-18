@@ -64,3 +64,25 @@ In `show ip route`, expect routes marked `C` for both connected networks. IOS ca
 
 - [**IPv4** (Internet Protocol version 4)](../protocols/catalog/ipv4.md) - Follow packet headers and forwarding at each hop.
 - [**IPv6** (Internet Protocol version 6)](../protocols/catalog/ipv6.md) - Compare the IPv6 base header and Hop Limit.
+
+## Longest prefix match is not administrative distance
+
+A route source may propose the same destination prefix as another source. The device can use administrative distance (AD) to prefer one source over another for that exact prefix. If different prefix lengths are installed and both match a packet, the forwarding lookup selects the longest prefix. It does not select the one with the lowest AD across different prefix lengths.
+
+| Route source | Common Cisco IOS default AD |
+|---|---:|
+| Connected | 0 |
+| Static | 1 |
+| External BGP | 20 |
+| Internal EIGRP | 90 |
+| OSPF | 110 |
+| IS-IS | 115 |
+| RIP | 120 |
+| External EIGRP | 170 |
+| Internal BGP | 200 |
+
+Defaults can be changed. An unresolved next hop, policy, or a missing route can prevent an entry from being installed. Metrics compare paths according to the routing protocol's own rules and are not interchangeable between protocols.
+
+**Worked check:** Suppose a static route to 203.0.113.0/24 and an OSPF route to 203.0.113.128/25 are both installed. A packet for 203.0.113.150 follows the /25 even though OSPF's default AD is higher. A packet for 203.0.113.30 follows the /24. If both sources propose the very same /25 and both candidates are otherwise usable, the default static AD of 1 wins over OSPF's 110.
+
+Use `show ip route 203.0.113.150` to see the selected prefix and next hop. In IOS route details, square brackets in brief route display use the order AD/metric.

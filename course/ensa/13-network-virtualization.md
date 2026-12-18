@@ -32,6 +32,14 @@ The same prefix, 10.20.30.0/24, can appear in both STUDY-A and STUDY-B. The inco
 
 **Verify the trace:** Compare `show ip route vrf STUDY-A` with the other lab VRF and record the expected next hop in each. Verify that the test does not assume traffic leaks between the tables.
 
+### Controller-based networking and SD-Access
+
+The data plane forwards packets, the control plane learns and selects paths, and the management plane exposes configuration and operational state. A controller can centralize policy without processing every user packet. A northbound API connects applications to controller services such as inventory. Southbound interfaces connect the controller to infrastructure using supported management protocols or APIs.
+
+Software-Defined Networking (SDN) separates policy and control from local packet forwarding. In Cisco Software-Defined Access (SD-Access), the underlay provides IP reachability. The overlay carries virtual networks. LISP commonly serves the fabric control plane, VXLAN carries overlay traffic and TrustSec can express group-based access policy. Cisco Catalyst Center, previously Cisco DNA Center, manages fabric intent and visibility. Verify the underlying routes, overlay segment membership and application policy separately. A successful API request does not verify forwarding.
+
+Reference: [Cisco validated SD-Access design](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/cisco-validated-solution-profiles/validated_profile_financial_vertical_sda_sdwan.html).
+
 ### Practice
 
 Write down two route entries for the same prefix with different next hops. Identify the context needed before lookup and describe how you would check that route leaking is not configured.

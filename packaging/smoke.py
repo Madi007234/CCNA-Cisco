@@ -9,7 +9,7 @@ from ccna.cli import ROOT
 
 
 def cli(*args, **kwargs):
-    return run([executable, "-m", "ccna", *args], check=True,
+    return run([executable, "-X", "utf8", "-m", "ccna", *args], check=True,
                capture_output=True, text=True, encoding="utf-8", **kwargs)
 
 

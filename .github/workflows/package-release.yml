@@ -1,7 +1,8 @@
 name: Package release
 
 on:
-  create:
+  push:
+    branches: ['release/v*']
   workflow_dispatch:
 
 permissions: {}

@@ -16,6 +16,22 @@ LACP checks which physical links can form Po1. Once they are bundled, STP treats
 
 DHCP snooping uses the port's assigned trust role. The client can request a lease from its access port, and valid server replies arrive on the trusted port. A binding entry, when supported, is better evidence than a ping alone because it ties the learned lease to a VLAN and interface. For 802.1X, verify the authorization state of a legitimate client separately from DHCP address assignment.
 
+## VLANs, trunks, and neighbor discovery
+
+- [IEEE 802.1Q](../protocols/catalog/dot1q.md) - Tags frames so a trunk can carry multiple VLANs.
+- [**DTP** (Dynamic Trunking Protocol)](../protocols/catalog/dtp.md) - Negotiates trunking on supported Cisco ports. It does not tag frames.
+- [**VTP** (VLAN Trunking Protocol)](../protocols/catalog/vtp.md) - Distributes VLAN database information in compatible Cisco domains. It does not negotiate trunks.
+- [**CDP** (Cisco Discovery Protocol)](../protocols/catalog/cdp.md) - Identifies directly connected Cisco neighbors for cabling and uplink checks. It does not establish a trunk.
+- [**LLDP** (Link Layer Discovery Protocol)](../protocols/catalog/lldp.md) - Provides standards-based neighbor discovery for the same operational checks across vendors.
+
+Use `show interfaces trunk` to verify tagging and the allowed VLAN list. Use `show cdp neighbors` or `show lldp neighbors` to confirm which device and port are on the other end. A reported neighbor is not evidence that the link carries the intended VLANs.
+
+## Loop prevention and link aggregation
+
+- [**STP** (Spanning Tree Protocol)](../protocols/catalog/stp.md) - Prevents Layer 2 loops by selecting a loop-free forwarding topology.
+- [**RSTP** (Rapid Spanning Tree Protocol)](../protocols/catalog/rstp.md) - Converges faster than classic spanning tree under supported conditions.
+- [**LACP** (Link Aggregation Control Protocol)](../protocols/catalog/lacp.md) - Negotiates a bundle of compatible links. STP still evaluates the resulting logical link.
+
 ## Topology
 
 - Connect S1 and S2 using Fa0/1 and Fa0/2. These two links form Port-channel 1.

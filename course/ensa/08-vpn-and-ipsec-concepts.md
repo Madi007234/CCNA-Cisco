@@ -41,3 +41,9 @@ A packet from 10.10.1.20 to 10.10.2.30 matches the agreed protected networks. On
 On a prepared lab, request sanitized counters before and after a normal, approved application request. Compare both directions. If IKE is up but the application does not increase IPsec counters, start with the route and whether the configured protected networks match the flow.
 
 **Self-check:** Encryption does not resolve overlapping address space or create a route by itself.
+
+## Tunneling, key exchange, and protection
+
+- [**GRE** (Generic Routing Encapsulation)](../protocols/catalog/gre.md) - Encapsulates traffic without providing confidentiality by itself.
+- [**IKEv2** (Internet Key Exchange version 2)](../protocols/catalog/ikev2.md) - Authenticates peers and negotiates security associations.
+- [**IPsec** (Internet Protocol Security)](../protocols/catalog/ipsec.md) - Protects selected IP traffic according to the negotiated policy.

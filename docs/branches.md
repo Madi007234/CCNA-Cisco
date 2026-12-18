@@ -24,6 +24,12 @@ To download only the view you want, open a branch and choose **Code → Download
 
 - [JavaScript IPv4 forwarding](https://github.com/Madi007234/CCNA-Cisco/tree/task/javascript-forwarding) - `task/javascript-forwarding`
 
+## Practice midterms
+
+- [ITN midterm](https://github.com/Madi007234/CCNA-Cisco/tree/task/itn-midterm) - `task/itn-midterm`
+- [ENSA midterm](https://github.com/Madi007234/CCNA-Cisco/tree/task/ensa-midterm) - `task/ensa-midterm`
+- [INF 313 midterm](https://github.com/Madi007234/CCNA-Cisco/tree/task/inf313-midterm) - `task/inf313-midterm`
+
 ## Packet Tracer starter activities
 
 - [IPv6 and ICMP](https://github.com/Madi007234/CCNA-Cisco/tree/task/packet-tracer-lab5) - `task/packet-tracer-lab5`

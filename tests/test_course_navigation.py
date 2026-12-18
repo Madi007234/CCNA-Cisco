@@ -27,7 +27,7 @@ class NavigationTests(unittest.TestCase):
         links = [x for x in LINK.findall(page) if not x.endswith(".svg")]
         paths = [x.partition("#")[0] for x in links]
         self.assertEqual(len(paths), len(set(paths)))
-        self.assertLessEqual(len(paths), 6)
+        self.assertLessEqual(len(paths), 7)
         if not page.startswith("# CCNA Cisco\n"):
             self.assertRegex(page, r"course/README\.md#|labs/|course/(?:itn|ensa|extended)/|docs/")
             return
@@ -35,8 +35,9 @@ class NavigationTests(unittest.TestCase):
         self.assertIn("](course/protocols/README.md)", start_table)
         self.assertNotIn("GLOSSARY.md", page)
         entries = [line for line in start_table.splitlines() if line.startswith("| **")]
-        self.assertEqual(len(entries), 5)
-        self.assertIn("](docs/ios-command-reference.md)", entries[-1])
+        self.assertEqual(len(entries), 6)
+        self.assertIn("](docs/ios-command-reference.md)", entries[4])
+        self.assertIn("](https://madi007234.github.io/CCNA-Cisco/subnetting/)", entries[5])
         self.assertNotIn("](docs/reference.md)", page)
 
     def test_section_cells_span_their_group(self):

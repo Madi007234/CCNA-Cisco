@@ -1,9 +1,9 @@
-name: Publish practice quiz
+name: Publish practice tools
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['quiz/**', 'course/assessments/**', '.github/workflows/quiz-pages.yml']
+    paths: ['quiz/**', 'subnetting/**', 'course/assessments/**', '.github/workflows/quiz-pages.yml']
 permissions: {}
 concurrency:
   group: ccna-quiz-pages
@@ -31,11 +31,12 @@ jobs:
         with:
           node-version: '22'
       - run: python quiz/build.py
-      - run: node --test quiz/test.mjs
+      - run: node --test quiz/test.mjs subnetting/subnetting.test.mjs
       - name: Stage only public practice
         run: |
-          mkdir site
+          mkdir -p site/subnetting
           cp quiz/index.html site/index.html
+          cp subnetting/{index.html,style.css,app.mjs,subnetting.mjs} site/subnetting/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

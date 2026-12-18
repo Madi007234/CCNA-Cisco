@@ -1,8 +1,6 @@
 # Curriculum
 
-Follow the course in order, or use the [study map](TOPICS.md) to find a topic. Read the lesson, open the yellow lecture PDF where one is available, then complete the task in **Due**. Milestones are relative to your progress, not calendar deadlines.
-
-[Student quick start](../docs/student-workflow.md) | [Original lecture PDFs](../presentations/README.md) | [Practice midterms](assessments/midterms.md)
+Read each lesson, open its yellow PDF badge where one is available, then complete the task in **Due**. Milestones are relative to your progress, not calendar deadlines. For separate study paths and lookup material, see the [reference desk](../docs/reference.md).
 
 The checkpoints and midterms are practice assessments for this repository, not Cisco Networking Academy exams.
 
@@ -12,7 +10,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
 | ---: | --- | --- | --- | --- |
 | 1 | Getting connected | [Networking Today](itn/01-networking-today.md)<br>Network components, LAN and WAN, Internet access, Reliability and security. | [![Introduction to Computer Networks (PDF)](../presentations/originals/badges/lecture-01.svg)](../presentations/originals/lecture-01.pdf) | Lesson self-check |
 | 2 | Getting connected | [Basic Switch and End Device Configuration](itn/02-basic-switch-and-end-device-configuration.md)<br>Console and CLI modes, Hostnames, Device and host addresses, Management interfaces, Verify and save. | [![Basic IOS Configuration and CLI (PDF)](../presentations/originals/badges/lecture-02.svg)](../presentations/originals/lecture-02.pdf) | [Switch setup](../labs/switch-access-management/README.md) |
-| 3 | Getting connected | [Protocols and Models](itn/03-protocols-and-models.md)<br>Rules and protocols, Standards, OSI and TCP/IP, Encapsulation, Data units. | [![Introduction to Computer Networks (PDF)](../presentations/originals/badges/lecture-01.svg)](../presentations/originals/lecture-01.pdf) | Lesson self-check |
+| 3 | Getting connected | [Protocols and Models](itn/03-protocols-and-models.md)<br>Rules and protocols, Standards, OSI and TCP/IP, Encapsulation, Data units, Packet walkthrough from DNS to HTTPS. | [![Introduction to Computer Networks (PDF)](../presentations/originals/badges/lecture-01.svg)](../presentations/originals/lecture-01.pdf) | Lesson self-check |
 | **CP 1** | Checkpoint | **Basic connectivity and communications** | [Question bank](assessments/itn-connectivity.json) | `python3 -m ccna quiz itn-connectivity` |
 | 4 | Ethernet and media | [Physical Layer](itn/04-physical-layer.md)<br>Signals and media, Copper and fiber, Wireless, Bandwidth, throughput, and goodput. | [Lesson notes](itn/04-physical-layer.md) | Lesson self-check |
 | 5 | Ethernet and media | [Number Systems](itn/05-number-systems.md)<br>Binary, Decimal, Hexadecimal, IPv4 octets, IPv6 notation. | [Lesson notes](itn/05-number-systems.md) | Lesson self-check |
@@ -51,7 +49,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
 | No. | Section | Topic | Readings | Due |
 | ---: | --- | --- | --- | --- |
 | 1 | OSPF | [Single-Area OSPFv2 Concepts](ensa/01-single-area-ospfv2-concepts.md)<br>Link-state routing, Areas, Link costs, Neighbor states, DR and BDR. | [![OSPF Dynamic Routing (PDF)](../presentations/originals/badges/lecture-08.svg)](../presentations/originals/lecture-08.pdf) | Lesson self-check |
-| 2 | OSPF | [Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md)<br>Router ID, Interface and network configuration, Passive interfaces, Adjacency and route verification. | [![OSPF Dynamic Routing (PDF)](../presentations/originals/badges/lecture-08.svg)](../presentations/originals/lecture-08.pdf) | [OSPF routing lab](../labs/ospf-static-default/README.md) |
+| 2 | OSPF | [Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md)<br>Router ID, interface and network configuration, passive interfaces, neighbor and route output, troubleshooting. | [![OSPF Dynamic Routing (PDF)](../presentations/originals/badges/lecture-08.svg)](../presentations/originals/lecture-08.pdf) | [OSPF routing lab](../labs/ospf-static-default/README.md) |
 | **CP 1** | Checkpoint | **OSPF concepts and configuration** | [Question bank](assessments/ensa-ospf.json) | `python3 -m ccna quiz ensa-ospf` |
 | 3 | Network security | [Network Security Concepts](ensa/03-network-security-concepts.md)<br>Threats and risk, Layered controls, Secure management, Monitoring and cryptography. | [Lesson notes](ensa/03-network-security-concepts.md) | Lesson self-check |
 | 4 | Network security | [ACL Concepts](ensa/04-acl-concepts.md)<br>First-match evaluation, Standard and extended ACLs, Wildcards, Direction and placement. | [Lesson notes](ensa/04-acl-concepts.md) | Lesson self-check |
@@ -88,7 +86,7 @@ This table follows the order of the [INF 313 practice lectures](../docs/inf313-l
 | 8 | OSPF | **OSPF Dynamic Routing** | [Single-Area OSPFv2 Concepts](ensa/01-single-area-ospfv2-concepts.md), [Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md)<br>[![OSPF Dynamic Routing (PDF)](../presentations/originals/badges/lecture-08.svg)](../presentations/originals/lecture-08.pdf) | [Verify the OSPF adjacency](../labs/ospf-static-default/README.md) |
 | **Midterm** | Practice exam | **INF 313 review**, lectures 1-8 | [Instructions and scoring](assessments/midterms.md#inf-313-midterm) | `python3 -m ccna quiz inf313-midterm` |
 | 9 | Ethernet | **Ethernet, MAC Addressing and ARP** | [Ethernet Switching](itn/07-ethernet-switching.md), [Address Resolution](itn/09-address-resolution.md)<br>[![Ethernet, MAC Addressing and ARP (PDF)](../presentations/originals/badges/lecture-09.svg)](../presentations/originals/lecture-09.pdf) | Read a switch address table and an ARP cache |
-| 10 | Switching | **VLAN and Inter-VLAN Routing** | [Switching practice](extended/01-switching.md), [Network Design](ensa/11-network-design.md)<br>[![VLAN and Inter-VLAN Routing (PDF)](../presentations/originals/badges/lecture-10.svg)](../presentations/originals/lecture-10.pdf) | [VLAN activity](../labs/packet-tracer/lab8-vlan.pka) |
+| 10 | Switching | **VLAN and Inter-VLAN Routing** | [Inter-VLAN routing lab notes](extended/01-switching.md#worked-lab-routing-across-an-etherchannel-topology), [Network Design](ensa/11-network-design.md)<br>[![VLAN and Inter-VLAN Routing (PDF)](../presentations/originals/badges/lecture-10.svg)](../presentations/originals/lecture-10.pdf) | [VLAN activity](../labs/packet-tracer/lab8-vlan.pka) |
 | 11 | Switching | **STP and EtherChannel** | [Switching practice](extended/01-switching.md), [Network Troubleshooting](ensa/12-network-troubleshooting.md)<br>[![STP and EtherChannel (PDF)](../presentations/originals/badges/lecture-11.svg)](../presentations/originals/lecture-11.pdf) | [Verify the trunk and port-channel](../labs/vlan-etherchannel/README.md) |
 
 [Packet Tracer starter activities](../labs/packet-tracer/README.md) | [Campus workshop](../labs/guided/four-segment-campus.md) | [Worked solutions](../docs/worked-solutions.md)

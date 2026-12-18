@@ -16,7 +16,7 @@ Use this page to see what each lesson covers. Open a lesson for walkthroughs, ex
 | --- | --- |
 | [01. Networking Today](itn/01-networking-today.md#01-networking-today) | Network components, LAN and WAN, Internet access, Reliability and security. |
 | [02. Basic Switch and End Device Configuration](itn/02-basic-switch-and-end-device-configuration.md#02-basic-switch-and-end-device-configuration) | Console and CLI modes, Hostnames, Device and host addresses, Management interfaces, Verify and save. |
-| [03. Protocols and Models](itn/03-protocols-and-models.md#03-protocols-and-models) | Rules and protocols, Standards, OSI and TCP/IP, Encapsulation, Data units. |
+| [03. Protocols and Models](itn/03-protocols-and-models.md#03-protocols-and-models) | Rules and protocols, Standards, OSI and TCP/IP, Encapsulation, Data units, Packet walkthrough from DNS to HTTPS. |
 | [04. Physical Layer](itn/04-physical-layer.md#04-physical-layer) | Signals and media, Copper and fiber, Wireless, Bandwidth, throughput, and goodput. |
 | [05. Number Systems](itn/05-number-systems.md#05-number-systems) | Binary, Decimal, Hexadecimal, IPv4 octets, IPv6 notation. |
 | [06. Data Link Layer](itn/06-data-link-layer.md#06-data-link-layer) | Framing and local delivery, MAC addressing, FCS, Media access. |
@@ -43,7 +43,7 @@ Use this page to see what each lesson covers. Open a lesson for walkthroughs, ex
 | Topic | What you will learn |
 | --- | --- |
 | [01 Single-Area OSPFv2 Concepts](ensa/01-single-area-ospfv2-concepts.md#01-single-area-ospfv2-concepts) | Link-state routing, Areas, Link costs, Neighbor states, DR and BDR. |
-| [02 Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md#02-single-area-ospfv2-configuration) | Router ID, Interface and network configuration, Passive interfaces, Adjacency and route verification. |
+| [02 Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md#02-single-area-ospfv2-configuration) | Router ID, interface and network configuration, passive interfaces, neighbor and route output, troubleshooting. |
 | [03 Network Security Concepts](ensa/03-network-security-concepts.md#03-network-security-concepts) | Threats and risk, Layered controls, Secure management, Monitoring and cryptography. |
 | [04 ACL Concepts](ensa/04-acl-concepts.md#04-acl-concepts) | First-match evaluation, Standard and extended ACLs, Wildcards, Direction and placement. |
 | [05 ACLs for IPv4 Configuration](ensa/05-acls-for-ipv4-configuration.md#05-acls-for-ipv4-configuration) | Named and numbered lists, Interface attachment, Rule order, Counters and authorized testing. |
@@ -61,7 +61,7 @@ Use this page to see what each lesson covers. Open a lesson for walkthroughs, ex
 
 | Topic | What you will learn |
 | --- | --- |
-| [01. VLANs, trunks, Rapid PVST+ and LACP](extended/01-switching.md#01-vlans-trunks-rapid-pvst-and-lacp) | VLANs, trunks, and neighbor discovery, Loop prevention and link aggregation, Topology, Base configuration, Verify LACP and STP, VTP as an optional topic, DHCP and port protection, 802.1X and AAA |
+| [01. VLANs, trunks, Rapid PVST+ and LACP](extended/01-switching.md#01-vlans-trunks-rapid-pvst-and-lacp) | VLANs, trunks, and neighbor discovery, Loop prevention and link aggregation, Topology, Base configuration, Verify LACP and STP, VTP as an optional topic, DHCP and port protection, 802.1X and AAA, Worked lab: routing across an EtherChannel topology, What you will build, Configure the switches, Configure the router and PCs, Follow an actual packet, Verify one layer at a time, Defensive troubleshooting exercise |
 | [02. OSPFv2, HSRP, IPv4 ACLs and QoS](extended/02-routing.md#02-ospfv2-hsrp-ipv4-acls-and-qos) | Exercise A. OSPFv2 and route verification, Exercise B. HSRP on a single LAN, Exercise C. ACLs and QoS on topology A, Compare route exchange, Default-gateway resilience |
 | [03. WAN and branch connectivity](extended/03-wan.md#03-wan-and-branch-connectivity) | Serial link: compare Cisco HDLC and PPP, Compare WAN service options, Ten-minute design exercise |
 | [04. IPv6, routes and extension headers](extended/04-ipv6.md#04-ipv6-routes-and-extension-headers) | Addressing plan, Host addressing and Neighbor Discovery, Add single-area OSPFv3 for IPv6, Read a chain of extension headers, IPv6 dynamic routing |

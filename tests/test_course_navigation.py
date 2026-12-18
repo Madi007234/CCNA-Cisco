@@ -37,7 +37,7 @@ class NavigationTests(unittest.TestCase):
         tables = [ElementTree.fromstring(table) for table in re.findall(r"<table>.*?</table>", course, re.S)]
         self.assertEqual(len(tables), 4)
         self.assertEqual([sum(len(body.findall("tr")) for body in table.findall("tbody"))
-                          for table in tables], [25, 16, 23, 12])
+                          for table in tables], [25, 16, 23, 13])
         for table in tables:
             self.assertEqual(len(table.findall("./thead/tr/th")), 5)
             groups = table.findall("tbody")
@@ -49,6 +49,19 @@ class NavigationTests(unittest.TestCase):
                 for index, row in enumerate(rows):
                     self.assertEqual(len(row.findall("td")), 4)
                     self.assertEqual(len(row.findall("th")), int(index == 0))
+
+    def test_packet_tracer_starters_are_linked_once_in_due(self):
+        course = (ROOT / "course/README.md").read_text(encoding="utf-8")
+        local = {f.name for f in (ROOT / "labs/packet-tracer").glob("*.pka")}
+        downloads = re.findall(r'href="https://raw\.githubusercontent\.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/([^"]+\.pka)"', course)
+        self.assertEqual(len(downloads), len(local))
+        self.assertEqual(set(downloads), local)
+        for row in re.findall(r"<tr>.*?</tr>", course, re.S):
+            if ".pka" in row:
+                last_cell = row[row.rindex("<td>"):]
+                self.assertEqual(row.count(".pka\">"), last_cell.count(".pka\">"))
+        for heading in ("Packet Tracer starter activities", "Campus workshop", "Worked solutions"):
+            self.assertNotIn(f"[{heading}]", course)
 
     def test_pdf_links_use_plain_lecture_label(self):
         course = (ROOT / "course/README.md").read_text(encoding="utf-8")

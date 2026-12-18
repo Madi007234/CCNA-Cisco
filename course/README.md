@@ -258,7 +258,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <th scope="rowgroup" rowspan="3">Address services and gateway resilience</th>
       <td><strong>DHCPv4</strong><br />Lease exchange, pools, and DHCP relay with ip helper-address.</td>
       <td><a href="../docs/srwe-bridge.md#07-dhcpv4">Module notes</a></td>
-      <td>Verify a lease from another subnet.</td>
+      <td>Verify a lease from another subnet.<br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab10-dhcp.pka">Packet Tracer Lab 10 (.pka)</a></td>
     </tr>
     <tr>
       <td>8</td>
@@ -270,7 +270,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td>9</td>
       <td><strong>FHRP Concepts</strong><br />Virtual gateways, HSRPv1 and v2, priority, and preemption.</td>
       <td><a href="../docs/srwe-bridge.md#09-fhrp-concepts">Module notes</a></td>
-      <td>Verify the active gateway before and after failover.</td>
+      <td>Verify the active gateway before and after failover.<br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab9-fhrp.pka">Packet Tracer Lab 9 (.pka)</a></td>
     </tr>
   </tbody>
   <tbody>
@@ -285,7 +285,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td>11</td>
       <td><strong>Switch Security Configuration</strong><br />Port security, sticky MAC, DHCP snooping, DAI, and STP protections.</td>
       <td><a href="../docs/srwe-bridge.md#11-switch-security-configuration">Module notes</a></td>
-      <td>Check bindings, trusted uplinks, and port-security state.</td>
+      <td>Check bindings, trusted uplinks, and port-security state.<br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab7-port-security.pka">Packet Tracer Lab 7 (.pka)</a></td>
     </tr>
   </tbody>
   <tbody>
@@ -552,13 +552,13 @@ These readings follow the order of the [INF 313 practice lectures](../docs/inf31
       <td>6</td>
       <td><strong>IPv6 Subnetting and ICMP</strong></td>
       <td><a href="itn/12-ipv6-addressing.md">IPv6 Addressing</a>, <a href="itn/13-icmp.md">ICMP</a>, <a href="extended/04-ipv6.md">IPv6 practice</a><br /><a href="../presentations/originals/lecture-06.pdf">Lecture</a></td>
-      <td><a href="../labs/packet-tracer/lab5-ipv6-icmp.pka">IPv6 and ICMP activity</a></td>
+      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab5-ipv6-icmp.pka">Packet Tracer Lab 5 (.pka)</a></td>
     </tr>
     <tr>
       <td>7</td>
       <td><strong>Routing Concepts and Static Routing</strong></td>
       <td><a href="itn/08-network-layer.md">Network Layer</a>, <a href="extended/02-routing.md">Routing practice</a><br /><a href="../presentations/originals/lecture-07.pdf">Lecture</a></td>
-      <td><a href="../labs/packet-tracer/lab12-static-routing.pka">Static routing activity</a></td>
+      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab12-static-routing.pka">Packet Tracer Lab 12 (.pka)</a></td>
     </tr>
   </tbody>
   <tbody>
@@ -594,7 +594,7 @@ These readings follow the order of the [INF 313 practice lectures](../docs/inf31
       <th scope="rowgroup" rowspan="2">Switching</th>
       <td><strong>VLAN and Inter-VLAN Routing</strong></td>
       <td><a href="extended/01-switching.md#worked-lab-routing-across-an-etherchannel-topology">Inter-VLAN routing lab notes</a>, <a href="ensa/11-network-design.md">Network Design</a><br /><a href="../presentations/originals/lecture-10.pdf">Lecture</a></td>
-      <td><a href="../labs/packet-tracer/lab8-vlan.pka">VLAN activity</a></td>
+      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab8-vlan.pka">Packet Tracer Lab 8 (.pka)</a></td>
     </tr>
     <tr>
       <td>11</td>
@@ -603,6 +603,13 @@ These readings follow the order of the [INF 313 practice lectures](../docs/inf31
       <td><a href="../labs/vlan-etherchannel/README.md">Verify the trunk and port-channel</a></td>
     </tr>
   </tbody>
+  <tbody>
+    <tr>
+      <td>11A/B</td>
+      <th scope="row">Additional practice</th>
+      <td><strong>Packet Tracer Lab 11</strong></td>
+      <td>See the instructions inside each activity.</td>
+      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11a.pka">Lab 11A (.pka)</a><br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11b.pka">Lab 11B (.pka)</a></td>
+    </tr>
+  </tbody>
 </table>
-
-[Packet Tracer starter activities](../labs/packet-tracer/README.md) | [Campus workshop](../labs/guided/four-segment-campus.md) | [Worked solutions](../docs/worked-solutions.md)

@@ -46,3 +46,11 @@ An unused lab switch port changes state at 10:03. The device timestamps the sysl
 For three devices, record hostname, role, management address, monitoring system, owner, and NTP health. Generate an agreed event on an unused interface in the simulator. Compare the source timestamp with the collector record. Keep real addresses and user logs out of the public report.
 
 **Self-check:** An SNMP response describes the measured object state and does not replace a historical event log. CDP and LLDP do not report an end-to-end routed path.
+
+## Time, logs, polling, and discovery
+
+- [**NTP** (Network Time Protocol)](../protocols/catalog/ntp.md) - Synchronize clocks before comparing incident timelines.
+- [Syslog](../protocols/catalog/syslog.md) - Collect event messages and interpret severity.
+- [**SNMP** (Simple Network Management Protocol)](../protocols/catalog/snmp.md) - Poll device state and distinguish notifications from queries.
+- [**CDP** (Cisco Discovery Protocol)](../protocols/catalog/cdp.md) - Trace directly connected Cisco equipment.
+- [**LLDP** (Link Layer Discovery Protocol)](../protocols/catalog/lldp.md) - Verify local port and neighbor information across vendors.

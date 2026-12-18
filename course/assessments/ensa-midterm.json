@@ -1,0 +1,125 @@
+{
+  "title": "ENSA midterm: modules 1-8",
+  "questions": [
+    {
+      "id": "ensa-midterm-01",
+      "prompt": "Two OSPFv2 routers share a point-to-point IP link and otherwise match, but one interface is in area 0 and the other in area 1. What prevents adjacency?",
+      "choices": [
+        "An empty ARP cache",
+        "The area ID mismatch",
+        "The lack of IPv4 NAT",
+        "A missing DNS domain"
+      ],
+      "correct": 1,
+      "explanation": "OSPF neighbors on the same link must agree on the area."
+    },
+    {
+      "id": "ensa-midterm-02",
+      "prompt": "What does an OSPF passive interface do when its network is included in the process?",
+      "choices": [
+        "Drops all host traffic",
+        "Stops advertising the subnet",
+        "Converts the subnet into a default route",
+        "Advertises the subnet without sending neighbor hellos on that interface"
+      ],
+      "correct": 3,
+      "explanation": "Passive LANs can still be advertised, but no neighbors form on the passive interface."
+    },
+    {
+      "id": "ensa-midterm-03",
+      "prompt": "What does an ACL do if no entry matches and there is no explicit final permit?",
+      "choices": [
+        "Denies the packet",
+        "Permits it",
+        "Applies entries from the bottom up",
+        "Checks DNS before deciding"
+      ],
+      "correct": 0,
+      "explanation": "IOS ACLs have an implicit deny at the end."
+    },
+    {
+      "id": "ensa-midterm-04",
+      "prompt": "Which information can an extended IPv4 ACL use that a standard IPv4 ACL ordinarily cannot?",
+      "choices": [
+        "Source IPv4 address",
+        "A sequence number",
+        "Destination IPv4 address and TCP destination port",
+        "The list's name"
+      ],
+      "correct": 2,
+      "explanation": "Extended ACLs can match source, destination, protocol and, where applicable, ports."
+    },
+    {
+      "id": "ensa-midterm-05",
+      "prompt": "Three internal clients use one public IPv4 address concurrently. Which translation normally distinguishes their TCP sessions using ports?",
+      "choices": [
+        "Static one-to-one NAT",
+        "PAT",
+        "DHCP relay",
+        "ARP proxy"
+      ],
+      "correct": 1,
+      "explanation": "Port Address Translation uses transport-layer identifiers to allow address sharing."
+    },
+    {
+      "id": "ensa-midterm-06",
+      "prompt": "Which observation directly confirms that IOS has created an IPv4 NAT translation?",
+      "choices": [
+        "The expected inside local and inside global values appear in show ip nat translations",
+        "A switch shows the client MAC on an access port",
+        "The client obtains a DHCP lease",
+        "A router replies to its own loopback ping"
+      ],
+      "correct": 0,
+      "explanation": "The translation table directly shows the mapping. Reachability still needs separate testing."
+    },
+    {
+      "id": "ensa-midterm-07",
+      "prompt": "What does a site-to-site IPsec tunnel normally protect?",
+      "choices": [
+        "Only router console logins",
+        "All traffic on every LAN before it reaches a gateway",
+        "Only Ethernet discovery messages",
+        "Selected traffic between the configured peer gateways"
+      ],
+      "correct": 3,
+      "explanation": "The gateways protect selected traffic in transit between IPsec peers."
+    },
+    {
+      "id": "ensa-midterm-08",
+      "prompt": "What is IKE used for in a typical IPsec deployment?",
+      "choices": [
+        "Learning Ethernet switch ports",
+        "Allocating client IP addresses",
+        "Peer authentication and negotiation of security associations",
+        "Selecting which OSPF router becomes DR"
+      ],
+      "correct": 2,
+      "explanation": "IKE establishes the parameters and keys used to secure communication."
+    },
+    {
+      "id": "ensa-midterm-09",
+      "prompt": "Which change best protects remote switch management in a lab where Telnet is currently allowed?",
+      "choices": [
+        "Require SSH with unique credentials and restrict management sources",
+        "Open all VTY sources",
+        "Disable logging and keep Telnet",
+        "Reuse one password on all devices"
+      ],
+      "correct": 0,
+      "explanation": "SSH protects the session in transit, and limiting sources reduces exposure."
+    },
+    {
+      "id": "ensa-midterm-10",
+      "prompt": "A branch WAN circuit must meet a recovery objective. Which evidence best demonstrates a backup link meets it?",
+      "choices": [
+        "A diagram showing two links",
+        "A timed failover test and successful application checks",
+        "Documentation of link speed alone",
+        "A count of test PCs"
+      ],
+      "correct": 1,
+      "explanation": "Measuring during a controlled failover checks both recovery time and service behavior."
+    }
+  ]
+}

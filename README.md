@@ -2,7 +2,7 @@
 
 Learn networking by building it. Start with a single switch, work through IPv4 and IPv6, then connect a small campus with VLANs, routing, and access controls. Practice a subset of Cisco IOS commands locally before testing the network in Packet Tracer.
 
-[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [IOS quick reference](docs/cli-reference.md)
+[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS quick reference](docs/cli-reference.md)
 
 ## Find materials and choose a branch
 

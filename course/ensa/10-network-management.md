@@ -25,6 +25,22 @@ show cdp neighbors
 show lldp neighbors
 ```
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Synchronize device clocks"]
+    B["Observe state or event"]
+    C["Collect with SNMP or syslog"]
+    D["Correlate records"]
+    E["Investigate the hypothesis"]
+    A --> B --> C --> D --> E
+```
+
+An unused lab switch port changes state at 10:03. The device timestamps the syslog event, and the collector stores it. Separately, a monitoring poll records the later operational state. Shared time makes the two records comparable. A matching timestamp narrows the investigation but does not prove which change caused an application incident.
+
+**Verify the trace:** Use `show clock detail`, `show ntp associations`, and `show logging` to confirm time and the local event. Then compare the collector record and note any offset.
+
 ### Practice
 
 For three devices, record hostname, role, management address, monitoring system, owner, and NTP health. Generate an agreed event on an unused interface in the simulator. Compare the source timestamp with the collector record. Keep real addresses and user logs out of the public report.

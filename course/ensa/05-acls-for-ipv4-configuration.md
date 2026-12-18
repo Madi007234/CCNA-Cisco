@@ -27,6 +27,22 @@ end
 
 Do not publish real management addresses, passwords, or keys. The server address in this exercise is from a documentation range.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Client sends request"]
+    B["Packet enters G0/0"]
+    C["Evaluate inbound ACL"]
+    D["Forward or drop"]
+    E["Confirm rule counters"]
+    A --> B --> C --> D --> E
+```
+
+The first TCP packet from a client on G0/0 reaches CLIENT-HTTPS in the inbound direction. A port 443 request to 192.0.2.10 matches entry 10. The same source and destination on port 80 match entry 20. Permitted packets proceed to normal routing. Denied packets never reach the lab server.
+
+**Verify the trace:** Confirm that both services worked before the policy. After the change, try both requests again and inspect `show ip access-lists CLIENT-HTTPS` alongside application results.
+
 ### Practice
 
 Allow the same access from a second client prefix without changing the first prefix's rule order. Write down how to revert the change and compare the relevant counters before and after your test.

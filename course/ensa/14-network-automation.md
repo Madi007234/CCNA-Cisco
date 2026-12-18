@@ -29,6 +29,22 @@ for item in data["interfaces"]:
 
 Run `python audit.py` or `py audit.py` on Windows. It should print exactly one line: `Check G0/1: down`. This fixture uses a teaching schema, not a claimed representation of every device API. Compare the rule with your interpretation of `show ip interface brief` on the lab device. The script reads a file and makes no device changes.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Read JSON snapshot"]
+    B["Check admin and oper fields"]
+    C["Select mismatches"]
+    D["Print the report"]
+    E["Compare expected output"]
+    A --> B --> C --> D --> E
+```
+
+The Python example reads one local snapshot. G0/0 is enabled and up, so it is skipped. G0/1 is enabled but down, so it is printed. G0/2 is disabled by configuration and intentionally omitted. The script reports an operational discrepancy without modifying a network device.
+
+**Verify the trace:** Run the fixture and compare output to `Check G0/1: down`. Change G0/1 to `oper` value `up` and confirm there is no output. Restore the original fixture afterward.
+
 ### Practice
 
 Add an administratively disabled port and a second enabled but failed port. Confirm that the output includes only enabled ports whose operational state is not up. Then test an empty list. Describe the evidence needed for a dry run and the checks you would perform after making an approved change.

@@ -19,6 +19,22 @@ IPv6 also depends on ICMPv6 for Neighbor Discovery. Blocking all ICMPv6 can brea
 
 The tool sends probes with TTL or Hop Limit values of 1, 2, 3, and so on. A router decreases that value. If it expires in transit, the router discards the probe and may return Time Exceeded. The tool can then show the replying hop. Windows `tracert` normally uses ICMP Echo. Other versions can use UDP, ICMP, or TCP. An asterisk means no reply to that probe, not necessarily a break in the forwarding path.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["PC sends a probe with TTL 1"] --> B["R1 returns Time Exceeded"]
+    B --> C["PC sends a probe with TTL 2"]
+    C --> D["R2 returns Time Exceeded"]
+    D --> E["Later probe reaches the destination"]
+```
+
+1. The first router reduces TTL 1 to zero. The original probe stops there, and R1 may send Time Exceeded back to the source.
+2. With TTL 2, the probe passes R1 and expires at R2. The second Time Exceeded can reveal the next hop.
+3. A probe with enough TTL reaches the destination. An ICMP Echo probe expects Echo Reply there. A UDP traceroute may instead end with an unreachable-port response.
+
+**Verify the trace:** Run `tracert 192.168.20.10` from PC-A in the two-router lab and compare the reported hops with the diagram. Then test plain ping. If a hop does not reply but later hops do, report that as a missing response from one hop, not a broken path.
+
 ## Practice with a two-router lab
 
 In PC-A - R1 - R2 - PC-B, confirm interface state and addressing first.

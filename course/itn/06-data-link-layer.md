@@ -14,6 +14,21 @@ In the classroom model, LLC connects the data link layer with higher-layer proto
 
 Switched Ethernet operating in full duplex lets both ends of a link send at the same time. Devices sharing a Wi-Fi channel contend for access to the radio medium. An office can have a physical star topology because all its cables meet at a switch. For a known unicast exchange, however, the frames only travel on the ports needed to reach the destination.
 
+## How it works
+
+```mermaid
+flowchart LR
+    P["IP packet"] --> F["Build Ethernet frame"]
+    F --> S["Transmit on local link"]
+    S --> C["Check FCS"]
+    C --> A["Valid frame to upper layer"]
+    C --> D["Invalid frame discarded"]
+```
+
+1. Start at the transmitting interface. It puts the IP packet in an Ethernet frame, adds the source and destination MAC addresses, and calculates the FCS.
+2. The receiving interface checks the FCS and handles the frame according to its role. At the destination host, a valid frame intended for that interface can be handed to the indicated upper-layer protocol. The FCS cannot tell the application which bytes to repair.
+3. At a routed boundary, compare the incoming and outgoing headers. The outgoing Ethernet frame has MAC addresses for a new link and its own FCS. The encapsulated IP packet is processed and its IPv4 TTL changes, but the endpoint IP addresses normally still identify the same conversation.
+
 ## Hands-on practice
 
 1. Connect two PCs to a switch. Assign 192.168.46.10/24 and 192.168.46.20/24.

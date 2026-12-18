@@ -1,5 +1,21 @@
 # 02. OSPFv2, HSRP, IPv4 ACLs and QoS
 
+## How it works
+
+```mermaid
+flowchart LR
+  A["PC-A"] --> B["R1 ingress ACL"]
+  B --> C["R1 forwarding lookup"]
+  C --> D["Transit link"]
+  D --> E["R2 and server LAN"]
+```
+
+The PC sends traffic for the remote LAN to its default gateway. Before this can work, the routers use OSPF Hellos to discover each other and form an adjacency. They exchange routing information and install destinations that can be reached through the neighbor. In Exercise A, R1 should learn the server LAN via R2, and R2 should learn the client LAN via R1. A FULL adjacency confirms the control-plane relationship, while a route lookup and a two-way host test confirm what the routers can forward.
+
+Exercise B uses a different topology. HSRP gives the client one virtual gateway address and moves the Active role when needed. It does not give either router a route to a remote network. Observe both the role change and the ability to reach the virtual address.
+
+In Exercise C, the ingress ACL tests packet fields in rule order. A request allowed by the ACL still needs a matching route, a working return path and a listening server. Compare the two client results rather than relying on ping to prove TCP access. For the separate QoS test, counters can confirm classification and a capture can confirm marking. Neither guarantees improved latency.
+
 Use separate copies where indicated. Keep the addressing and interface state of the exercises separate.
 
 ## Exercise A. OSPFv2 and route verification

@@ -1,5 +1,9 @@
 # 10. Basic Router Configuration
 
+[View a real device photo: Cisco 1900 series router with its physical interfaces](../../docs/hardware-gallery.md)
+
+A Cisco 1900 series router. Physical ports and their IOS names vary by device model. [Photo credits and license](../../docs/hardware-gallery.md).
+
 **Goal:** Configure two Cisco IOS interfaces, verify connected routes, and know what survives a reload.
 
 ## From a diagram to a configuration
@@ -39,6 +43,22 @@ copy running-config startup-config
 ```
 
 The running configuration is active now. IOS reads the startup configuration at boot. A change can start working before you save it. The description helps people identify the interface, but it does not affect forwarding.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["PC-A on LAN-A"] --> B["S1 forwards the frame"]
+    B --> C["R1 looks up LAN-B"]
+    C --> D["S2 forwards the new frame"]
+    D --> E["PC-B on LAN-B"]
+```
+
+1. PC-A compares 192.168.20.10 with its own /24. The address is off-link, so PC-A uses ARP to find the MAC of 192.168.10.1.
+2. The first Ethernet frame is addressed to R1, but the IP destination is still 192.168.20.10. R1 removes the Ethernet header, chooses its connected LAN-B route, and decrements the packet TTL.
+3. R1 uses the LAN-B ARP entry to create a new frame for PC-B. PC-B uses its own gateway to return the echo reply.
+
+**Verify the trace:** In Packet Tracer Simulation Mode, compare the ingress and egress PDUs at R1. The IP source and destination stay the same, while the Ethernet source and destination change. After the ping, `show ip arp` on R1 should list the lab hosts if their entries are still present.
 
 ## Packet Tracer practice
 

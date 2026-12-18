@@ -1,5 +1,9 @@
 # 02. Basic Switch and End Device Configuration
 
+[View a real device photo: Catalyst Ethernet switch with populated line-card slots](../../docs/hardware-gallery.md)
+
+A real Catalyst 4506-E. Your Packet Tracer switch may use a different port layout. [Photo credits and license](../../docs/hardware-gallery.md).
+
 ## Learning objectives
 
 - Distinguish user EXEC, privileged EXEC, global configuration, and interface configuration modes.
@@ -27,6 +31,21 @@ SW-LAB# copy running-config startup-config
 ```
 
 The example shows the IOS prompts. Type only what follows `#` or `>`. When saving, press Enter to accept the default destination filename if IOS asks. The running configuration is active now. The startup configuration is what the switch loads on its next boot.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["User EXEC"] -->|enable| B["Privileged EXEC"]
+    B -->|configure terminal| C["Global configuration"]
+    C -->|interface vlan 1| D["SVI configuration"]
+    D -->|end| B
+    B -->|copy| E["Saved startup config"]
+```
+
+1. Read the prompt before entering a command. `SW-LAB(config-if)#` means a change applies to the currently selected interface, not to every port.
+2. After assigning the SVI address and ending configuration mode, use `show running-config` to confirm the live change. Use `show startup-config` to compare the saved copy before and after saving.
+3. Test from the directly connected PC before testing from another subnet. This separates a local VLAN or SVI problem from a problem in the switch's return path to a remote management client.
 
 ## Hands-on practice
 

@@ -1,60 +1,11 @@
-# CCNA Cisco
+# Network Security Concepts
 
-Learn networking by building it. Start with a single switch, work through IPv4 and IPv6, then connect a small campus with VLANs, routing, and access controls. Practice a subset of Cisco IOS commands locally before testing the network in Packet Tracer.
+[Open the material](course/ensa/03-network-security-concepts.md) · [Full course](https://github.com/Madi007234/ccna-cisco) · [Other branches](docs/branches.md)
 
-[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [IOS quick reference](docs/cli-reference.md)
+Read the module, then work through its practice task and record the requested checks. Use Packet Tracer where the guide calls for a simulated network.
 
-## Quick start
-
-Install Python 3.10 or later, download the repository through **Code → Download ZIP**, and open a terminal in the extracted directory. No pip packages are required.
-
-- **Windows:** `py -3 -m ccna list`
-- **Linux and macOS:** `python3 -m ccna list`
-
-Try the practice console. Text before the prompt is not part of the command.
-
-```text
-python3 -m ccna console router-dual-stack R1
-lab> enable
-lab# configure terminal
-lab(config)# ipv6 unicast-routing
-lab(config)# interface GigabitEthernet0/0
-lab(config-if)# ip address 192.168.10.1 255.255.255.0
-lab(config-if)# no shutdown
-lab(config-if)# :grade
-lab(config-if)# :save
-lab(config-if)# :quit
-```
-
-Use `py -3` instead of `python3` in Windows PowerShell. This example is only part of the lab. The score tells you what is missing, and the full address plan is in the [dual-stack lab](labs/router-dual-stack/README.md).
-
-## Labs
-
-| Lab | What it covers |
-| --- | --- |
-| [Switch management](labs/switch-access-management/README.md) | Management VLAN, SVI, and SSH access |
-| [Dual-stack router](labs/router-dual-stack/README.md) | IPv4, IPv6, and interface configuration |
-| [VLAN and EtherChannel](labs/vlan-etherchannel/README.md) | Access ports, trunks, and LACP |
-| [OSPF and default route](labs/ospf-static-default/README.md) | Adjacency and default route propagation |
-| [IPv4 ACL](labs/ipv4-acl/README.md) | Traffic filtering and rule order |
-| [Campus network](labs/campus-capstone/README.md) | VLANs, DHCP, and inter-VLAN routing |
-
-Each lab includes a connection or addressing plan, starter files, a rubric, and reference configurations. For longer hands-on builds, try the [two Packet Tracer assessments](docs/packet-tracer-finals.md).
-
-Save `show running-config` as a UTF-8 text file named for the device, such as `submissions/R1.cfg`, or use `:save` in the console. Then run:
-
-```sh
-python3 -m ccna grade router-dual-stack submissions --json result.json
-python3 -m ccna quiz itn-addressing
-```
-
-The checker reads configuration text and scores it by mode. It does not run Cisco IOS or read `.pkt` or `.pka` files. Use [Packet Tracer](docs/packet-tracer.md) to verify ping, neighbor formation, and traffic filtering.
-
-## Course material and CI
-
-Start with [Introduction to Networks](course/README.md#introduction-to-networks), then move on to [ENSA](course/README.md#enterprise-networking-security-and-automation) and the [supplemental practice](course/README.md#supplemental-practice). The questions and assessments are original practice material, not Cisco exam items or an official Cisco course.
-
-For local tests, run `python3 -m unittest discover -s tests`. [GitHub Actions](https://github.com/Madi007234/ccna-cisco/actions) covers Windows, Linux, and macOS. See [classroom setup](docs/classroom.md) for automated student submissions.
+[Official Cisco Packet Tracer download](https://www.netacad.com/resources/lab-downloads).
+This is independent practice material, not a Cisco exam.
 
 ---
 

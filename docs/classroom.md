@@ -1,7 +1,7 @@
 # Use CCNA Cisco in GitHub Classroom
 
 1. Fork this repository or use it as the starting point for a classroom template. Separate private student repositories are preferable for class submissions.
-2. The student puts device configurations into `submissions/student/` and writes the lab ID in `submissions/lab.txt`. A push or pull request that changes those files runs the grader.
+2. The student puts device configurations into `submissions/student/` and writes the lab ID in `submissions/lab.txt`. A push or pull request that changes the submitted configuration files runs the grader. Changing only the lab ID does not submit an assignment.
 3. To run it manually, open **Actions → Student configuration**, select the lab ID, and use a branch that contains the student's files.
 4. Read the result in Summary or download the JSON score report. Missing required commands exit with code 1. Invalid inputs and unreadable files exit with code 2.
 

@@ -1,5 +1,7 @@
 # CCNA practice quizzes
 
+[Play online on GitHub Pages](https://madi007234.github.io/CCNA-Cisco/).
+
 Download or clone the repository and open [index.html](index.html) in your browser. GitHub's file viewer shows the HTML as source. If you use **Download raw file**, save the result as `index.html` and open the downloaded file.
 
 Pick a topic, choose answers, and submit for a score and explanations. You can retry a topic without an account. Scores stay on the current page and are never uploaded. The quiz runs entirely offline after download.

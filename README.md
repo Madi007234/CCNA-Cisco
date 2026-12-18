@@ -2,7 +2,7 @@
 
 Learn networking by building it. Start with a single switch, work through IPv4 and IPv6, then connect a small campus with VLANs, routing, and access controls. Practice a subset of Cisco IOS commands locally before testing the network in Packet Tracer.
 
-[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS command reference](docs/ios-command-reference.md) · [Hardware gallery](docs/hardware-gallery.md) · [Practice quizzes](quiz/README.md)
+[Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [Practice resources](docs/packet-tracer-resources.md) · [IOS command reference](docs/ios-command-reference.md) · [Hardware gallery](docs/hardware-gallery.md) · [Play the quizzes](https://madi007234.github.io/CCNA-Cisco/)
 
 ## Find materials and choose a branch
 
@@ -72,7 +72,7 @@ The checker reads configuration text and scores it by mode. It does not run Cisc
 
 ## INF 313 practice and solutions
 
-Use the [real equipment guide](docs/real-equipment.md) before touching a switch or router. The [INF 313 lecture guide](docs/inf313-lecture-guide.md) follows the eleven practice lectures. Use the [four-segment campus workshop](labs/guided/four-segment-campus.md) for a fresh integrated task and the [worked solutions](docs/worked-solutions.md) after attempting the labs. The [browser quizzes](quiz/README.md) include an INF 313 review with new question variants based on topic patterns from the course's question bank.
+Use the [real equipment guide](docs/real-equipment.md) before touching a switch or router. The [INF 313 lecture guide](docs/inf313-lecture-guide.md) follows the eleven practice lectures. Use the [four-segment campus workshop](labs/guided/four-segment-campus.md) for a fresh integrated task and the [worked solutions](docs/worked-solutions.md) after attempting the labs. The [browser quizzes](https://madi007234.github.io/CCNA-Cisco/) include an INF 313 review with new question variants based on topic patterns from the course's question bank.
 
 ## Course material and CI
 

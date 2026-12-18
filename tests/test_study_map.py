@@ -27,3 +27,16 @@ class StudyMapTests(unittest.TestCase):
         course = (ROOT / 'course/README.md').read_text(encoding='utf-8')
         filenames = set(re.findall(r'presentations/originals/(lecture-\d+\.pdf)\)', course))
         self.assertEqual(filenames, {f'lecture-{n:02}.pdf' for n in range(1, 12)})
+
+    def test_syllabus_tables_are_standalone_and_keep_assessments(self):
+        course = (ROOT / 'course/README.md').read_text(encoding='utf-8')
+        header = '| No. | Section | Topic | Readings | Due |'
+        self.assertEqual(course.count(header), 4)
+        self.assertEqual(course.count('\n\n' + header + '\n| ---:'), 4)
+        for name in ('itn', 'ensa', 'inf313'):
+            with self.subTest(exam=name):
+                self.assertIn(f'quiz {name}-midterm', course)
+                import json
+                bank = ROOT / 'course/assessments' / f'{name}-midterm.json'
+                data = json.loads(bank.read_text(encoding='utf-8'))
+                self.assertEqual(len(data['questions']), 10)

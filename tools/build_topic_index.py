@@ -85,14 +85,18 @@ def link(text, path, anchor=None):
 
 
 def curriculum_subtopics():
-    """Map each module to the explicit coverage list shown in Curriculum."""
+    """Read the topic statements from the ITN and ENSA tables."""
     mapping = {}
-    lines = (ROOT / "course/README.md").read_text(encoding="utf-8").splitlines()
-    for i, raw in enumerate(lines[:-1]):
-        item = re.match(r"^\d+\. \[[^\]]+\]\(((?:itn|ensa)/[^)]+\.md)\)", raw)
-        coverage = lines[i + 1].strip()
-        if item and coverage.startswith("- ") and not coverage.startswith("- Self-check"):
-            mapping[(ROOT / "course" / item[1]).resolve()] = coverage[2:]
+    course = (ROOT / "course/README.md").read_text(encoding="utf-8")
+    for line in course.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [part.strip() for part in line.strip("|").split("|")]
+        if len(cells) != 5 or not cells[0].isdigit():
+            continue
+        item = re.fullmatch(r"\[[^\]]+\]\(((?:itn|ensa)/[^)]+\.md)\)<br>(.+)", cells[2])
+        if item:
+            mapping[(ROOT / "course" / item[1]).resolve()] = item[2]
     return mapping
 
 

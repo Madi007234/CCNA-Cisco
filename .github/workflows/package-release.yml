@@ -1,8 +1,7 @@
 name: Package release
 
 on:
-  push:
-    branches: ['release/v*']
+  create:
   workflow_dispatch:
 
 permissions: {}
@@ -34,7 +33,12 @@ jobs:
           echo "value=$version" >> "$GITHUB_OUTPUT"
       - run: python -m pip install 'build>=1,<2'
       - run: python -m build
-      - run: (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS.txt)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test subnetting/subnetting.test.mjs
+      - run: python packaging/bundle-subnetting.py
+      - run: (cd dist && sha256sum *.whl *.tar.gz *.zip > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
           name: distribution
@@ -79,6 +83,7 @@ jobs:
     env:
       RELEASE_VERSION: ${{ needs.build.outputs.version }}
       IMAGE: ghcr.io/madi007234/ccna-cisco
+      TRAINER: ghcr.io/madi007234/ccna-subnetting
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,12 +98,26 @@ jobs:
           mkdir image
           cp packaging/Dockerfile image/Dockerfile
           python3 -m pip install --no-index --no-deps --target image/app dist/*.whl
+      - name: Stage the offline trainer
+        run: |
+          mkdir -p trainer/web
+          cp packaging/Subnetting.Dockerfile trainer/Dockerfile
+          cp subnetting/{index.html,style.css,app.mjs,subnetting.mjs} trainer/web/
       - uses: docker/setup-buildx-action@v3
       - name: Smoke-test the container without network access
         run: |
           docker buildx build --load -t ccna-release-smoke image
           docker run --rm --network none --read-only ccna-release-smoke list | grep router-dual-stack
-      - name: Publish the Linux container for AMD64 and ARM64
+      - name: Smoke-test the trainer over loopback
+        run: |
+          docker buildx build --load -t ccna-trainer-smoke trainer
+          container=$(docker run -d --rm --read-only --cap-drop ALL -p 127.0.0.1::8080 ccna-trainer-smoke)
+          trap 'docker stop "$container" >/dev/null' EXIT
+          port=$(docker port "$container" 8080/tcp | cut -d: -f2)
+          curl --fail --silent --show-error --retry 6 --retry-connrefused -o /tmp/trainer.html "http://127.0.0.1:$port/"
+          grep -q 'Subnetting practice' /tmp/trainer.html
+          curl --fail --silent --show-error -I "http://127.0.0.1:$port/app.mjs" | grep -Ei '^content-type: (text|application)/javascript'
+      - name: Publish Linux containers for AMD64 and ARM64
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -107,6 +126,10 @@ jobs:
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --label "org.opencontainers.image.version=$RELEASE_VERSION" \
             -t "$IMAGE:$RELEASE_VERSION" -t "$IMAGE:latest" image
+          docker buildx build --platform linux/amd64,linux/arm64 --push \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.version=$RELEASE_VERSION" \
+            -t "$TRAINER:$RELEASE_VERSION" -t "$TRAINER:latest" trainer
       - name: Publish release and course snapshot tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

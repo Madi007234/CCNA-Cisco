@@ -1,7 +1,13 @@
-First installable release of the offline CCNA practice tools.
+## What's new
 
-- The Python wheel works on Windows, macOS, and Linux with Python 3.10 or newer. It includes the IOS practice console, six configuration grading labs, and 18 offline practice quizzes.
-- The GitHub Container Registry image provides the same tools on Linux amd64 and arm64. Use the versioned image tag for repeatable runs.
-- SHA-256 checksums cover the wheel and Python source distribution.
+- The curriculum is organized into three books with 49 standalone practical assignments and three separate practice midterms.
+- The Cisco IOS Command Guide includes commented examples. The inter-VLAN routing lab covers both router-on-a-stick and multilayer switch SVIs.
+- The subnetting trainer has 500 IPv4 and IPv6 cases, with a worked solution after a wrong answer.
+- The final practice section includes the Hogwarts Packet Tracer starter.
 
-The full course, presentations, web quiz, and Packet Tracer activities live in the repository. Cisco Packet Tracer is not included in these packages.
+## Downloads
+
+- The Python wheel includes the offline practice console, the configuration checker, and 18 command-line quizzes. It runs on Python 3.10 or newer.
+- The subnetting ZIP runs locally in a browser without an internet connection. Extract it and follow `START-HERE.txt`.
+- The two Linux container packages provide the checker (`ccna-cisco`) and the browser trainer (`ccna-subnetting`). Both support AMD64 and ARM64.
+- `SHA256SUMS.txt` covers the wheel, source distribution, and trainer ZIP. Packet Tracer is not bundled.

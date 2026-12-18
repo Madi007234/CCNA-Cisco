@@ -32,7 +32,7 @@ python3 -m ccna grade router-dual-stack submissions
 py -3 -m ccna grade router-dual-stack submissions
 ```
 
-If you only need the local checker, follow the [installation guide](docs/install.md).
+If you only need the local checker, follow the [installation guide](docs/install.md). The [programming labs](examples/README.md) use Python, JavaScript, Go, C, Java, and Perl.
 
 <sub>Independent study resource, not affiliated with Cisco Networking Academy.</sub>
 

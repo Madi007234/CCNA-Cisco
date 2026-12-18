@@ -27,7 +27,7 @@ class NavigationTests(unittest.TestCase):
         links = [x for x in LINK.findall(page) if not x.endswith(".svg")]
         paths = [x.partition("#")[0] for x in links]
         self.assertEqual(len(paths), len(set(paths)))
-        self.assertLessEqual(len(paths), 7)
+        self.assertLessEqual(len(paths), 8)
         if not page.startswith("# CCNA Cisco\n"):
             self.assertRegex(page, r"course/README\.md#|labs/|course/(?:itn|ensa|extended)/|docs/")
             return

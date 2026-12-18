@@ -4,6 +4,25 @@ Learn networking by building it. Start with a single switch, work through IPv4 a
 
 [Curriculum](course/README.md) · [Books and task branches](docs/branches.md) · [Download Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [IOS quick reference](docs/cli-reference.md)
 
+## Find materials and choose a branch
+
+1. Start with the [curriculum index](course/README.md) for the lesson order. Pick a section in the [branch index](docs/branches.md). The `book/` branches organize the course, and the `task/` branches open an individual assignment.
+2. Open a branch and read its README first. On GitHub, use the branch picker beside the file list, or use the branch links in the index. To work offline, choose **Code → Download ZIP** from that branch, or clone it:
+   
+   ```sh
+   git clone --single-branch --branch task/router-dual-stack https://github.com/Madi007234/ccna-cisco.git
+   ```
+3. In a graded lab, open `labs/<id>/README.md` for wiring, addresses, deliverables, and expected results. Start from `starter/`. Use `examples/` after attempting the task.
+4. Build the topology in Packet Tracer when the task needs live packet checks. Save IOS configuration text to `submissions/` for the local checker or to `submissions/student/` for [GitHub grading](docs/classroom.md).
+
+| Folder | What you will find |
+| --- | --- |
+| `course/itn/`, `course/ensa/`, `course/extended/` | Lessons, worked examples, and module exercises |
+| `course/assessments/` | Original self-check question banks |
+| `labs/` | Topologies, starter configs, checklists, and reference configs |
+| `docs/` | Packet Tracer setup, study aids, and classroom instructions |
+| `ccna/`, `tests/` | Offline console, grader, and its tests |
+
 ## Quick start
 
 Install Python 3.10 or later, download the repository through **Code → Download ZIP**, and open a terminal in the extracted directory. No pip packages are required.

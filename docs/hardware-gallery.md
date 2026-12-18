@@ -1,6 +1,6 @@
 # CCNA hardware photo guide
 
-These photographs show real equipment and cabling. The models are examples, not purchasing recommendations or exact matches for Packet Tracer devices. For topology and command practice, see [the labs](../README.md#labs) and the [IOS command reference](cli-reference.md).
+These photographs show real equipment and cabling. The models are examples, not purchasing recommendations or exact matches for Packet Tracer devices. For topology and command practice, see [the curriculum's lab assignments](../course/README.md) and the [Cisco IOS Command Guide](ios-command-reference.md).
 
 ## Switch - Cisco Catalyst 4506-E
 

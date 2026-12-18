@@ -1,4 +1,6 @@
-# Work in your own fork
+# Work through the labs
+
+You do not need a fork to read the course, take the browser quizzes, or download Packet Tracer starters. If your instructor asks you to wait, follow the **Due** column in the [curriculum](../course/README.md) and save simulator work locally until you are ready to fork.
 
 Use a fork for personal practice. It has its own branches, submissions, and Actions runs. You do not need write access to the course repository.
 
@@ -11,7 +13,7 @@ Use a fork for personal practice. It has its own branches, submissions, and Acti
 | Routing and OSPF | [OSPF and default routes](../labs/ospf-static-default/README.md) | A neighbor state, installed remote route, and end-to-end test |
 | ACLs | [IPv4 access control](../labs/ipv4-acl/README.md) | One expected permit and one expected deny from the lab |
 
-Use the [curriculum](../course/README.md) for the reading order or use [mixed practice](https://madi007234.github.io/CCNA-Cisco/) to spot weak areas first. Each quiz round lets you review or retry only the questions you missed.
+Follow the curriculum for the reading order or use [mixed practice](https://madi007234.github.io/CCNA-Cisco/) to spot weak areas first. Each quiz round lets you review or retry only the questions you missed.
 
 ## 1. Make a copy
 

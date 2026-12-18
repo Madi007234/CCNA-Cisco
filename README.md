@@ -1,5 +1,5 @@
-# INF 313 Practice Lectures
+# INF 313 practice lectures
 
-[Open the lecture guide](docs/inf313-lecture-guide.md) · [Download 11 editable PowerPoint decks](presentations/README.md) · [Full curriculum](course/README.md)
+[Original lecture PDFs](presentations/README.md) | [Lecture guide](docs/inf313-lecture-guide.md) | [Curriculum](course/README.md#inf-313-companion)
 
-Work through a lecture, predict what the network will do, then verify it in Packet Tracer or on assigned teaching hardware. The PowerPoint files are original public companions to the existing lecture topics.
+Read the instructor's original PDF, predict how the network will behave, then verify in Packet Tracer or on assigned teaching hardware.

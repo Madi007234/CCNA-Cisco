@@ -1,5 +1,7 @@
 # RESTCONF
 
+**RESTCONF** (RESTCONF Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer over HTTP with TLS, commonly TCP 443 when using the default HTTPS port. The server exposes resources modeled in YANG. JSON and XML are representations, while YANG defines the data structure.
 
 ## How it works

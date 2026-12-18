@@ -1,5 +1,7 @@
 # Virtual Router Redundancy Protocol (VRRP)
 
+**VRRP** (Virtual Router Redundancy Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** First-hop redundancy. IP protocol 112, not a UDP service.
 
 ## How it works

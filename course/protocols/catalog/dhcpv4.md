@@ -1,5 +1,7 @@
 # DHCPv4
 
+**DHCPv4** (Dynamic Host Configuration Protocol for IPv4). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Ports:** UDP 67 for the server and UDP 68 for the client. **Job:** lease IPv4 configuration.
 
 1. **Discover:** the client searches for a server. A brand-new client has no usable IPv4 address, so the initial exchange can use broadcast.

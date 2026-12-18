@@ -1,5 +1,7 @@
 # FTP
 
+**FTP** (File Transfer Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer. TCP 21 is the normal control port. Data uses a separate TCP connection. In active mode, the server typically initiates data from port 20. In passive mode, the client connects to a server-advertised port.
 
 ## How it works

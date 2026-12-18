@@ -1,5 +1,7 @@
 # SNMP
 
+**SNMP** (Simple Network Management Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer, commonly UDP 161 for management requests and UDP 162 for notifications. The manager queries managed objects exposed by an agent. An object identifier (OID) identifies a managed object or its instance.
 
 ## How it works

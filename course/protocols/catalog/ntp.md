@@ -1,5 +1,7 @@
 # NTP
 
+**NTP** (Network Time Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer over UDP. The usual NTP server port is 123. NTP synchronizes time using observations of clock offset and network delay rather than copying a display string or changing a device's time zone.
 
 ## How it works

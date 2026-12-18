@@ -1,5 +1,7 @@
 # Internet Key Exchange Version 2 (IKEv2)
 
+**IKEv2** (Internet Key Exchange version 2). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Key management over UDP 500, commonly UDP 4500 with NAT traversal.
 
 ## How it works

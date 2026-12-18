@@ -1,5 +1,7 @@
 # POP3
 
+**POP3** (Post Office Protocol version 3). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer over TCP. Port 110 is the conventional POP3 service, with STLS if supported. Port 995 uses implicit TLS. POP3 supports fetching messages and optional deletion, rather than general mailbox-folder synchronization.
 
 ## How it works

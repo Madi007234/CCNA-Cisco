@@ -1,5 +1,7 @@
 # TFTP
 
+**TFTP** (Trivial File Transfer Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer over UDP. The initial request goes to server port 69. The server normally replies from an allocated transfer identifier, used as its UDP port for that transfer.
 
 ## How it works

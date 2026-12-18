@@ -1,5 +1,7 @@
 # Routing Information Protocol (RIP)
 
+**RIP** (Routing Information Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Historical routing topic.** RIPv2 is an IPv4 distance-vector routing protocol. It exchanges Layer 3 reachability information using UDP destination port 520 at Layer 4. Its metric is hop count. A metric of 16 means unreachable, so usable paths are limited to 15 hops.
 
 ## Normal operation

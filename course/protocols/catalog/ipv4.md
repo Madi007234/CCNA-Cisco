@@ -1,5 +1,7 @@
 # Internet Protocol Version 4 (IPv4)
 
+**IPv4** (Internet Protocol version 4). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Layer 3. The IPv4 Protocol field identifies the next protocol. IPv4 itself has no ports.

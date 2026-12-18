@@ -1,5 +1,7 @@
 # VLAN Trunking Protocol (VTP)
 
+**VTP** (VLAN Trunking Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Supplemental Cisco topic.** VTP distributes VLAN database information across participating switches. It operates at OSI Layer 2 over trunk links and uses no TCP or UDP port. It does not create trunks or assign user-facing ports to VLANs.
 
 ## Normal operation

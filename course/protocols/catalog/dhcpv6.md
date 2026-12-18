@@ -1,5 +1,7 @@
 # DHCPv6
 
+**DHCPv6** (Dynamic Host Configuration Protocol for IPv6). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Ports:** UDP 546 for clients and UDP 547 for servers and relays. **Job:** supply IPv6 addresses and/or configuration options.
 
 - **Stateful:** the typical exchange is Solicit, Advertise, Request, Reply. A server can allocate an address and provide extra options.

@@ -1,5 +1,7 @@
 # NETCONF
 
+**NETCONF** (Network Configuration Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer, commonly transported as an SSH subsystem on TCP 830. Messages use XML. YANG models may define the structures used for device data, but NETCONF and YANG are not the same thing.
 
 ## How it works

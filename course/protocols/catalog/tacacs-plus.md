@@ -1,5 +1,7 @@
 # Terminal Access Controller Access-Control System Plus (TACACS+)
 
+**TACACS+** (Terminal Access Controller Access-Control System Plus). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Supplemental AAA topic.** TACACS+ is an application-layer protocol used mainly for centralized administration of network devices. It normally uses TCP port 49. Unlike systems that combine authentication and authorization into one exchange, TACACS+ can perform authentication, authorization, and accounting separately.
 
 ## Normal operation

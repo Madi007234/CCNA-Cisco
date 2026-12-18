@@ -1,5 +1,7 @@
 # Border Gateway Protocol (BGP)
 
+**BGP** (Border Gateway Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Routing application over TCP port 179.
 
 ## How it works

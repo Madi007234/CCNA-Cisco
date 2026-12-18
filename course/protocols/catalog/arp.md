@@ -1,5 +1,7 @@
 # Address Resolution Protocol (ARP)
 
+**ARP** (Address Resolution Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** Link-local resolution for IPv4. ARP is carried directly in Ethernet frames, not inside TCP or UDP.

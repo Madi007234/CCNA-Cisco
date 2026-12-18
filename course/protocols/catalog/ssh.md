@@ -1,5 +1,7 @@
 # SSH
 
+**SSH** (Secure Shell). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Default:** TCP 22. **Job:** encrypted remote administration or secure channels between a client and a server.
 
 1. The client opens TCP and exchanges SSH version strings with the server.

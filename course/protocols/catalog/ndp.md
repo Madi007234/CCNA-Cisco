@@ -1,5 +1,7 @@
 # Neighbor Discovery Protocol (NDP)
 
+**NDP** (Neighbor Discovery Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 [Back to protocol guides](../README.md)
 
 **Layer and ports:** IPv6 Layer 3 control traffic over ICMPv6. It has no TCP or UDP ports.

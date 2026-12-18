@@ -1,5 +1,7 @@
 # SMTP
 
+**SMTP** (Simple Mail Transfer Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 Application layer over TCP. Port 25 is normally for server-to-server relay. Submission commonly uses TCP 587, or TCP 465 with implicit TLS. SMTP submits or relays messages. It does not retrieve mailbox contents.
 
 ## How it works

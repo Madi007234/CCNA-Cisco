@@ -1,5 +1,7 @@
 # IP Security (IPsec)
 
+**IPsec** (Internet Protocol Security). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 3 security family. ESP is IP protocol 50, AH is 51, and NAT traversal commonly carries ESP in UDP 4500.
 
 ## How it works

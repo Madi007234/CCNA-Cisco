@@ -1,5 +1,7 @@
 # Spanning Tree Protocol (STP)
 
+**STP** (Spanning Tree Protocol). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** Layer 2. BPDUs are link-layer control frames, not TCP or UDP.
 
 ## How it works

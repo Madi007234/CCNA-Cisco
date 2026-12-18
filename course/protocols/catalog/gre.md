@@ -1,5 +1,7 @@
 # Generic Routing Encapsulation (GRE)
 
+**GRE** (Generic Routing Encapsulation). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Layer and identifiers:** IP encapsulation, IP protocol 47. GRE does not inherently encrypt traffic.
 
 ## How it works

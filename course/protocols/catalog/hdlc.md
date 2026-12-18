@@ -1,5 +1,7 @@
 # High-Level Data Link Control (HDLC)
 
+**HDLC** (High-Level Data Link Control). [Abbreviation glossary](../../GLOSSARY.md).
+
 **Supplemental and historical WAN topic.** HDLC defines Layer 2 framing on data links and uses no TCP or UDP ports. Cisco HDLC is a proprietary variant used on Cisco synchronous serial interfaces. Its encapsulation is not interchangeable with PPP or necessarily with another vendor's HDLC implementation.
 
 ## Normal operation

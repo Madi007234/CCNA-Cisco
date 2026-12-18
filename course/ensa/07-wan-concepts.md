@@ -42,3 +42,8 @@ With the main link available, branch video and scheduled backups cross the prima
 For three branches, document the main link, backup, switchover criterion, and verification method. Explain what would happen if both paths depended on the same provider equipment.
 
 **Self-check:** Connectivity between every site does not guarantee good video quality or data confidentiality. Measure both requirements independently.
+
+## Point-to-point WAN links
+
+- [**HDLC** (High-Level Data Link Control)](../protocols/catalog/hdlc.md) - Compare basic serial framing and the Cisco variant.
+- [**PPP** (Point-to-Point Protocol)](../protocols/catalog/ppp.md) - Follow link negotiation and network-layer setup.

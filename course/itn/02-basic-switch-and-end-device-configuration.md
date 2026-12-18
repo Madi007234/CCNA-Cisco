@@ -68,3 +68,8 @@ flowchart LR
 1. Why give a switch an IP address when it forwards Ethernet frames using MAC addresses? The address lets you manage the switch itself.
 2. What does `show running-config` show after an unsaved change? The new settings that are active now.
 3. What should you check before changing the mask if the SVI is `down/down`? Check whether the VLAN and physical port are active, and whether the port belongs to that VLAN.
+
+## Remote management
+
+- [**SSH** (Secure Shell)](../protocols/catalog/ssh.md) - Use encrypted management on authorized devices.
+- [Telnet](../protocols/catalog/telnet.md) - Recognize legacy cleartext management and why to disable it.

@@ -56,3 +56,7 @@ flowchart LR
 1. Which MAC address does the switch use for learning? The source MAC of an incoming frame.
 2. What happens to an unknown unicast? The switch floods copies to eligible ports in its VLAN, except through the arrival port.
 3. Why does sending from PC-B help after moving it? The switch sees PC-B's source MAC on the new port.
+
+## Local Ethernet forwarding
+
+- [Ethernet](../protocols/catalog/ethernet.md) - Relate frame addressing and integrity to switch forwarding.

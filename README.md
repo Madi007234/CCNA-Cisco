@@ -15,7 +15,7 @@ Learn networking by building it. Follow a frame through a switch, route between 
 
 ## How to use this course
 
-You can read the lessons, use the browser practice tools, and download Packet Tracer starters without a fork. If your instructor asks you to wait before forking, use those options first.
+Read lessons, use the browser practice tools, and download Packet Tracer starters without an account. Fork the repository when you want your own copy for lab work. If the course helps you, share the original repository link with others studying for the CCNA.
 
 1. **Choose a module.** In the curriculum, read the topic and open **Lecture** if slides are available. Keep the protocol reference nearby when a packet or command is unfamiliar.
 2. **Work in your own fork.** Fork the repository on GitHub, clone your fork, and create a work branch for the lab. The student lab guide walks through these steps and explains how to turn on Actions in your fork.

@@ -1,6 +1,6 @@
 # Work through the labs
 
-You do not need a fork to read the course, take the browser quizzes, or download Packet Tracer starters. If your instructor asks you to wait, follow the **Due** column in the [curriculum](../course/README.md) and save simulator work locally until you are ready to fork.
+Start in the [curriculum](../course/README.md) and choose a task in **Due**. You do not need a fork to read the lessons, use the browser practice tools, or download Packet Tracer starters. Fork the repository to save your own lab work and run the same checks on GitHub.
 
 Use a fork for personal practice. It has its own branches, submissions, and Actions runs. You do not need write access to the course repository.
 

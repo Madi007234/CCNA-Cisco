@@ -526,108 +526,14 @@ These readings follow the order of the [INF 313 practice lectures](../docs/inf31
 
 [Packet Tracer starter activities](../labs/packet-tracer/README.md) | [Campus workshop](../labs/guided/four-segment-campus.md) | [Worked solutions](../docs/worked-solutions.md)
 
-## Protocols and deep dives
+## Supplemental study and reference
 
-Open a lesson for protocol references in context. The directory below groups the same references by network role.
-
-[Advanced study notes](deep-dive/README.md) cover packet size, IPv6 discovery, wireless roaming, and automated change validation.
-
-### OSI layers and individual protocols
-
-- [All seven OSI layers and a complete packet walk](protocols/04-osi-model.md)
-- [Full topic and subtopic index](TOPICS.md)
-- [Abbreviation glossary](GLOSSARY.md)
-- [Packet walkthroughs and coding examples](protocols/README.md)
-
-<details>
-<summary>Link, network, and address assignment</summary>
-
-- [Ethernet](protocols/catalog/ethernet.md)
-- [IEEE 802.1Q](protocols/catalog/dot1q.md)
-- [**ARP** (Address Resolution Protocol)](protocols/catalog/arp.md)
-- [**IPv4** (Internet Protocol version 4)](protocols/catalog/ipv4.md)
-- [**IPv6** (Internet Protocol version 6)](protocols/catalog/ipv6.md)
-- [**NDP** (Neighbor Discovery Protocol)](protocols/catalog/ndp.md)
-- [**SLAAC** (Stateless Address Autoconfiguration)](protocols/catalog/slaac.md)
-- [**ICMPv4** (Internet Control Message Protocol for IPv4)](protocols/catalog/icmpv4.md)
-- [**ICMPv6** (Internet Control Message Protocol for IPv6)](protocols/catalog/icmpv6.md)
-- [**DHCPv4** (Dynamic Host Configuration Protocol for IPv4)](protocols/catalog/dhcpv4.md)
-- [**DHCPv6** (Dynamic Host Configuration Protocol for IPv6)](protocols/catalog/dhcpv6.md)
-
-</details>
-
-<details>
-<summary>Transport, web, remote access, and file transfer</summary>
-
-- [**TCP** (Transmission Control Protocol)](protocols/catalog/tcp.md)
-- [**UDP** (User Datagram Protocol)](protocols/catalog/udp.md)
-- [QUIC](protocols/catalog/quic.md)
-- [**TLS** (Transport Layer Security)](protocols/catalog/tls.md)
-- [**DNS** (Domain Name System)](protocols/catalog/dns.md)
-- [**HTTP** (Hypertext Transfer Protocol)](protocols/catalog/http.md)
-- [**HTTPS** (Hypertext Transfer Protocol Secure)](protocols/catalog/https.md)
-- [**SSH** (Secure Shell)](protocols/catalog/ssh.md)
-- [Telnet](protocols/catalog/telnet.md)
-- [**FTP** (File Transfer Protocol)](protocols/catalog/ftp.md)
-- [**TFTP** (Trivial File Transfer Protocol)](protocols/catalog/tftp.md)
-- [**SFTP** (SSH File Transfer Protocol)](protocols/catalog/sftp.md)
-- [**SMTP** (Simple Mail Transfer Protocol)](protocols/catalog/smtp.md)
-- [**IMAP** (Internet Message Access Protocol)](protocols/catalog/imap.md)
-- [**POP3** (Post Office Protocol version 3)](protocols/catalog/pop3.md)
-
-</details>
-
-<details>
-<summary>Switch control, WAN, and access authentication</summary>
-
-- [**STP** (Spanning Tree Protocol)](protocols/catalog/stp.md)
-- [**RSTP** (Rapid Spanning Tree Protocol)](protocols/catalog/rstp.md)
-- [**LACP** (Link Aggregation Control Protocol)](protocols/catalog/lacp.md)
-- [**CDP** (Cisco Discovery Protocol)](protocols/catalog/cdp.md)
-- [**LLDP** (Link Layer Discovery Protocol)](protocols/catalog/lldp.md)
-- [**VTP** (VLAN Trunking Protocol)](protocols/catalog/vtp.md)
-- [**DTP** (Dynamic Trunking Protocol)](protocols/catalog/dtp.md)
-- [**PPP** (Point-to-Point Protocol)](protocols/catalog/ppp.md)
-- [**HDLC** (High-Level Data Link Control)](protocols/catalog/hdlc.md)
-- [IEEE 802.1X](protocols/catalog/dot1x.md)
-- [**RADIUS** (Remote Authentication Dial-In User Service)](protocols/catalog/radius.md)
-- [**TACACS+** (Terminal Access Controller Access-Control System Plus)](protocols/catalog/tacacs-plus.md)
-
-</details>
-
-<details>
-<summary>Routing, resiliency, and tunneling</summary>
-
-- [**OSPFv2** (Open Shortest Path First version 2)](protocols/catalog/ospfv2.md)
-- [**OSPFv3** (Open Shortest Path First version 3)](protocols/catalog/ospfv3.md)
-- [**RIP** (Routing Information Protocol)](protocols/catalog/rip.md)
-- [**EIGRP** (Enhanced Interior Gateway Routing Protocol)](protocols/catalog/eigrp.md)
-- [**BGP** (Border Gateway Protocol)](protocols/catalog/bgp.md)
-- [**HSRP** (Hot Standby Router Protocol)](protocols/catalog/hsrp.md)
-- [**VRRP** (Virtual Router Redundancy Protocol)](protocols/catalog/vrrp.md)
-- [**NAT** (Network Address Translation)](protocols/catalog/nat.md)
-- [**PAT** (Port Address Translation)](protocols/catalog/pat.md)
-- [**GRE** (Generic Routing Encapsulation)](protocols/catalog/gre.md)
-- [**IKEv2** (Internet Key Exchange version 2)](protocols/catalog/ikev2.md)
-- [**IPsec** (Internet Protocol Security)](protocols/catalog/ipsec.md)
-
-</details>
-
-<details>
-<summary>Operations and automation</summary>
-
-- [**NTP** (Network Time Protocol)](protocols/catalog/ntp.md)
-- [**SNMP** (Simple Network Management Protocol)](protocols/catalog/snmp.md)
-- [Syslog](protocols/catalog/syslog.md)
-- [**NETCONF** (Network Configuration Protocol)](protocols/catalog/netconf.md)
-- [**RESTCONF** (RESTCONF Protocol)](protocols/catalog/restconf.md)
-
-</details>
-
-## Supplemental practice
-
-- [Switching, resilience, WAN, IPv6, and automation](extended/README.md).
-- [SRWE: wireless, VLANs, DHCP, and static routing](../docs/srwe-bridge.md).
-- [Official Cisco 200-301 exam topics](https://learningnetwork.cisco.com/s/ccna-exam-topics).
-
-Cisco lists February 2, 2027 as the last date for v1.1 and February 3, 2027 as the first date for v2.0. Check the official outline before booking. Frame Relay, DMVPN, EIGRP, and eBGP are included as supplemental topics, not promises about exam questions.
+| Resource | What to study | What to do with it |
+| --- | --- | --- |
+| [Advanced study notes](deep-dive/README.md) | Packet size and path MTU, IPv6 discovery, wireless roaming, and change validation | Work through an example and verify the result with command output. |
+| [Extended labs](extended/README.md) | Switching, routing resilience, WAN, IPv6, and automation | Build the topology and collect evidence. Frame Relay, DMVPN, EIGRP, and eBGP are supplementary. |
+| [SRWE practice guide](../docs/srwe-bridge.md) | Wireless, VLANs, DHCP, and static routing | Practice the skills between the introductory and enterprise tracks. |
+| [Protocol reference](protocols/README.md) | The seven OSI layers, a separate protocol catalog, and packet walkthroughs | Look up a protocol and identify the messages or decisions to verify. |
+| [Study map](TOPICS.md) | A topic and subtopic index across the course | Find a lesson without following the full syllabus in order. |
+| [Glossary](GLOSSARY.md) | Networking abbreviations and their full names | Decode terms used in the lessons and command output. |
+| [Cisco 200-301 exam topics](https://learningnetwork.cisco.com/s/ccna-exam-topics) | CCNA v1.1 ends February 2, 2027. CCNA v2.0 starts February 3, 2027. | Check Cisco's objectives for your exam date before booking. |

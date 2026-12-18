@@ -16,12 +16,19 @@ class StudyMapTests(unittest.TestCase):
         self.assertEqual(len(expected), 31)
         self.assertIn('IP packet and hop', mapping[ROOT / 'course/itn/08-network-layer.md'])
 
-    def test_study_map_includes_each_protocol_once(self):
+    def test_protocol_tables_live_only_in_the_protocol_reference(self):
+        course = ROOT / 'course'
         index = generate()
-        entries = list((ROOT / 'course/protocols/catalog').glob('*.md'))
-        self.assertGreaterEqual(len(entries), 50)
-        for path in entries:
-            self.assertEqual(len(re.findall(r'\(protocols/catalog/' + re.escape(path.name) + r'(?:#|\))', index)), 1)
+        catalog = (course / 'protocols/README.md').read_text(encoding='utf-8')
+        curriculum = (course / 'README.md').read_text(encoding='utf-8')
+        entries = {p.name for p in (course / 'protocols/catalog').glob('*.md')}
+        linked = re.findall(r'^\| .*?\]\(catalog/([^)/]+\.md)\) \|', catalog, re.M)
+        self.assertEqual(len(linked), len(entries))
+        self.assertEqual(set(linked), entries)
+        self.assertNotIn('(protocols/catalog/', curriculum)
+        self.assertNotIn('(protocols/catalog/', index)
+        self.assertEqual(curriculum.count('(protocols/README.md)'), 1)
+        self.assertEqual(index.count('(protocols/README.md)'), 1)
 
     def test_every_original_lecture_is_linked_in_curriculum(self):
         course = (ROOT / 'course/README.md').read_text(encoding='utf-8')

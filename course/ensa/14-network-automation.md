@@ -50,3 +50,8 @@ The Python example reads one local snapshot. G0/0 is enabled and up, so it is sk
 Add an administratively disabled port and a second enabled but failed port. Confirm that the output includes only enabled ports whose operational state is not up. Then test an empty list. Describe the evidence needed for a dry run and the checks you would perform after making an approved change.
 
 **Self-check:** Idempotence means that applying the same desired state again does not make another change once the system already matches it. Not every API operation is idempotent.
+
+## Model-driven management interfaces
+
+- [**NETCONF** (Network Configuration Protocol)](../protocols/catalog/netconf.md) - Read and change modeled device configuration.
+- [**RESTCONF** (RESTCONF Protocol)](../protocols/catalog/restconf.md) - Use HTTP methods to work with modeled data over a REST-style interface.

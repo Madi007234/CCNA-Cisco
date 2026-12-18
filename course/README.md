@@ -523,5 +523,6 @@ Open an assignment to see its requirements and scoring.
 
 | Assignment | Environment | Open |
 | --- | --- | --- |
+| Hogwarts | Cisco Packet Tracer | [Final task](assessments/hogwarts-final.md) |
 | Campus Access | Cisco Packet Tracer | [Final task](../docs/campus-access-final.md) |
 | Campus Capstone | Cisco IOS configuration checker | [Final task](../labs/campus-capstone/README.md) |

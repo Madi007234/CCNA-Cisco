@@ -22,12 +22,15 @@ class NavigationTests(unittest.TestCase):
                     self.assertTrue(target.is_relative_to(ROOT))
                     self.assertTrue(target.is_file(), str(target))
 
-    def test_home_has_five_distinct_actions(self):
+    def test_home_has_distinct_actions_and_a_protocol_entry(self):
         page = (ROOT / "README.md").read_text(encoding="utf-8")
         links = [x for x in LINK.findall(page) if not x.endswith(".svg")]
         paths = [x.partition("#")[0] for x in links]
         self.assertEqual(len(paths), len(set(paths)))
-        self.assertLessEqual(len(paths), 5)
+        self.assertLessEqual(len(paths), 6)
+        start_table = page.split("## Start here", 1)[1].split("### ", 1)[0]
+        self.assertIn("](course/protocols/README.md)", start_table)
+        self.assertNotIn("GLOSSARY.md", page)
 
     def test_section_cells_span_their_group(self):
         course = (ROOT / "course/README.md").read_text(encoding="utf-8")

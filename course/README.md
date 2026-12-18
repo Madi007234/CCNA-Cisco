@@ -525,15 +525,3 @@ These readings follow the order of the [INF 313 practice lectures](../docs/inf31
 </table>
 
 [Packet Tracer starter activities](../labs/packet-tracer/README.md) | [Campus workshop](../labs/guided/four-segment-campus.md) | [Worked solutions](../docs/worked-solutions.md)
-
-## Supplemental study and reference
-
-| Resource | What to study | What to do with it |
-| --- | --- | --- |
-| [Advanced study notes](deep-dive/README.md) | Packet size and path MTU, IPv6 discovery, wireless roaming, and change validation | Work through an example and verify the result with command output. |
-| [Extended labs](extended/README.md) | Switching, routing resilience, WAN, IPv6, and automation | Build the topology and collect evidence. Frame Relay, DMVPN, EIGRP, and eBGP are supplementary. |
-| [SRWE practice guide](../docs/srwe-bridge.md) | Wireless, VLANs, DHCP, and static routing | Practice the skills between the introductory and enterprise tracks. |
-| [Protocol reference](protocols/README.md) | The seven OSI layers, a separate protocol catalog, and packet walkthroughs | Look up a protocol and identify the messages or decisions to verify. |
-| [Study map](TOPICS.md) | A topic and subtopic index across the course | Find a lesson without following the full syllabus in order. |
-| [Glossary](GLOSSARY.md) | Networking abbreviations and their full names | Decode terms used in the lessons and command output. |
-| [Cisco 200-301 exam topics](https://learningnetwork.cisco.com/s/ccna-exam-topics) | CCNA v1.1 ends February 2, 2027. CCNA v2.0 starts February 3, 2027. | Check Cisco's objectives for your exam date before booking. |

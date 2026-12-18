@@ -27,7 +27,9 @@ class StudyMapTests(unittest.TestCase):
         self.assertEqual(set(linked), entries)
         self.assertNotIn('(protocols/catalog/', curriculum)
         self.assertNotIn('(protocols/catalog/', index)
-        self.assertEqual(curriculum.count('(protocols/README.md)'), 1)
+        self.assertNotIn('(protocols/README.md)', curriculum)
+        self.assertNotIn('GLOSSARY.md', curriculum)
+        self.assertNotIn('## Supplemental study and reference', curriculum)
         self.assertEqual(index.count('(protocols/README.md)'), 1)
 
     def test_every_original_lecture_is_linked_in_curriculum(self):

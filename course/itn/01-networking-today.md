@@ -21,6 +21,21 @@ A physical diagram answers, "Which ports and cables connect these devices?" A lo
 
 Consider four design properties in this studio. Fault tolerance means one failed path does not necessarily stop communication if a correctly configured backup path exists. Scalability describes how easily you can add users without rebuilding the network. Quality of service (QoS) prioritizes traffic during congestion, but does not make a link faster. Security limits access and protects data. An extra cable does not provide fault tolerance by itself. Parallel Layer 2 links without loop prevention can disrupt the network.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["PC-A"] --> S["LAN switch"]
+    B["PC-B"] --> S
+    S --> F["File server"]
+    S --> R["Default gateway"]
+    R --> X["External network"]
+```
+
+1. When PC-A needs the local file server, it first uses its IP address and subnet mask to decide whether the server is on-link. It can then send the frame through the LAN without visiting the router.
+2. When PC-A needs an off-link address, it sends the frame to the router's LAN interface. The router picks the next link. Without a gateway or an applicable route, the same PC can use the local server but cannot reach that external destination.
+3. One cable failure can isolate PC-B without affecting PC-A. To see why, mark the incoming and outgoing switch ports used by each exchange on the diagram. Each arrow shows an available path, not a direction in which a cable can carry traffic.
+
 ## Hands-on practice
 
 1. Add two PCs, a 2960 switch, and a router in Cisco Packet Tracer.

@@ -12,6 +12,20 @@ PC-A has address 192.168.48.10/24 and gateway 192.168.48.1. PC-B has address 192
 
 To select a route, the router looks for the longest matching prefix. If 192.168.0.0/16, 192.168.49.0/24, and 0.0.0.0/0 are available, 192.168.49.10 matches the /24 most specifically. A configured, usable default route is selected if no more specific match exists. The chosen next hop and outgoing interface determine where to send the frame.
 
+## How it works
+
+```mermaid
+flowchart LR
+    P["PC-A"] --> G["Gateway on local link"]
+    G --> L["Route lookup"]
+    L --> O["Outgoing interface"]
+    O --> B["PC-B"]
+```
+
+1. On PC-A, compare 192.168.49.10 with its own 192.168.48.0/24. The destination is off-link, so PC-A needs its configured gateway before the request can leave the LAN.
+2. On the router, trace 192.168.49.10 to the connected route for 192.168.49.0/24. The output interface is on PC-B's LAN. The router resolves the next-hop MAC on that link if it is not already known.
+3. Trace the reply as a separate conversation in the opposite direction. PC-B treats 192.168.48.10 as off-link and needs its own gateway. A successful forward path can coexist with a missing return path. In Simulation, inspect both the Echo Request and the Echo Reply before deciding which direction failed.
+
 ## Hands-on practice
 
 1. Add two switches, two PCs, and a router with two Ethernet interfaces. Connect each PC to a different switch. Connect each switch to a separate router interface.

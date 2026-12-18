@@ -1,5 +1,21 @@
 # 03. WAN and branch connectivity
 
+## How it works
+
+```mermaid
+flowchart LR
+  A["Router A"] --> B["Serial clocking"]
+  B --> C["Matching HDLC or PPP"]
+  C --> D["Router B"]
+  D --> E["IP reachability check"]
+```
+
+Start with the physical link. Identify the DCE end and check whether your training model needs a configured clock rate. Then select the same data-link encapsulation at both ends. With PPP, the peers use LCP to set up the link and IPCP to negotiate IPv4 parameters. Only after the link is up can the routers exchange usable IPv4 traffic over their shared subnet.
+
+Capture both the interface status and the displayed encapsulation before and after changing the setting. The ping is a final reachability check, not evidence by itself that a particular encapsulation is active. If the physical layer is up but the line protocol is down, check clocking and encapsulation before changing the IP addressing.
+
+For a branch design, separate the service handoff from routing and protection. A provider may deliver Ethernet or separate customer routes. If protected traffic is a requirement, verify the security mechanism and its status independently of whether the traffic can reach the other site.
+
 ## Serial link: compare Cisco HDLC and PPP
 
 This legacy exercise requires a simulator with suitable serial modules. Two Ethernet interfaces do not substitute for the serial link. Use two lab routers, a DCE/DTE serial connection and addresses 10.70.0.1/30 and 10.70.0.2/30. Verify serial interface names on your image. Use show controllers serial 0/0/0 to identify the DCE end. If the simulator does not support suitable modules, review the configurations and explain the expected results without claiming you ran the exercise.

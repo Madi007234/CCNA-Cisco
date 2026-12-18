@@ -92,3 +92,9 @@ To download only the view you want, open a branch and choose **Code → Download
 - [ITN: Ethernet, Switching, and ARP](https://github.com/Madi007234/ccna-cisco/tree/task/quiz-itn-ethernet) - `task/quiz-itn-ethernet`
 - [ITN practice final](https://github.com/Madi007234/ccna-cisco/tree/task/quiz-itn-practice-final) - `task/quiz-itn-practice-final`
 - [ITN: Security and Small Networks](https://github.com/Madi007234/ccna-cisco/tree/task/quiz-itn-small-network) - `task/quiz-itn-small-network`
+
+## Additional Packet Tracer assignments
+
+- [NAT at the edge](https://github.com/Madi007234/ccna-cisco/tree/task/pt-nat-edge) - `task/pt-nat-edge`
+- [DHCP relay troubleshooting](https://github.com/Madi007234/ccna-cisco/tree/task/pt-dhcp-relay) - `task/pt-dhcp-relay`
+- [SLAAC and stateless DHCPv6](https://github.com/Madi007234/ccna-cisco/tree/task/pt-dhcpv6-slaac) - `task/pt-dhcpv6-slaac`

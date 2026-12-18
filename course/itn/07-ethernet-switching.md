@@ -21,6 +21,21 @@ Flooding does not turn an unknown unicast address into a broadcast address. PC-C
 
 Dynamic MAC table entries age out. When a switch receives a frame with the same source MAC on a new port, it can update that entry. MAC table lookups also use the VLAN context. A match for the same address in another VLAN does not determine forwarding in the VLAN where this frame arrived.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["Frame arrives"] --> L["Learn source MAC and VLAN"]
+    L --> T["Look up destination"]
+    T -->|known| F["Forward to matching port"]
+    T -->|unknown| B["Flood within VLAN"]
+    T -->|same port| D["Filter frame"]
+```
+
+1. Write down the ingress VLAN and port before checking any address. For a frame from PC-A on Fa0/1, record its source MAC as reachable through Fa0/1 in that VLAN.
+2. Look up the destination separately. If it is known on Fa0/2, only Fa0/2 needs the frame. If it is not in the table, eligible ports in the VLAN can receive copies. Do not treat the destination MAC of a flooded frame as a learned mapping.
+3. After moving PC-B, use traffic sent by PC-B to trigger fresh learning. Then compare the address and VLAN columns before and after. The address and VLAN should match while the port changes.
+
 ## Hands-on practice
 
 1. In Packet Tracer, connect three PCs to Fa0/1-Fa0/3. Assign 192.168.47.10/24, 192.168.47.20/24, and 192.168.47.30/24.

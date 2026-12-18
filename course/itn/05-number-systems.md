@@ -21,6 +21,20 @@ Binary AND produces a 1 only when both input bits are 1. For 192.168.74.178/27, 
 
 A /27 block increments by 32 in the last octet. The next network starts at 192.168.74.192, so the last address in the current block is 192.168.74.191. In a typical /27 LAN, the usable host addresses are .161-.190. Hexadecimal is useful for reading IPv6 and MAC addresses. For example, `2001` is `0010 0000 0000 0001`.
 
+## How it works
+
+```mermaid
+flowchart LR
+    I["IP bits"] --> G["Bitwise AND"]
+    M["Mask bits"] --> G
+    G --> N["Network address"]
+    N --> R["Identify the address block"]
+```
+
+1. A /27 keeps 27 network bits and leaves 5 host bits. The final octet therefore keeps its first 3 bits, and every other last-octet bit becomes zero in the network address.
+2. With 5 host bits there are `2^5 = 32` addresses. For 192.168.74.160/27 the last address comes from adding `32 - 1` to 160, not from adding 32. The next block starts at .192.
+3. To catch an off-by-one error, verify that .191 still produces .160 under AND, while .192 produces .192. The same reasoning works for block boundaries elsewhere in an IPv4 address.
+
 ## Hands-on practice
 
 1. Without a calculator, convert 91 and 214 from decimal to binary and hexadecimal.

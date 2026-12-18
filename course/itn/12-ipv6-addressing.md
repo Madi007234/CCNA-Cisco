@@ -40,6 +40,22 @@ The same link-local can be used on two separate links, provided it is unique on 
 
 For SLAAC, enable Auto Config on a host. A Router Advertisement (RA) carries router information and may advertise the prefix. If the prefix is advertised for autonomous configuration, the host can form an address. DHCPv6 can provide other settings, but the host learns its default router from RA, not DHCPv6.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["Host gains a link-local address"] --> B["Router Advertisement"]
+    B --> C["Host forms an address with SLAAC"]
+    C --> D["Neighbor Discovery finds the next-hop MAC"]
+    D --> E["IPv6 traffic follows the selected route"]
+```
+
+1. A host can communicate on its own link using a link-local address before it has an address from the lab's global unicast prefix.
+2. An eligible Router Advertisement supplies prefix information and can identify R1 as a default router. In LAN 2, the host uses the /64 prefix `2001:db8:10:2::/64` to form its SLAAC address.
+3. When PC2 sends a packet outside that /64, the destination IP remains the remote host's address. ICMPv6 Neighbor Solicitation and Neighbor Advertisement can resolve the router's link-layer address for the first hop.
+
+**Verify the trace:** Leave Auto Config on PC2 and check its acquired address and default gateway in IP Configuration. Ping a remote IPv6 host, then inspect `show ipv6 neighbors` on R1. Compare the neighbor entries with the MAC addresses of directly attached devices.
+
 ## Practice and troubleshooting
 
 1. Use a static IPv6 address for PC1 and Auto Config on PC2 in the second LAN. PC2 should get an address starting with `2001:db8:10:2:`. The host chooses the rest of the address.

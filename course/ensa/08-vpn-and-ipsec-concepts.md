@@ -20,6 +20,22 @@ Two branches use different private networks. The transport between their gateway
 
 The exact commands depend on image and feature support. Packet Tracer may not support the required IPsec profile. Do not configure a production tunnel for this exercise.
 
+### How it works
+
+```mermaid
+flowchart LR
+    A["Match protected subnet"]
+    B["Negotiate IKE and IPsec"]
+    C["Encapsulate with ESP"]
+    D["Cross the WAN"]
+    E["Decapsulate and forward"]
+    A --> B --> C --> D --> E
+```
+
+A packet from 10.10.1.20 to 10.10.2.30 matches the agreed protected networks. Once the necessary IKE and IPsec associations exist, the sending gateway can wrap the original packet in ESP tunnel mode. The public transport forwards the outer packet. The receiving gateway validates and decapsulates it before forwarding the original packet to the remote LAN.
+
+**Verify the trace:** With a prepared lab tunnel, compare `show crypto ikev2 sa` and the relevant IPsec packet counters before and after an approved request. The IKE state alone does not confirm the flow.
+
 ### Practice
 
 On a prepared lab, request sanitized counters before and after a normal, approved application request. Compare both directions. If IKE is up but the application does not increase IPsec counters, start with the route and whether the configured protected networks match the flow.

@@ -4,83 +4,83 @@ Study the ITN modules first, then move on to switching, routing, and ENSA. The e
 
 ## Introduction to Networks
 
-1. [Networking Today](itn/01-networking-today.md) · [Introduction to Computer Networks (PPTX)](../presentations/01-introduction-to-computer-networks.pptx)
-   - Network components · LAN and WAN · Internet access · Reliability and security.
-2. [Basic Switch and End Device Configuration](itn/02-basic-switch-and-end-device-configuration.md) · [Basic IOS Configuration and CLI (PPTX)](../presentations/02-basic-ios-configurations-and-cli.pptx)
-   - Console and CLI modes · Hostnames · Device and host addresses · Management interfaces · Verify and save.
-3. [Protocols and Models](itn/03-protocols-and-models.md) · [Introduction to Computer Networks (PPTX)](../presentations/01-introduction-to-computer-networks.pptx)
-   - Rules and protocols · Standards · OSI and TCP/IP · Encapsulation · Data units.
+1. [Networking Today](itn/01-networking-today.md) - [![Introduction to Computer Networks (PPTX)](../presentations/badges/01-introduction-to-computer-networks.svg)](../presentations/01-introduction-to-computer-networks.pptx)
+   - Network components - LAN and WAN - Internet access - Reliability and security.
+2. [Basic Switch and End Device Configuration](itn/02-basic-switch-and-end-device-configuration.md) - [![Basic IOS Configuration and CLI (PPTX)](../presentations/badges/02-basic-ios-configurations-and-cli.svg)](../presentations/02-basic-ios-configurations-and-cli.pptx)
+   - Console and CLI modes - Hostnames - Device and host addresses - Management interfaces - Verify and save.
+3. [Protocols and Models](itn/03-protocols-and-models.md) - [![Introduction to Computer Networks (PPTX)](../presentations/badges/01-introduction-to-computer-networks.svg)](../presentations/01-introduction-to-computer-networks.pptx)
+   - Rules and protocols - Standards - OSI and TCP/IP - Encapsulation - Data units.
    - Self-check: `python3 -m ccna quiz itn-connectivity`
 4. [Physical Layer](itn/04-physical-layer.md)
-   - Signals and media · Copper and fiber · Wireless · Bandwidth, throughput, and goodput.
+   - Signals and media - Copper and fiber - Wireless - Bandwidth, throughput, and goodput.
 5. [Number Systems](itn/05-number-systems.md)
-   - Binary · Decimal · Hexadecimal · IPv4 octets · IPv6 notation.
+   - Binary - Decimal - Hexadecimal - IPv4 octets - IPv6 notation.
 6. [Data Link Layer](itn/06-data-link-layer.md)
-   - Framing and local delivery · MAC addressing · FCS · Media access.
-7. [Ethernet Switching](itn/07-ethernet-switching.md) · [Ethernet, MAC Addressing and ARP (PPTX)](../presentations/09-ethernet-mac-addressing-and-arp.pptx)
-   - Ethernet frames · MAC learning · Unknown unicast · Forwarding choices · Port speed and duplex.
+   - Framing and local delivery - MAC addressing - FCS - Media access.
+7. [Ethernet Switching](itn/07-ethernet-switching.md) - [![Ethernet, MAC Addressing and ARP (PPTX)](../presentations/badges/09-ethernet-mac-addressing-and-arp.svg)](../presentations/09-ethernet-mac-addressing-and-arp.pptx)
+   - Ethernet frames - MAC learning - Unknown unicast - Forwarding choices - Port speed and duplex.
    - Self-check: `python3 -m ccna quiz itn-ethernet`
-8. [Network Layer](itn/08-network-layer.md) · [Network Layer and IPv4 Subnetting (PPTX)](../presentations/05-network-layer-and-ipv4-subnetting.pptx) · [Routing Concepts and Static Routing (PPTX)](../presentations/07-routing-concepts-and-static-routing.pptx)
-   - IP packet and hop · IPv4 and IPv6 headers · Routing table · Default gateway.
-9. [Address Resolution](itn/09-address-resolution.md) · [Ethernet, MAC Addressing and ARP (PPTX)](../presentations/09-ethernet-mac-addressing-and-arp.pptx)
-   - ARP query and reply · Cache · Local versus remote destinations · IPv6 discovery.
-10. [Basic Router Configuration](itn/10-basic-router-configuration.md) · [Basic IOS Configuration and CLI (PPTX)](../presentations/02-basic-ios-configurations-and-cli.pptx)
-   - Router configuration modes · LAN interfaces · IPv4 and IPv6 configuration · Verification.
+8. [Network Layer](itn/08-network-layer.md) - [![Network Layer and IPv4 Subnetting (PPTX)](../presentations/badges/05-network-layer-and-ipv4-subnetting.svg)](../presentations/05-network-layer-and-ipv4-subnetting.pptx) - [![Routing Concepts and Static Routing (PPTX)](../presentations/badges/07-routing-concepts-and-static-routing.svg)](../presentations/07-routing-concepts-and-static-routing.pptx)
+   - IP packet and hop - IPv4 and IPv6 headers - Routing table - Default gateway.
+9. [Address Resolution](itn/09-address-resolution.md) - [![Ethernet, MAC Addressing and ARP (PPTX)](../presentations/badges/09-ethernet-mac-addressing-and-arp.svg)](../presentations/09-ethernet-mac-addressing-and-arp.pptx)
+   - ARP query and reply - Cache - Local versus remote destinations - IPv6 discovery.
+10. [Basic Router Configuration](itn/10-basic-router-configuration.md) - [![Basic IOS Configuration and CLI (PPTX)](../presentations/badges/02-basic-ios-configurations-and-cli.svg)](../presentations/02-basic-ios-configurations-and-cli.pptx)
+   - Router configuration modes - LAN interfaces - IPv4 and IPv6 configuration - Verification.
    - Self-check: `python3 -m ccna quiz itn-between-networks`
-11. [IPv4 Addressing](itn/11-ipv4-addressing.md) · [Network Layer and IPv4 Subnetting (PPTX)](../presentations/05-network-layer-and-ipv4-subnetting.pptx)
-   - Network and host portions · Prefix length · Unicast, broadcast, and multicast · Subnetting · VLSM.
-12. [IPv6 Addressing](itn/12-ipv6-addressing.md) · [IPv6 Subnetting and ICMP (PPTX)](../presentations/06-ipv6-subnetting-and-icmp.pptx)
-   - IPv6 compression · Address types · Link-local addresses · Prefixes · SLAAC and DHCPv6.
-13. [ICMP](itn/13-icmp.md) · [IPv6 Subnetting and ICMP (PPTX)](../presentations/06-ipv6-subnetting-and-icmp.pptx)
-   - ICMPv4 and ICMPv6 · Echo · Unreachable and Time Exceeded · Ping and traceroute.
+11. [IPv4 Addressing](itn/11-ipv4-addressing.md) - [![Network Layer and IPv4 Subnetting (PPTX)](../presentations/badges/05-network-layer-and-ipv4-subnetting.svg)](../presentations/05-network-layer-and-ipv4-subnetting.pptx)
+   - Network and host portions - Prefix length - Unicast, broadcast, and multicast - Subnetting - VLSM.
+12. [IPv6 Addressing](itn/12-ipv6-addressing.md) - [![IPv6 Subnetting and ICMP (PPTX)](../presentations/badges/06-ipv6-subnetting-and-icmp.svg)](../presentations/06-ipv6-subnetting-and-icmp.pptx)
+   - IPv6 compression - Address types - Link-local addresses - Prefixes - SLAAC and DHCPv6.
+13. [ICMP](itn/13-icmp.md) - [![IPv6 Subnetting and ICMP (PPTX)](../presentations/badges/06-ipv6-subnetting-and-icmp.svg)](../presentations/06-ipv6-subnetting-and-icmp.pptx)
+   - ICMPv4 and ICMPv6 - Echo - Unreachable and Time Exceeded - Ping and traceroute.
    - Self-check: `python3 -m ccna quiz itn-addressing`
-14. [Transport Layer](itn/14-transport-layer.md) · [Transport Layer (PPTX)](../presentations/04-transport-layer.pptx)
-   - Ports and sockets · TCP handshake · Sequencing and flow control · UDP.
-15. [Application Layer](itn/15-application-layer.md) · [Application Layer Protocols (PPTX)](../presentations/03-application-layer-protocols.pptx)
-   - DNS · DHCP · HTTP and HTTPS · Email · File transfer.
+14. [Transport Layer](itn/14-transport-layer.md) - [![Transport Layer (PPTX)](../presentations/badges/04-transport-layer.svg)](../presentations/04-transport-layer.pptx)
+   - Ports and sockets - TCP handshake - Sequencing and flow control - UDP.
+15. [Application Layer](itn/15-application-layer.md) - [![Application Layer Protocols (PPTX)](../presentations/badges/03-application-layer-protocols.svg)](../presentations/03-application-layer-protocols.pptx)
+   - DNS - DHCP - HTTP and HTTPS - Email - File transfer.
    - Self-check: `python3 -m ccna quiz itn-applications`
 16. [Network Security Fundamentals](itn/16-network-security-fundamentals.md)
-   - Risk and controls · Access hardening · SSH · Segmentation · Updates and verification.
+   - Risk and controls - Access hardening - SSH - Segmentation - Updates and verification.
 17. [Build a Small Network](itn/17-build-a-small-network.md)
-   - Small-network design · Device and addressing plans · Deployment · Connectivity and troubleshooting.
+   - Small-network design - Device and addressing plans - Deployment - Connectivity and troubleshooting.
    - Self-check: `python3 -m ccna quiz itn-small-network`
 
 Final quiz: `python3 -m ccna quiz itn-practice-final`. Download the [Packet Tracer starter activities](../labs/packet-tracer/README.md) or build the [two Packet Tracer assessments](../docs/packet-tracer-finals.md) for hands-on practice.
 
 ## Enterprise Networking, Security, and Automation
 
-1. [Single-Area OSPFv2 Concepts](ensa/01-single-area-ospfv2-concepts.md) · [OSPF Dynamic Routing (PPTX)](../presentations/08-ospf-dynamic-routing.pptx)
-   - Link-state routing · Areas · Link costs · Neighbor states · DR and BDR.
-2. [Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md) · [OSPF Dynamic Routing (PPTX)](../presentations/08-ospf-dynamic-routing.pptx)
-   - Router ID · Interface and network configuration · Passive interfaces · Adjacency and route verification.
+1. [Single-Area OSPFv2 Concepts](ensa/01-single-area-ospfv2-concepts.md) - [![OSPF Dynamic Routing (PPTX)](../presentations/badges/08-ospf-dynamic-routing.svg)](../presentations/08-ospf-dynamic-routing.pptx)
+   - Link-state routing - Areas - Link costs - Neighbor states - DR and BDR.
+2. [Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md) - [![OSPF Dynamic Routing (PPTX)](../presentations/badges/08-ospf-dynamic-routing.svg)](../presentations/08-ospf-dynamic-routing.pptx)
+   - Router ID - Interface and network configuration - Passive interfaces - Adjacency and route verification.
    - Self-check: `python3 -m ccna quiz ensa-ospf`
 3. [Network Security Concepts](ensa/03-network-security-concepts.md)
-   - Threats and risk · Layered controls · Secure management · Monitoring and cryptography.
+   - Threats and risk - Layered controls - Secure management - Monitoring and cryptography.
 4. [ACL Concepts](ensa/04-acl-concepts.md)
-   - First-match evaluation · Standard and extended ACLs · Wildcards · Direction and placement.
+   - First-match evaluation - Standard and extended ACLs - Wildcards - Direction and placement.
 5. [ACLs for IPv4 Configuration](ensa/05-acls-for-ipv4-configuration.md)
-   - Named and numbered lists · Interface attachment · Rule order · Counters and authorized testing.
+   - Named and numbered lists - Interface attachment - Rule order - Counters and authorized testing.
    - Self-check: `python3 -m ccna quiz ensa-security`
 6. [NAT for IPv4](ensa/06-nat-for-ipv4.md)
-   - Inside and outside roles · Static and dynamic NAT · PAT · Translation verification.
+   - Inside and outside roles - Static and dynamic NAT - PAT - Translation verification.
 7. [WAN Concepts](ensa/07-wan-concepts.md)
-   - WAN topology · Provider links · Serial and Ethernet options · Resilience trade-offs.
+   - WAN topology - Provider links - Serial and Ethernet options - Resilience trade-offs.
 8. [VPN and IPsec Concepts](ensa/08-vpn-and-ipsec-concepts.md)
-   - Tunneling versus encryption · IPsec · IKE · Security associations and verification.
+   - Tunneling versus encryption - IPsec - IKE - Security associations and verification.
    - Self-check: `python3 -m ccna quiz ensa-wan`
 9. [QoS Concepts](ensa/09-qos-concepts.md)
-   - Classification and marking · Queueing · Scheduling · Shaping and policing.
+   - Classification and marking - Queueing - Scheduling - Shaping and policing.
 10. [Network Management](ensa/10-network-management.md)
-   - Time synchronization · Syslog · SNMP · Discovery and operational evidence.
-11. [Network Design](ensa/11-network-design.md) · [VLAN and Inter-VLAN Routing (PPTX)](../presentations/10-vlan-and-inter-vlan-routing.pptx)
-   - Hierarchical design · Access and distribution roles · Redundancy and growth.
-12. [Network Troubleshooting](ensa/12-network-troubleshooting.md) · [STP and EtherChannel (PPTX)](../presentations/11-stp-and-etherchannel.pptx)
-   - Baseline · Hypothesis · Layer-by-layer isolation · Return path and verification.
+   - Time synchronization - Syslog - SNMP - Discovery and operational evidence.
+11. [Network Design](ensa/11-network-design.md) - [![VLAN and Inter-VLAN Routing (PPTX)](../presentations/badges/10-vlan-and-inter-vlan-routing.svg)](../presentations/10-vlan-and-inter-vlan-routing.pptx)
+   - Hierarchical design - Access and distribution roles - Redundancy and growth.
+12. [Network Troubleshooting](ensa/12-network-troubleshooting.md) - [![STP and EtherChannel (PPTX)](../presentations/badges/11-stp-and-etherchannel.svg)](../presentations/11-stp-and-etherchannel.pptx)
+   - Baseline - Hypothesis - Layer-by-layer isolation - Return path and verification.
    - Self-check: `python3 -m ccna quiz ensa-operations`
 13. [Network Virtualization](ensa/13-network-virtualization.md)
-   - Virtual machines · Containers · VRFs · Overlays · Virtualized networks.
+   - Virtual machines - Containers - VRFs - Overlays - Virtualized networks.
 14. [Network Automation](ensa/14-network-automation.md)
-   - Structured data · APIs · NETCONF and RESTCONF · Predictive and generative AI · Change validation.
+   - Structured data - APIs - NETCONF and RESTCONF - Predictive and generative AI - Change validation.
    - Self-check: `python3 -m ccna quiz ensa-emerging`
 
 Combined ENSA practice from this question bank: `python3 -m ccna quiz ensa-practice`.
@@ -90,17 +90,17 @@ Combined ENSA practice from this question bank: `python3 -m ccna quiz ensa-pract
 - [Guide to the eleven practice lectures](../docs/inf313-lecture-guide.md).
 | Practice topic | Related curriculum | Slides |
 | --- | --- | --- |
-| Introduction to Computer Networks | [Networking Today](itn/01-networking-today.md), [Protocols and Models](itn/03-protocols-and-models.md) | [Introduction to Computer Networks (PPTX)](../presentations/01-introduction-to-computer-networks.pptx) |
-| Basic IOS Configuration and CLI | [Basic Switch and End Device Configuration](itn/02-basic-switch-and-end-device-configuration.md), [Basic Router Configuration](itn/10-basic-router-configuration.md) | [Basic IOS Configuration and CLI (PPTX)](../presentations/02-basic-ios-configurations-and-cli.pptx) |
-| Application Layer Protocols | [Application Layer](itn/15-application-layer.md) | [Application Layer Protocols (PPTX)](../presentations/03-application-layer-protocols.pptx) |
-| Transport Layer | [Transport Layer](itn/14-transport-layer.md) | [Transport Layer (PPTX)](../presentations/04-transport-layer.pptx) |
-| Network Layer and IPv4 Subnetting | [Network Layer](itn/08-network-layer.md), [IPv4 Addressing](itn/11-ipv4-addressing.md) | [Network Layer and IPv4 Subnetting (PPTX)](../presentations/05-network-layer-and-ipv4-subnetting.pptx) |
-| IPv6 Subnetting and ICMP | [IPv6 Addressing](itn/12-ipv6-addressing.md), [ICMP](itn/13-icmp.md), [IPv6 practice](extended/04-ipv6.md) | [IPv6 Subnetting and ICMP (PPTX)](../presentations/06-ipv6-subnetting-and-icmp.pptx) |
-| Routing Concepts and Static Routing | [Network Layer](itn/08-network-layer.md), [Routing practice](extended/02-routing.md) | [Routing Concepts and Static Routing (PPTX)](../presentations/07-routing-concepts-and-static-routing.pptx) |
-| OSPF Dynamic Routing | [Single-Area OSPFv2 Concepts](ensa/01-single-area-ospfv2-concepts.md), [Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md) | [OSPF Dynamic Routing (PPTX)](../presentations/08-ospf-dynamic-routing.pptx) |
-| Ethernet, MAC Addressing and ARP | [Ethernet Switching](itn/07-ethernet-switching.md), [Address Resolution](itn/09-address-resolution.md) | [Ethernet, MAC Addressing and ARP (PPTX)](../presentations/09-ethernet-mac-addressing-and-arp.pptx) |
-| VLAN and Inter-VLAN Routing | [Switching practice](extended/01-switching.md), [Network Design](ensa/11-network-design.md) | [VLAN and Inter-VLAN Routing (PPTX)](../presentations/10-vlan-and-inter-vlan-routing.pptx) |
-| STP and EtherChannel | [Switching practice](extended/01-switching.md), [Network Troubleshooting](ensa/12-network-troubleshooting.md) | [STP and EtherChannel (PPTX)](../presentations/11-stp-and-etherchannel.pptx) |
+| Introduction to Computer Networks | [Networking Today](itn/01-networking-today.md), [Protocols and Models](itn/03-protocols-and-models.md) | [![Introduction to Computer Networks (PPTX)](../presentations/badges/01-introduction-to-computer-networks.svg)](../presentations/01-introduction-to-computer-networks.pptx) |
+| Basic IOS Configuration and CLI | [Basic Switch and End Device Configuration](itn/02-basic-switch-and-end-device-configuration.md), [Basic Router Configuration](itn/10-basic-router-configuration.md) | [![Basic IOS Configuration and CLI (PPTX)](../presentations/badges/02-basic-ios-configurations-and-cli.svg)](../presentations/02-basic-ios-configurations-and-cli.pptx) |
+| Application Layer Protocols | [Application Layer](itn/15-application-layer.md) | [![Application Layer Protocols (PPTX)](../presentations/badges/03-application-layer-protocols.svg)](../presentations/03-application-layer-protocols.pptx) |
+| Transport Layer | [Transport Layer](itn/14-transport-layer.md) | [![Transport Layer (PPTX)](../presentations/badges/04-transport-layer.svg)](../presentations/04-transport-layer.pptx) |
+| Network Layer and IPv4 Subnetting | [Network Layer](itn/08-network-layer.md), [IPv4 Addressing](itn/11-ipv4-addressing.md) | [![Network Layer and IPv4 Subnetting (PPTX)](../presentations/badges/05-network-layer-and-ipv4-subnetting.svg)](../presentations/05-network-layer-and-ipv4-subnetting.pptx) |
+| IPv6 Subnetting and ICMP | [IPv6 Addressing](itn/12-ipv6-addressing.md), [ICMP](itn/13-icmp.md), [IPv6 practice](extended/04-ipv6.md) | [![IPv6 Subnetting and ICMP (PPTX)](../presentations/badges/06-ipv6-subnetting-and-icmp.svg)](../presentations/06-ipv6-subnetting-and-icmp.pptx) |
+| Routing Concepts and Static Routing | [Network Layer](itn/08-network-layer.md), [Routing practice](extended/02-routing.md) | [![Routing Concepts and Static Routing (PPTX)](../presentations/badges/07-routing-concepts-and-static-routing.svg)](../presentations/07-routing-concepts-and-static-routing.pptx) |
+| OSPF Dynamic Routing | [Single-Area OSPFv2 Concepts](ensa/01-single-area-ospfv2-concepts.md), [Single-Area OSPFv2 Configuration](ensa/02-single-area-ospfv2-configuration.md) | [![OSPF Dynamic Routing (PPTX)](../presentations/badges/08-ospf-dynamic-routing.svg)](../presentations/08-ospf-dynamic-routing.pptx) |
+| Ethernet, MAC Addressing and ARP | [Ethernet Switching](itn/07-ethernet-switching.md), [Address Resolution](itn/09-address-resolution.md) | [![Ethernet, MAC Addressing and ARP (PPTX)](../presentations/badges/09-ethernet-mac-addressing-and-arp.svg)](../presentations/09-ethernet-mac-addressing-and-arp.pptx) |
+| VLAN and Inter-VLAN Routing | [Switching practice](extended/01-switching.md), [Network Design](ensa/11-network-design.md) | [![VLAN and Inter-VLAN Routing (PPTX)](../presentations/badges/10-vlan-and-inter-vlan-routing.svg)](../presentations/10-vlan-and-inter-vlan-routing.pptx) |
+| STP and EtherChannel | [Switching practice](extended/01-switching.md), [Network Troubleshooting](ensa/12-network-troubleshooting.md) | [![STP and EtherChannel (PPTX)](../presentations/badges/11-stp-and-etherchannel.svg)](../presentations/11-stp-and-etherchannel.pptx) |
 
 - [All PowerPoint files and download instructions](../presentations/README.md).
 - [Four-segment campus workshop](../labs/guided/four-segment-campus.md) and [worked solutions](../docs/worked-solutions.md).

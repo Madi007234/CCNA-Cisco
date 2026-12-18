@@ -45,7 +45,7 @@ class NavigationTests(unittest.TestCase):
         tables = [ElementTree.fromstring(table) for table in re.findall(r"<table>.*?</table>", course, re.S)]
         self.assertEqual(len(tables), 3)
         self.assertEqual([sum(len(body.findall("tr")) for body in table.findall("tbody"))
-                          for table in tables], [25, 17, 24])
+                          for table in tables], [25, 16, 24])
         for table in tables:
             self.assertEqual(len(table.findall("./thead/tr/th")), 5)
             groups = table.findall("tbody")
@@ -65,6 +65,8 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(len(downloads), len(local))
         self.assertEqual(set(downloads), local)
         for row in re.findall(r"<tr>.*?</tr>", course, re.S):
+            if "lab11a.pka" in row or "lab11b.pka" in row:
+                self.assertIn("<strong>WLAN Configuration</strong>", row)
             if ".pka" in row:
                 last_cell = row[row.rindex("<td>"):]
                 self.assertEqual(row.count(".pka\">"), last_cell.count(".pka\">"))

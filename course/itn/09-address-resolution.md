@@ -20,6 +20,21 @@ If the final IPv4 destination is 192.168.49.10, PC-A instead resolves the MAC ad
 
 IPv6 does not use ARP. Neighbor Discovery uses ICMPv6 Neighbor Solicitation and Neighbor Advertisement to learn a neighbor's data-link address. A Neighbor Solicitation for address resolution is normally sent to a solicited-node multicast address, not an Ethernet broadcast. ND also serves other purposes, so it is not accurate to reduce the entire mechanism to an IPv6 equivalent of ARP.
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["Host selects local next hop"] --> C["Check ARP cache"]
+    C -->|hit| F["Send to known MAC"]
+    C -->|miss| Q["Broadcast ARP request"]
+    Q --> R["Receive usual unicast reply"]
+    R --> F
+```
+
+1. For local 192.168.48.20, the target in the ARP Request from PC-A is 192.168.48.20. For remote 192.168.49.10, it is 192.168.48.1, the local gateway. In both tests the subsequent IP packet still names the final host.
+2. Compare the ARP reply with the first IP frame after it. The MAC advertised by the reply becomes the destination MAC of the unicast frame on this link. It is not necessarily the MAC of the final server.
+3. Follow the same frame into the switch and check the MAC table separately. The switch can learn PC-A's MAC while forwarding the ARP Request. Its table never needs to map that MAC to 192.168.48.10.
+
 ## Hands-on practice
 
 1. Start with the Module 08 diagram. Add PC-C on the same switch and network as PC-A, using 192.168.48.20/24.

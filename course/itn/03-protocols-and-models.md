@@ -22,6 +22,20 @@ When a router forwards the packet, it builds a new Ethernet header for the next 
 
 OSI has seven layers. The TCP/IP model is often shown with four: Application, Transport, Internet, and Network Access. The models describe responsibilities, not two different wire formats. For example, the OSI Physical and Data Link layers usually fall under TCP/IP Network Access.
 
+## How it works
+
+```mermaid
+flowchart LR
+    H["HTTP request"] --> T["TCP segment"]
+    T --> I["IP packet"]
+    I --> E["Ethernet frame"]
+    E --> P["Bits on the link"]
+```
+
+1. Find the HTTP exchange in Simulation. An HTTP request is application data carried inside a TCP segment, not a separate Ethernet frame that skips the transport layer. The TCP segment is the payload of the IP packet.
+2. In the outbound PDU, account for each kind of address. The destination MAC identifies the receiver on this link, the destination IP identifies the final host, and the destination TCP port identifies the service at that host.
+3. If you inspect the corresponding response, expect the client and server IPs and ports to reverse roles. Compare request and response rather than treating every packet with a port 80 field as a client request.
+
 ## Hands-on practice
 
 1. Connect a PC and a server to a switch. Assign 192.168.43.10/24 and 192.168.43.20/24, respectively.

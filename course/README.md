@@ -300,7 +300,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td>13</td>
       <td><strong>WLAN Configuration</strong><br />WLC network mapping, WLAN authentication, and client verification.</td>
       <td><a href="../docs/srwe-bridge.md#13-wlan-configuration">Module notes</a></td>
-      <td>Verify association, authentication, and an address lease.</td>
+      <td>Verify association, authentication, and an address lease.<br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11a.pka">Lab 11A (.pka)</a><br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11b.pka">Lab 11B (.pka)</a></td>
     </tr>
   </tbody>
   <tbody>
@@ -324,16 +324,7 @@ The checkpoints and midterms are practice assessments for this repository, not C
       <td>Find the first failing hop and confirm the repair.</td>
     </tr>
   </tbody>
-  <tbody>
-    <tr>
-      <td>Practice</td>
-      <th scope="row">Additional activities</th>
-      <td><strong>Packet Tracer Lab 11</strong></td>
-      <td>See the task instructions inside each activity.</td>
-      <td><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11a.pka">Lab 11A (.pka)</a><br /><a href="https://raw.githubusercontent.com/Madi007234/CCNA-Cisco/main/labs/packet-tracer/lab11b.pka">Lab 11B (.pka)</a></td>
-    </tr>
-  </tbody>
-</table>
+  </table>
 
 ## Enterprise Networking, Security, and Automation
 
